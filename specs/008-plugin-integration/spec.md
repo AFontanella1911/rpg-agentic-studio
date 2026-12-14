@@ -1,6 +1,6 @@
 # 008 — Plugin integration and gameplay systems
 
-Status: VERIFIED, awaiting owner acceptance. On 2026-12-14 the owner authorized revision 1f2e940 under the [constitution](../../CONSTITUTION.md). Authorization covers the TextPicture scenario, scoped Engineer edits on the restored disposable copy and independent read-only QA.
+Status: ACCEPTED. On 2026-12-14 the owner authorized revision 1f2e940 under the [constitution](../../CONSTITUTION.md). Authorization covers the TextPicture scenario, scoped Engineer edits on the restored disposable copy and independent read-only QA.
 
 ## Outcome
 
@@ -33,7 +33,7 @@ Define failing checks first. Verify the installed recipe and simulated cases, th
 | AC4 | Only the enabled flag changes for the fault. The label disappears and returns after repair with identical inputs and successful movement in all three runs. |
 | AC5 | Check project hashes around each run and verify exact full recovery. Demonstrate that a stale checksum for either file blocks recovery before either is overwritten in a fixture. |
 
-Owner acceptance follows verification.
+On 2026-12-14 the owner accepted AC1–AC5 at b3dc250.
 
 ## Engineering evidence (2026-12-14)
 

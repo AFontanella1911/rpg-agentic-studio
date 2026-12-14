@@ -2,11 +2,11 @@
 
 ## Current state
 
-The owner accepted 001 through [007](../specs/007-automated-playtesting/spec.md), including 003.1 and 006.1. The gated exit passed, failed at the deliberately wrong destination and passed after repair. All 5,397 file hashes matched after recovery. The original playground has no Studio installation.
+The owner accepted 001 through [008](../specs/008-plugin-integration/spec.md), including 003.1 and 006.1. The TextPicture comparison and recovery passed. Dependency order was tested on synthetic fixtures only. The original playground has no Studio installation.
 
 ## Delivery order
 
-Review 008 evidence for owner acceptance. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -21,12 +21,11 @@ Review 008 evidence for owner acceptance. Start real game development with 009. 
 | [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Accepted | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
 | [003.1](../specs/003.1-studio-updates/spec.md) | Accepted | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
 | [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
-| [008](../specs/008-plugin-integration/spec.md) | Verified, awaiting owner acceptance | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
-| 009 | Planned | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
+| [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
+| 009 | Next | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
-- 008 — The TextPicture comparison and recovery passed. Dependency order was tested on synthetic fixtures only. Each game chooses its own plugins and rules.
 - 009 — Define the adventure, scope and expected outcomes in the game repository. The Orchestrator can propose an original adventure without reference material. Record only reusable workflow findings here. Game acceptance and Studio acceptance are separate.
 
 ## Proposals after 009

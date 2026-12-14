@@ -19,7 +19,7 @@ def snapshot(root):
             p.read_bytes() if p.is_file() else None) for p in root.rglob('*')}
 
 
-class Distribution(unittest.TestCase):
+class ProjectFixture(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -81,7 +81,7 @@ class Distribution(unittest.TestCase):
             self.assertIn(error, out)
         else:
             self.assertEqual(result.returncode, 0, out)
-        if 'install' not in args or error is not None:
+        if not {'install', 'update'}.intersection(args) or error is not None:
             self.assertEqual(before, snapshot(self.base))
         return out
 
@@ -89,6 +89,8 @@ class Distribution(unittest.TestCase):
         args = [] if op == 'check' else ['--revision', rev or self.rev]
         return self.invoke(self.repo / 'tools/bootstrap.py', op, self.game, *args, error=error)
 
+
+class Distribution(ProjectFixture):
     def test_ac1(self):
         script = ROOT / 'distribution' / SCRIPT
         self.invoke(script, '.')

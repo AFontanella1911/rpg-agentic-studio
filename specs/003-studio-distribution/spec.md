@@ -27,7 +27,7 @@ Use the [002 profiles](../002-agent-profiles/spec.md) directly as the single sou
 - R2. Provide a Python standard library tool with explicit preview, install and check operations. Preview and install take a local full Git commit ID. Read package bytes from that commit, ignoring working tree edits. Reject an unavailable commit or incomplete package before writing. Preview lists the resolved commit, relative destinations, manifest and conflicts without creating files.
 - R3. Validate the existing target before installation. Preflight every destination, including the manifest. Refuse existing destination files, incompatible parent paths, symbolic links along managed paths and paths escaping the root. Allow shared directories and preserve unrelated files. On any preflight conflict report the path and write nothing. Report any partial writes on unexpected I/O failure. Write the manifest last with the full commit ID and SHA-256 of each installed package file keyed by relative path. Store no machine-specific paths.
 - R4. Check reads the manifest and reports missing or modified managed files without writing. Reject missing or malformed manifests and unsafe paths. Compare the installed files to the recorded baseline independently of the current studio branch. Ignore unrelated game files. A clean check exits zero. Errors and conflicts exit nonzero.
-- R5. The QA skill documents inputs, command, expected output and failure examples. Use the same read-only Python validation for bootstrap preflight and standalone use. For this draft the minimum fixture contains a regular game.rmmzproject file, data/System.json and data/MapInfos.json. Parse both JSON files and require a parseable data/MapNNN.json for each positive integer map ID in non-null MapInfos entries. Reject invalid entries, missing files and malformed JSON with a relative path and reason. Return zero on success and nonzero on failure. This checks a subset of project structure and references. It cannot certify playability.
+- R5. The QA skill documents inputs, command, expected output and failure examples. Use the same read-only Python validation for bootstrap preflight and standalone use. The minimum fixture contains a regular game.rmmzproject file, data/System.json and data/MapInfos.json. Parse both JSON files and require a parseable data/MapNNN.json for each positive integer map ID in non-null MapInfos entries. Reject invalid entries, missing files and malformed JSON with a relative path and reason. Return zero on success and nonzero on failure. This checks a subset of project structure and references. It cannot certify playability.
 
 - R6. Keep package destinations in one explicit list so 004 can add MCP configuration, server files, JavaScript, skills and guides through ordinary file mappings. Ship no MCP resources or extension framework in 003. AC2 checks that an unlisted MCP file stays excluded.
 
@@ -60,7 +60,18 @@ Define failing checks first. Build the validator and package (AC1, AC6), then pr
 | AC5 | R4 | Check a clean install from a newer checkout. Then edit one managed file and remove another. Report both paths and preserve local work. Reject a missing, malformed or escaping manifest without reading outside the target. |
 | AC6 | R1, R5 | Inspect the installed instructions and follow the guide from the isolated fixture. Verify all packaged links resolve, both profiles match A and the installed validator passes then detects a removed map. Flag any dependence on studio development files. |
 
-All checks are UNVERIFIED. Record live Codex profile and skill discovery separately from file checks. Defer real MZ project validation until the editor is available.
+## Engineering evidence (2026-12-14)
+
+All six initial tests failed before implementation. At de00c73, python3 -m unittest discover -s tests -v passed all six checks on Python 3.9.12. An additional preview, install and check from that actual commit passed on a temporary fixture.
+
+- AC1 PASS. The valid project passed and five invalid inputs failed without writes.
+- AC2 PASS. Preview listed the pinned commit, seven files and manifest only. Three invalid revision cases failed.
+- AC3 PASS. Four target conflicts and a missing System.json blocked installation with unchanged snapshots.
+- AC4 PASS. Installed bytes and independently computed hashes matched A. Repeat installation refused.
+- AC5 PASS. Check detected the edited instructions and missing QA profile together and rejected missing, malformed and escaping manifests.
+- AC6 PASS for isolated files. Installed links resolved, profile bytes matched A and validation detected a removed map after removing the temporary studio checkout. The guide covers notes, creative decisions, a playable goal and approval.
+
+Live Codex discovery, independent QA and real MZ execution remain UNVERIFIED. The bootstrap runs preflight using the local tool checkout. The selected commit supplies the distributed files. Owner acceptance remains pending.
 
 ## Out of scope
 

@@ -35,7 +35,7 @@ Fresh installs include [local MCP configuration and setup instructions](distribu
 
 ## Verification and roadmap
 
-Run `python3 -m unittest discover -s tests -v` from the studio root. The tests use disposable simulated projects. A separate Codex CLI session discovered both profiles and ran the installed skill. See [004 evidence](specs/004-mz-mcp-integration/spec.md) for specialist checks. Rendering and gameplay still need a real MZ project.
+Run `python3 -m unittest discover -s tests -v` from the studio root. The tests use disposable simulated projects. A separate Codex CLI session discovered both profiles and ran the installed skill. See [004 evidence](specs/004-mz-mcp-integration/spec.md) for specialist checks. Browser rendering and dialogue passed on a disposable MZ 1.10.0 playground copy.
 
 [Operating model](specs/001-studio-foundation/spec.md) · [Agent profiles](specs/002-agent-profiles/spec.md) · [Distribution and evidence](specs/003-studio-distribution/spec.md) · [Roadmap](docs/roadmap.md)
 

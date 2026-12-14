@@ -42,7 +42,17 @@ After approval, define failing tests first. Run AC1–AC3 and AC5 on disposable 
 - AC4 UNVERIFIED. No engine, sprites or live map were available. Repeat with a visible character and include the negative dialogue test.
 - AC5 PASS on simulated data. The conflict test refused stale checks and restoration. The Engineer restored the original from the saved copy. All 4,081 SHA-256 entries matched the baseline including an unrelated marker edit.
 
-Keep 004 open for the licensed playground run and owner acceptance.
+## Licensed project verification (2026-12-14)
+
+Tested af5b455 on a disposable Git copy of the MZ 1.10.0 playground with Chrome 158.0.8127.109 and playwright-core 1.66.0. Used the stock grass map as the interaction site. No tavern interior was built. The native editor playtest was outside this browser check.
+
+- AC1 PASS. Bootstrap preview and install agreed. Manifest and standalone validation passed before npm ci. Nine regression tests passed.
+- AC2 PASS. Separate Engineer and read-only QA sessions verified the target. QA left all 5,389 file hashes intact.
+- AC3 PASS. Engineer previewed and applied one NPC on map 1. Only data/Map001.json changed. Both reference checks passed. The sprite was visible at (8,4).
+- AC4 PASS. QA rendered 816 by 624 pixels, walked from (8,6) to (8,5), pressed OK and captured “The north road is closed.” All six steps passed and the deliberately wrong line was rejected. Both browser operations logged an unload permissions-policy error. The read-only Git launcher reported denied cache creation. Neither interrupted the checks.
+- AC5 PASS. Engineer restored the original bytes with the checksum guard. All 5,389 hashes matched the baseline. The source playground remained unchanged.
+
+Screenshots and JSON reports are private local evidence outside Git. Owner acceptance pending.
 
 ## Deferred
 

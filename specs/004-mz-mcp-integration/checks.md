@@ -28,3 +28,28 @@ Record a sorted SHA-256 inventory of every file except Git metadata before editi
 4. For AC4 use a disposable copy of the real playground with an accessible map and an installed character sprite. Choose coordinates from that map. Verify movement, confirm input, dialogue, screenshot and a deliberately wrong expected line. Keep evidence outside the game.
 
 The fixture has blank tiles, no sprite sheets and no engine. It cannot provide visual or gameplay evidence.
+
+## Licensed playground repeat on macOS
+
+Use a fresh external copy of the MZ project in place of the simulated generator. Keep it under the user home directory. MZ 1.10.0 rejects native NW.js startup when the main module path starts with /private/var. This affects native tests in typical macOS temporary folders.
+
+For browser QA point the MCP server to installed Chrome when Playwright has no cached browser. Pass this session-only option to Codex, with the read-only parent and default QA launcher.
+
+```sh
+-c 'mcp_servers.mz.env.RPGMAKER_MCP_CHROMIUM="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"'
+```
+
+For the stock 17 by 13 grass map, use create_npc on map 1 at (8,4), People1 character index 4 facing down. Expect the empty events array to gain a null slot and event 1. Validate references before and after the edit. Use render_map with mapId 1 and an external output path. Supply the following steps to run_playtest with an external screenshot directory.
+
+```json
+[
+  {"action":"load","mapId":1,"x":8,"y":6},
+  {"action":"walk","direction":"up","steps":1},
+  {"action":"press","button":"ok"},
+  {"action":"wait","ms":1200},
+  {"action":"screenshot","name":"dialogue"},
+  {"action":"advanceText"}
+]
+```
+
+Require one walked tile, position (8,5), and the exact expected line in advanceText. Reject "The north road is open." Record console problems even when every step succeeds.

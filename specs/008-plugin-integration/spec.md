@@ -1,6 +1,6 @@
 # 008 — Plugin integration and gameplay systems
 
-Status: APPROVED for implementation. On 2026-12-14 the owner authorized revision 1f2e940 under the [constitution](../../CONSTITUTION.md). Authorization covers the TextPicture scenario, scoped Engineer edits on the restored disposable copy and independent read-only QA.
+Status: VERIFIED, awaiting owner acceptance. On 2026-12-14 the owner authorized revision 1f2e940 under the [constitution](../../CONSTITUTION.md). Authorization covers the TextPicture scenario, scoped Engineer edits on the restored disposable copy and independent read-only QA.
 
 ## Outcome
 
@@ -34,3 +34,17 @@ Define failing checks first. Verify the installed recipe and simulated cases, th
 | AC5 | Check project hashes around each run and verify exact full recovery. Demonstrate that a stale checksum for either file blocks recovery before either is overwritten in a fixture. |
 
 Owner acceptance follows verification.
+
+## Engineering evidence (2026-12-14)
+
+All three new checks initially failed or errored. The first full run flagged an example Python call as a Markdown link. After revising the example, `python3 -m unittest discover -s tests -v` passed 28/28 at b9d82e3 in the existing Python environment with Pillow. See the [reproduction steps](checks.md) for plugin provenance, comparison and inputs.
+
+- AC1 PASS. Fresh installation included the skill and helper. A fixture populated from 007 commit f7267dc passed check, upgraded to b9d82e3 and passed check again. Only the skill, its new helper and manifest changed.
+- AC2 PASS. Synthetic registry tests rejected missing, disabled, late and duplicate entries and accepted the correct order. The live trial used one bundled plugin with no declared prerequisite. Compatibility with other plugins remains unverified.
+- AC3 PASS. On a restored MZ 1.10.0 copy, the Engineer added one event and one registry entry. The Orchestrator ran MCP 1.4.0 with project write protection. The label appeared after activation and remained visible at (9,5).
+- AC4 PASS. The Engineer changed only the enabled flag for the negative case. All three comparison runs followed the same ten inputs and reached (9,5). The label vanished while disabled. All three repaired PNGs matched the initial positive captures byte for byte.
+- AC5 PASS. Each run preserved the inventory. The Engineer verified both current hashes and both backups before restoring. All 5,397 file hashes matched baseline. Separate stale-map and stale-registry fixtures stopped before either write.
+
+An earlier pilot reported one step but reached (13,5). It was excluded. The comparison used a longer pause after activation and checked actual positions. The cause of the overshoot remains unknown. Chrome reported the same unload permissions-policy error seen in 007. No native editor or save compatibility checks were performed.
+
+Independent QA reviewed all nine comparison frames, trace coordinates, file inventories, backups and stale-checksum evidence in a separate read-only session. AC3–AC5 passed. Raw evidence and the excluded pilot remain private outside Git.

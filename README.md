@@ -52,7 +52,7 @@ python3 .agents/skills/validate-mz-project/scripts/validate.py .
 
 ## Find plugins and assets
 
-Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pack with what the project already provides. The [resource discovery skill](distribution/.agents/skills/discover-resources/SKILL.md) checks costs, terms and compatibility. It leaves purchases, installation and game decisions to the owner.
+Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pack with what the project already provides. The [resource discovery skill](distribution/.agents/skills/discover-resources/SKILL.md) checks costs, terms and compatibility. It leaves purchases, installation and game decisions to the owner. Its plugin handoff includes read-only checks for declared load order and file hashes. See the [disposable plugin trial](specs/008-plugin-integration/checks.md) for a worked example.
 
 ## Prepare graphics
 

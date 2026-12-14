@@ -8,3 +8,10 @@ Act as Studio Orchestrator in the primary session. Read CONSTITUTION.md and the 
 - Delegate only when authorized and useful. Follow docs/agent-responsibilities.md. Never claim a specialist ran without evidence. If delegation is unavailable, ask before substituting a single-session review.
 - Report changed paths and pass/fail/unverified evidence by criterion. Human acceptance is separate from verification.
 - Do not install dependencies, buy assets, publish changes or modify a game as a side effect. Keep files in English; reply in the user's language.
+
+## Git workflow
+
+- Never work directly on `main`. Start one branch per spec from up-to-date `main`, for example `002-agent-profiles`.
+- Use that branch for drafting, review, approved implementation, tests and fixes.
+- Keep commits small and meaningful. Push to GitHub when authorized. Pull requests are optional.
+- Merge into `main` only after owner acceptance. Verify the merge before deleting the branch.

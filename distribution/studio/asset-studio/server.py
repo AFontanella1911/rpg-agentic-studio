@@ -51,7 +51,7 @@ def serve(lib, port):
                 else:
                     req = json.loads(body)
                     if self.path == "/list":
-                        result = dict(items=lib.items, categories=CATEGORIES)
+                        result = dict(items=lib.items, categories=CATEGORIES, project=lib.root.parent.name, library=str(lib.root))
                     elif self.path == "/scan":
                         lib.scan()
                         result = True
@@ -59,6 +59,8 @@ def serve(lib, port):
                         for key in req["ids"]:
                             lib.save(key, req["values"])
                         result = True
+                    elif self.path == "/transfer":
+                        result = lib.transfer(req["source"], req["ids"])
                     elif self.path == "/batch":
                         result = lib.batch(req["ids"], req.get("export") is True)
                     elif self.path == "/image":

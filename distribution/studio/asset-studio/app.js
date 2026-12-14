@@ -22,6 +22,7 @@ function gallery(){
     card.innerHTML='<input aria-label="Batch selection" type="checkbox">'+
       (m.error?'<i>Failed</i>':'<img loading="lazy" alt="" src="/thumb/'+id+'">')+'<span></span>';
     card.lastChild.textContent=m.name.split('/').pop();
+    const badge=document.createElement('em');badge.textContent=m.frames>1?'animated':m.hint?.layout||'failed';card.append(badge);
     card.firstChild.checked=checked.has(id);
     card.firstChild.onclick=e=>{e.stopPropagation();e.target.checked?checked.add(id):checked.delete(id);selection()};
     card.onclick=()=>choose(id);
@@ -35,6 +36,7 @@ function selection() {
 }
 async function refresh(){
   const data=await post('list');items=data.items;
+  $('project').textContent=data.project+' · '+data.library;$('project').title=data.library;
   if(!$('category').length){
     $('filter').add(new Option('All categories',''));
     for(const c of data.categories)for(const id of ['filter','category'])$(id).add(new Option(c,c));
@@ -43,6 +45,8 @@ async function refresh(){
   if(!active && Object.keys(items).length)choose(Object.keys(items)[0]);
 }
 function fill(s){
+  pixels=s.pixels||[];swaps=s.swaps||[];
+  $('edge').checked=!!s.edge;$('tolerance').value=s.tolerance??12;
   $('scale').value=s.scale??1;$('pad').value=s.pad??0;$('crop').value=s.crop||'';
   $('remove').checked=!!s.key;$('key').value=s.key||'#ff00ff';
   $('walk').checked=!!s.walk;$('mapping').hidden=!s.walk;
@@ -55,9 +59,9 @@ function choose(id){
   dirty=false;active=id;original=false;const m=items[id];
   $('controls').disabled=!!m.error;
   $('empty').hidden=true;$('name').textContent=m.name;
-  for(const k of ['source','terms','category'])$(k).value=m[k]||'';
+  for(const k of ['source','terms','category','purpose'])$(k).value=m[k]||'';
   for(const k of ['cleared','reviewed'])$(k).checked=!!m[k];
-  fill(m.settings);gallery();
+  fill(m.settings);undo=[];redo=[];last=snapshot();buttons();showHint(id);gallery();
   zoom=[8,4,2,1].find(z=>m.width*z<=$('stage').clientWidth && m.height*z<=$('stage').clientHeight)||1;
   preview();
 }
@@ -67,6 +71,9 @@ function settings(){
   if($('crop').value)s.crop=nums('crop');
   if($('remove').checked)s.key=$('key').value;
   if($('walk').checked)Object.assign(s,{walk:true,cell:nums('cell'),poses:nums('poses',1),rows:nums('rows',1)});
+  if(s.key&&$('edge').checked)Object.assign(s,{edge:true,tolerance:+$('tolerance').value});
+  if(pixels.length)s.pixels=pixels;
+  if(swaps.length)s.swaps=swaps;
   return s;
 }
 function draw(){
@@ -114,7 +121,7 @@ async function preview(){
       image?.close();image=bitmap;
       $('canvas').hidden=false;
       $('animation').hidden=original||!$('walk').checked;
-      draw();
+      draw();choices();
       if(m.frames>1){
         msg('Animated source · preview only');
         timer=setTimeout(()=>load((i+1)%m.frames),Math.max(40,notes[0]||100));
@@ -142,12 +149,14 @@ click('bg',()=>$('stage').classList.toggle('contrast'));
 click('original',()=>{original=!original;preview()});
 $('controls').onchange=e=>{
   dirty=true;
-  if(['category','source','terms','cleared','reviewed'].includes(e.target.id))return;
-  $('mapping').hidden=!$('walk').checked;$('reviewed').checked=false;original=false;preview();
+  if(['category','source','terms','purpose','cleared','reviewed'].includes(e.target.id))return;
+  $('mapping').hidden=!$('walk').checked;
+  if(['crop','walk','cell','poses','rows'].includes(e.target.id))pixels=[];
+  change();
 };
-click('reset',()=>{fill({});original=false;dirty=true;$('reviewed').checked=false;preview()});
+click('reset',()=>{fill({});change()});
 async function save(){
-  await post('save',{ids:[active],values:{source:$('source').value,terms:$('terms').value,
+  await post('save',{ids:[active],values:{purpose:$('purpose').value,source:$('source').value,terms:$('terms').value,
     category:$('category').value,cleared:$('cleared').checked,settings:settings(),reviewed:$('reviewed').checked}});
   dirty=false;await refresh();msg('Saved · original unchanged');
 }
@@ -155,8 +164,8 @@ click('metadata',save);click('save',save);
 click('apply',async()=>{
   if(dirty)return msg('Save the current edits first.',true);
   if(!confirm('Replace settings on checked assets? Rights stay separate.'))return;
-  await post('save',{ids:[...checked],values:{settings:settings(),reviewed:false}});
-  await refresh();choose(active);msg('Settings copied. Review each walk cycle before export.');
+  const skipped=await post('transfer',{ids:[...checked],source:active});
+  await refresh();choose(active);msg('Settings copied · '+skipped.length+' incompatible or locally edited files skipped');
 });
 function report(lines){$('details').textContent=lines.join('\n');$('report').showModal()}
 click('close',()=>$('report').close());
@@ -165,7 +174,7 @@ for(const action of ['preview','export'])click(action,async()=>{
   const ids=checked.size?[...checked]:active?[active]:[];
   if(!ids.length)return msg('Select files first.');
   const rows=await post('batch',{ids,export:action==='export'});
-  report(rows.map(r=>items[r.id].name+' · '+r.status+' · '+r.reason));
+  report(rows.map(r=>items[r.id].name+' · '+r.status+' · '+r.reason+(r.destination?'\n'+r.source+' · '+r.terms+' · '+(r.purpose||'Use unspecified')+'\nProposed: '+r.destination+'\n':'')));
 });
 $('search').oninput=$('filter').onchange=gallery;
 click('none',()=>{checked.clear();gallery()});
@@ -202,4 +211,107 @@ window.ondrop=async e=>{
   if(entries.length)await upload((await Promise.all(entries.map(e=>collect(e)))).flat());
   else await upload([...e.dataTransfer.files].map(f=>[f,f.name]));
 };
+let pixels=[],swaps=[],undo=[],redo=[],last,tool='pick',stroke=null;
+function snapshot(){return JSON.stringify(settings())}
+function buttons(){
+  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
+  for(const id of ['pen','erase','pick'])$(id).classList.toggle('on',tool===id);
+}
+function change(){
+  const next=snapshot();
+  if(next!==last){undo.push(last);if(undo.length>80)undo.shift();redo=[];last=next}
+  dirty=true;original=false;$('reviewed').checked=false;buttons();preview();
+}
+function travel(from,to){
+  if(!from.length)return;
+  to.push(last);last=from.pop();fill(JSON.parse(last));change();
+}
+click('undo',()=>travel(undo,redo));click('redo',()=>travel(redo,undo));
+for(const id of ['pen','erase','pick'])click(id,()=>{tool=id;buttons()});
+click('swap',()=>{
+  if(!active||original)return msg('Select the editable preview first.',true);
+  swaps.push([$('ink').value,$('target').value]);change();
+});
+click('useInk',()=>{$('remove').checked=true;$('key').value=$('ink').value;change()});
+function coord(e){
+  const c=$('canvas'),r=c.getBoundingClientRect();
+  return [Math.floor((e.clientX-r.left)*c.width/r.width),Math.floor((e.clientY-r.top)*c.height/r.height)];
+}
+function dab(e){
+  const [x,y]=coord(e),s=settings(),scale=s.scale,pad=s.pad;
+  if(x<0||y<0||x>=image.width||y>=image.height)return;
+  const w=image.width/(s.walk?3:1),h=image.height/(s.walk?4:1);
+  if(x%w<pad||x%w>=w-pad||y%h<pad||y%h>=h-pad)return;
+  const px=Math.floor((x-pad*(1+2*Math.floor(x/w)))/scale);
+  const py=Math.floor((y-pad*(1+2*Math.floor(y/h)))/scale);
+  const ink=tool==='erase'?null:$('ink').value;
+  stroke.set(px+','+py,[px,py,ink]);
+  const ctx=$('canvas').getContext('2d');
+  ctx.fillStyle=ink||'#000';
+  ctx[ink?'fillRect':'clearRect'](x-(x%w-pad)%scale,y-(y%h-pad)%scale,scale,scale);
+}
+$('canvas').onpointerdown=e=>{
+  if(tool==='pick'){
+    const c=document.createElement('canvas'),ctx=c.getContext('2d');
+    const [x,y]=coord(e);ctx.drawImage(image,-x,-y);
+    $('ink').value='#'+Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3),v=>v.toString(16).padStart(2,'0')).join('');
+    return msg('Picked '+$('ink').value);
+  }
+  if(original)return msg('Switch off Original to edit.',true);
+  $('canvas').setPointerCapture(e.pointerId);
+  stroke=new Map(pixels.map(p=>[p[0]+','+p[1],p]));dab(e);
+};
+$('canvas').onpointermove=e=>{if(stroke)dab(e)};
+$('canvas').onlostpointercapture=()=>{if(stroke){pixels=Array.from(stroke.values());stroke=null;change()}};
+function icon(parent,img,x,y,w,h,label,fn){
+  const c=document.createElement('canvas'),b=document.createElement('button');
+  c.width=w;c.height=h;c.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);
+  b.append(c,label);b.onclick=fn;parent.append(b);return b;
+}
+let sheet;
+function choices(){
+  $('order').replaceChildren();
+  if(!image||original||!$('walk').checked)return;
+  const w=image.width/3,h=image.height/4;
+  for(const [id,names] of [['poses',['1','2','3']],['rows',['Down','Left','Right','Up']]]){
+    const text=document.createElement('span');text.textContent='Click two '+id+' to swap';$('order').append(text);
+    let first=null;
+    names.forEach((name,i)=>{
+      const b=icon($('order'),image,id==='poses'?i*w:w,id==='rows'?i*h:0,w,h,name,()=>{
+        if(first===null){first=i;b.classList.add('chosen');return}
+        const arr=nums(id);[arr[i],arr[first]]=[arr[first],arr[i]];$(id).value=arr;
+        pixels=[];change();
+      });
+    });
+  }
+}
+function layout(eight){
+  if(!sheet)return;
+  const w=sheet.width/(eight?12:3),h=sheet.height/(eight?8:4);
+  if(!Number.isInteger(w)||!Number.isInteger(h))return msg('Grid does not fit. Enter a manual crop and cell size.',true);
+  function select(index){
+    const x=(index%4)*3*w,y=Math.floor(index/4)*4*h;
+    fill({walk:true,cell:[w,h],crop:[x,y,w*3,h*4]});
+    grid=true;$('grid').classList.add('on');
+    [...$('actors').children].forEach((b,i)=>b.classList.toggle('on',i===index));
+    zoom=Math.max(1,Math.min(8,Math.floor($('stage').clientHeight/(4*h))));
+    change();
+  }
+  $('actors').replaceChildren();
+  if(!eight)return select(0);
+  for(let i=0;i<8;i++)icon($('actors'),sheet,(i%4*3+1)*w,Math.floor(i/4)*4*h,w,h,String(i+1),()=>select(i));
+}
+click('single',()=>layout(false));click('eight',()=>layout(true));
+async function showHint(id){
+  sheet?.close();sheet=null;$('actors').replaceChildren();
+  const m=items[id],hint=m.hint;
+  $('hint').textContent=hint?hint.layout.toUpperCase()+' · '+hint.reason:'';
+  if(m.error||m.frames!==1)return;
+  const r=await post('image',{id,original:true});
+  const bitmap=await createImageBitmap(await r.blob());
+  if(active!==id){bitmap.close();return}
+  sheet=bitmap;
+  if(hint?.layout==='eight')layout(true);
+}
+
 refresh().catch(e=>msg(e.message,true));

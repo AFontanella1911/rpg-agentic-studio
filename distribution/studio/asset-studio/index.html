@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RPG Asset Studio</title><link rel="stylesheet" href="/app.css">
 <header><svg width="30" height="30" viewBox="0 0 30 30" fill="#b5ec88"><path d="M3 9h6V3h12v6h6v12h-6v6H9v-6H3z"/><path fill="#161c19" d="M8 11h4v6H8zm10 0h4v6h-4zM12 19h6v3h-6z"/></svg>
-<strong>RPG Asset Studio</strong><small>LOCAL</small><span class="space"></span>
+<strong>RPG Asset Studio</strong><small>LOCAL</small><span id="project"></span><span class="space"></span>
 <button id="scan">↻ Scan inbox</button><button id="folder">Add folder</button><button id="upload" class="accent">＋ Add files</button>
 <input hidden id="files" type="file" multiple accept="image/*"><input hidden id="directory" type="file" multiple webkitdirectory></header>
 <main>
@@ -12,23 +12,32 @@
 <div id="gallery"></div></aside>
 <section>
 <div class="bar tools"><button id="original">Original</button><button id="grid">Grid</button><button id="bg">Contrast</button><span class="space"></span><button id="minus">−</button><output id="zoom">1×</output><button id="plus">+</button></div>
-<div id="stage"><div id="empty"><svg width="100" height="86" viewBox="0 0 100 86" fill="none" stroke="#90bda0" stroke-width="4"><path d="M8 24h34v-8h16v8h34v52H8zM8 34h84M34 4h-18v10M66 4h18v10"/><path stroke="#b5ec88" d="M50 68V44m-9 10 9-10 9 10"/></svg><h1>Drop your artwork here</h1><p>PNG, JPEG, GIF or WebP · up to 32 MiB each</p><button id="browse">Browse files</button></div><canvas hidden id="canvas"></canvas></div>
+<div class="bar paint">
+<button id="pick" title="Sample a color from the image">Pick</button><input id="ink" type="color" value="#008b97" aria-label="Paint color">
+<button id="pen">Pencil</button><button id="erase">Eraser</button>
+<button id="swap">Replace</button><input id="target" type="color" value="#ab49b1" aria-label="Replacement color">
+<span class="space"></span><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button>
+</div><div id="stage"><div id="empty"><svg width="100" height="86" viewBox="0 0 100 86" fill="none" stroke="#90bda0" stroke-width="4"><path d="M8 24h34v-8h16v8h34v52H8zM8 34h84M34 4h-18v10M66 4h18v10"/><path stroke="#b5ec88" d="M50 68V44m-9 10 9-10 9 10"/></svg><h1>Drop your artwork here</h1><p>PNG, JPEG, GIF or WebP · up to 32 MiB each</p><button id="browse">Browse files</button></div><canvas hidden id="canvas"></canvas></div>
 <div class="bar caption"><strong id="name">No selection</strong><span id="size"></span></div>
 <div id="animation" hidden><div class="bar"><b>Walk cycle</b><span class="space"></span><button id="play">Pause</button><button id="step">Step</button><input id="fps" aria-label="Frames per second" type="range" min="1" max="12" value="6"><output id="rate">6 fps</output></div><div id="directions"></div></div>
 <div id="message" role="status">Originals stay untouched. Exports go to art/processed/.</div>
 </section>
 <aside id="inspector"><h2>Inspector</h2>
 <fieldset disabled id="controls">
+<div id="hint"></div><div class="bar"><button id="single">Single</button><button id="eight">8 actors</button></div>
+<div id="actors"></div>
 <label>Category<select id="category"></select></label>
-<label>Source or creator<input id="source"></label><label>Usage terms<input id="terms"></label>
+<label>Intended use<input id="purpose" placeholder="e.g. Merchant in town"></label><label>Source or creator<input id="source"></label><label>Usage terms<input id="terms"></label>
 <label><input type="checkbox" id="cleared"> I verified usage rights</label>
 <button id="metadata">Save details</button>
 <hr><h2>Transform</h2>
 <label>Crop · x, y, width, height<input id="crop" placeholder="Full image"></label>
 <div class="bar"><label>Scale ×<input id="scale" type="number" value="1" min="1" max="16"></label><label>Padding px<input id="pad" type="number" min="0" value="0"></label></div>
-<label><input type="checkbox" id="remove"> Remove exact color <input id="key" type="color" value="#ff00ff"></label>
+<label><input type="checkbox" id="remove"> Remove color <input id="key" type="color" value="#ff00ff"></label>
+<label><input type="checkbox" id="edge"> Edges only · tolerance <input id="tolerance" type="number" min="0" max="255" value="12"></label>
+<button id="useInk">Use picked color as background</button>
 <label><input type="checkbox" id="walk"> MZ walking character</label>
-<div id="mapping" hidden><label>Source frame · width, height<input id="cell" value="48,48"></label>
+<div id="mapping" hidden><div id="order"></div><label>Source frame · width, height<input id="cell" value="48,48"></label>
 <label>Columns · three poses<input id="poses" value="1,2,3"></label>
 <label>Rows · down, left, right, up<input id="rows" value="1,2,3,4"></label>
 <label><input type="checkbox" id="reviewed"> Motion and edges checked</label></div>

@@ -11,3 +11,5 @@ For authorized delegation, specify the spec and criterion IDs, baseline, inputs,
 For authorized MZ work follow the [local MCP guide](studio/mcp/README.md). Check the project target first. Keep write sessions separate from read-only QA.
 
 For local graphics preparation use the [Asset Studio guide](studio/asset-studio/README.md). Preserve source files and keep drafts outside engine folders.
+
+When artwork is requested, check suitable existing assets first. Follow the merchant example in the first-session guide for discovery, editing and handoff. Keep game libraries isolated.

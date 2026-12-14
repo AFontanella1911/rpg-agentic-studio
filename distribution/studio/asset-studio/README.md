@@ -24,3 +24,9 @@ python studio/asset-studio/studio.py export --ids ID1 ID2
 ```
 
 Use IDs printed by scan. Without --ids the batch includes the entire library. Add --preset ID to try a saved transform for this run only. Nonzero exit means at least one entry needs review or failed. Check each result before retrying.
+
+## Prepare a merchant
+
+Verify the project and library shown at the top. Scan art/inbox/ or drop local files. The gallery suggests layouts from image size, alpha and naming. Unknown inputs need manual assessment. Nothing selects itself for export. Choose Single or 8 actors to correct the guess. Select a thumbnail to start a new extraction. The grid appears on the extracted frames. In the inspector click a pair of thumbnails to swap poses or directions.
+
+Pick a coat color on the canvas, set the second color and click Replace. For a solid background pick its color then use it as background. Edges only removes connected background within the per-channel tolerance. Pencil and eraser work on the output poses before integer enlargement. Re-selecting a layout resets edits. Remapping poses clears local strokes. Undo restores the previous state. Save the settings and motion review for CLI replay. Bulk presets skip different dimensions and locally corrected targets, and never transfer strokes. Check the export report for the proposed destination. Import requires a separate owner decision.

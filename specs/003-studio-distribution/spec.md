@@ -1,14 +1,14 @@
 # 003 — Studio distribution, skills and bootstrap
 
-Status: DRAFT
+Status: APPROVED
 
-On 2026-12-14 the owner authorized drafting only. Implementation approval and owner acceptance are pending. The [studio constitution](../../CONSTITUTION.md) governs work in this repository.
+On 2026-12-14 the owner authorized implementation of draft 9ca00a8 with R6 below under the approved constitution at that revision. Owner acceptance remains pending. The [studio constitution](../../CONSTITUTION.md) governs work in this repository.
 
 ## Outcome
 
 The creator makes a project in RPG Maker MZ and keeps it in its own repository. From the studio checkout, the creator previews and installs a specific studio revision into the existing game root. Opening that folder in Codex gives the primary session game development instructions, two specialists and a read-only project check. The game can use these files without access to the studio checkout.
 
-## Proposed package
+## Package
 
 | Source at the selected Git commit | Destination relative to the game root |
 |---|---|
@@ -29,7 +29,9 @@ Use the [002 profiles](../002-agent-profiles/spec.md) directly as the single sou
 - R4. Check reads the manifest and reports missing or modified managed files without writing. Reject missing or malformed manifests and unsafe paths. Compare the installed files to the recorded baseline independently of the current studio branch. Ignore unrelated game files. A clean check exits zero. Errors and conflicts exit nonzero.
 - R5. The QA skill documents inputs, command, expected output and failure examples. Use the same read-only Python validation for bootstrap preflight and standalone use. For this draft the minimum fixture contains a regular game.rmmzproject file, data/System.json and data/MapInfos.json. Parse both JSON files and require a parseable data/MapNNN.json for each positive integer map ID in non-null MapInfos entries. Reject invalid entries, missing files and malformed JSON with a relative path and reason. Return zero on success and nonzero on failure. This checks a subset of project structure and references. It cannot certify playability.
 
-## Proposed usage
+- R6. Keep package destinations in one explicit list so 004 can add MCP configuration, server files, JavaScript, skills and guides through ordinary file mappings. Ship no MCP resources or extension framework in 003. AC2 checks that an unlisted MCP file stays excluded.
+
+## Usage
 
 Run from the studio checkout with the same commit for preview and install.
 
@@ -47,12 +49,12 @@ python3 .agents/skills/validate-mz-project/scripts/validate.py .
 
 ## Acceptance checks and implementation order
 
-After explicit approval, record the decision and scope. Define failing checks first. Use disposable local Git history and simulated game folders. Capture exit codes, diagnostics and before/after path and content snapshots including hidden files.
+Define failing checks first. Build the validator and package (AC1, AC6), then preview and preflight (AC2–AC3), then install and check (AC4–AC5). Use disposable local Git history and simulated game folders. Capture exit codes, diagnostics and before/after path and content snapshots including hidden files.
 
 | ID | Requirements | Failure case and passing evidence |
 |---|---|---|
 | AC1 | R5 | Remove the marker, corrupt JSON, supply an invalid map ID and omit a referenced map in separate runs. Each fails with the affected path. A valid fixture with a null slot and map 1 passes. All snapshots remain unchanged. |
-| AC2 | R1, R2 | Seed a studio-only file and change a profile after commit A. Preview A from a newer checkout. Only listed paths plus the manifest appear. Unknown and incomplete revisions fail. All previews leave the target unchanged. |
+| AC2 | R1, R2, R6 | Seed a studio-only file and change a profile after commit A. Preview A from a newer checkout. Only listed paths plus the manifest appear. Unknown and incomplete revisions fail. All previews leave the target unchanged. |
 | AC3 | R2, R3, R5 | Try an invalid project, existing AGENTS.md, a blocked parent, a symlink to an outside folder and an existing manifest separately. Installation fails before any write inside or outside the target. |
 | AC4 | R1–R3 | Install A on a clean fixture with unrelated content. Compare every added file against A and independently recompute manifest hashes. Preserve all prior bytes. Repeat installation and verify refusal without changes. |
 | AC5 | R4 | Check a clean install from a newer checkout. Then edit one managed file and remove another. Report both paths and preserve local work. Reject a missing, malformed or escaping manifest without reading outside the target. |

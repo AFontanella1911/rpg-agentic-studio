@@ -2,13 +2,13 @@
 
 ## Current state
 
-The owner accepted 001 and 002. [003](../specs/003-studio-distribution/spec.md) is in draft review. Implementation is pending owner approval.
+The owner accepted 001 and 002. [003](../specs/003-studio-distribution/spec.md) is approved for implementation. Owner acceptance is pending.
 
 ## Decisions for 003
 
 The creator makes a separate game project in RPG Maker MZ. Install only game development resources into its root. Use disposable simulated projects for initial checks.
 
-Review the proposed package layout, pinned installation and conflict policy, and the minimum project and map reference checks. Real MZ validation remains pending.
+Use explicit file mappings for pinned installs. Reserve MCP integration for 004. Real MZ validation remains pending.
 
 ## Milestones
 
@@ -16,7 +16,7 @@ Review the proposed package layout, pinned installation and conflict policy, and
 |---|---|---|---|
 | [001](../specs/001-studio-foundation/spec.md) | Accepted | Studio architecture and operating model | Walk through a scoped task and a blocked task |
 | [002](../specs/002-agent-profiles/spec.md) | Accepted | Codex profiles and delegation | Observe developer and independent QA on a disposable change; add other roles on demand |
-| [003](../specs/003-studio-distribution/spec.md) | Draft | Studio distribution, skills and bootstrap | Verify pinned install, local edit detection and isolated validation |
+| [003](../specs/003-studio-distribution/spec.md) | In progress | Studio distribution, skills and bootstrap | Verify pinned install, local edit detection and isolated validation |
 | 004 | Planned | MZ MCP integration | Prove scoped write, render, playtest and recovery |
 | 005 | Planned | Plugin and asset discovery | Compare a native option and a candidate with cost and license |
 | 006 | Planned | Pixel art pipeline | Import one validated sprite and inspect movement |

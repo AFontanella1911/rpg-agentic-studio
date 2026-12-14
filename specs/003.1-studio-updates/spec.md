@@ -1,6 +1,6 @@
 # 003.1 — Updating an installed Studio
 
-Status: APPROVED for implementation. On 2026-12-14 the owner authorized draft 0fe8428 under the [constitution](../../CONSTITUTION.md). [003](../003-studio-distribution/spec.md) remains the baseline.
+Status: VERIFIED, awaiting owner acceptance. On 2026-12-14 the owner authorized draft 0fe8428 under the [constitution](../../CONSTITUTION.md). [003](../003-studio-distribution/spec.md) remains the baseline.
 
 ## Outcome
 
@@ -35,4 +35,16 @@ Use disposable Git histories and simulated MZ projects. Define failing tests fir
 
 ## Owner decisions
 
-The owner approved the 005 minimum and stop-on-conflict policy. Verification and acceptance remain pending.
+The owner approved the 005 minimum and stop-on-conflict policy. Owner acceptance remains pending.
+
+## Engineering evidence (2026-12-14)
+
+All five new checks initially failed or errored. After implementation, python3 -m unittest discover -s tests -v passed 23/23 in the existing Python environment with Pillow.
+
+- AC1 PASS. Offline supported layouts passed. Incomplete, unsafe and invalid hash entries failed without writes.
+- AC2 PASS. Preview classified pinned files and rejected unknown revisions, divergent history, forged hashes and a mismatched layout.
+- AC3 PASS. Late edits, missing files, occupied additions, symlinks, invalid manifests and invalid MZ data blocked updates with unchanged snapshots.
+- AC4 PASS. Three fixture upgrades matched independent bytes and hashes. Repeating each preserved timestamps and inodes. Additional simulated projects using real Git blobs passed check, preview-update, update and check for 22c4677 to 1212af2, 328596f to 1212af2 and 1212af2 to 0829c8d.
+- AC5 PASS. An injected second-write failure reported both paths and preserved the original manifest. Restoring a full backup into a clean folder passed check. Existing distribution checks passed.
+
+No live game was updated. The updater requires a backup for recovery from partial writes.

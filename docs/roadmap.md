@@ -6,7 +6,7 @@ The owner accepted 001 through [006.1](../specs/006.1-asset-studio-workflow/spec
 
 ## Delivery order
 
-Implement [003.1](../specs/003.1-studio-updates/spec.md) first so a game can adopt later Studio improvements safely. Then work through 007 and 008 one at a time. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Review the verification evidence for [003.1](../specs/003.1-studio-updates/spec.md) first so a game can adopt later Studio improvements safely. Then work through 007 and 008 one at a time. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -19,7 +19,7 @@ Implement [003.1](../specs/003.1-studio-updates/spec.md) first so a game can ado
 | [005](../specs/005-plugin-asset-discovery/spec.md) | Accepted | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
 | [006](../specs/006-rpg-asset-studio/spec.md) | Accepted | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
 | [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Accepted | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
-| [003.1](../specs/003.1-studio-updates/spec.md) | Approved, in progress | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
+| [003.1](../specs/003.1-studio-updates/spec.md) | Verified, awaiting owner acceptance | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
 | 007 | Planned | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
 | 008 | Planned | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | 009 | Planned | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |

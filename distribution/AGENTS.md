@@ -9,3 +9,5 @@ Use [resource discovery](.agents/skills/discover-resources/SKILL.md) when choosi
 For authorized delegation, specify the spec and criterion IDs, baseline, inputs, allowed paths, expected results, checks and stop conditions. The [RPG Maker Engineer](.codex/agents/rpg-maker-engineer.toml) is the sole writer for approved MZ changes. The [QA Engineer](.codex/agents/qa-engineer.toml) requires a read-only parent sandbox for independent verification. If unavailable, report independent verification as unverified. Report evidence by criterion and leave acceptance to the owner.
 
 For authorized MZ work follow the [local MCP guide](studio/mcp/README.md). Check the project target first. Keep write sessions separate from read-only QA.
+
+For local graphics preparation use the [Asset Studio guide](studio/asset-studio/README.md). Preserve source files and keep drafts outside engine folders.

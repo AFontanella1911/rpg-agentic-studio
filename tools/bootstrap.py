@@ -17,6 +17,13 @@ PACKAGE = {
         ".codex/config.toml", "studio/mcp/package.json", "studio/mcp/package-lock.json",
         "studio/mcp/launch.py", "studio/mcp/map_guard.py", "studio/mcp/README.md", "studio/mcp/.gitignore",
         "AGENTS.md", ".agents/skills/discover-resources/SKILL.md", SKILL + "SKILL.md", VALIDATOR,
+        'studio/asset-studio/index.html',
+        'studio/asset-studio/app.js',
+        'studio/asset-studio/app.css',
+        'studio/asset-studio/server.py',
+        'studio/asset-studio/studio.py',
+        'studio/asset-studio/requirements.txt',
+        'studio/asset-studio/README.md',
         "studio/docs/starting-a-project.md", "studio/templates/project-brief.md",
     )
 }

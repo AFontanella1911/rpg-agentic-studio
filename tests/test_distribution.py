@@ -57,6 +57,7 @@ class ProjectFixture(unittest.TestCase):
                      'studio/asset-studio/requirements.txt',
                      'studio/asset-studio/README.md',
                      '.agents/skills/discover-resources/SKILL.md',
+                     '.agents/skills/discover-resources/scripts/plugin_checks.py',
                      PROFILE, '.codex/agents/rpg-maker-engineer.toml', '.codex/config.toml',
                      'studio/mcp/package.json', 'studio/mcp/package-lock.json',
                      'studio/mcp/launch.py', 'studio/mcp/map_guard.py', 'studio/mcp/README.md', 'studio/mcp/.gitignore'):

@@ -62,16 +62,17 @@ class ExitPackage(ProjectFixture):
         self.assertEqual([s['action'] for s in steps], [s['action'] for s in trace()['steps']])
         self.assertFalse(any('force' in s or s['action'] == 'eval' for s in steps))
         self.git('checkout', '-qf', self.rev)
-        self.git('rm', 'distribution/'+CHECK, 'distribution/'+GUIDE)
+        additions = (CHECK, GUIDE, '.agents/skills/discover-resources/scripts/plugin_checks.py')
+        self.git('rm', *('distribution/' + name for name in additions))
         self.git('commit', '-qm', '006.1')
         old = self.git('rev-parse', 'HEAD')
         self.git('checkout', self.rev, '--', 'distribution')
-        self.git('commit', '-qm', '007')
+        self.git('commit', '-qm', 'current')
         new = self.git('rev-parse', 'HEAD')
         manifest = self.game / '.studio/manifest.json'
         record = json.loads(manifest.read_text())
         record['revision'] = old
-        for name in (CHECK, GUIDE):
+        for name in additions:
             (self.game / name).unlink()
             del record['files'][name]
         manifest.write_text(json.dumps(record))

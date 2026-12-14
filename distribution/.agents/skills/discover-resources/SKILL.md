@@ -24,3 +24,22 @@ Use current creator documentation, distributor listings and the terms covering t
 Lead with the recommendation, decisive trade-off and next check. Keep comparisons short. Separate known limitations from untested compatibility. Never claim a test ran without evidence. If nothing fits, explain the blocker.
 
 Keep this task read-only. Do not fetch candidate files, spend money, install, import or run experiments. Leave project preferences and adoption decisions with the game owner. Ask separately before any playground trial.
+
+## Plugin handoff for a separately authorized trial
+
+Discovery ends with a recommendation. Pass the selected version, evidence, constraints, allowed paths and one observable success condition to the Engineer. Compare a native event, a prepared asset and a script with the plugin. Name the behavior that justifies the extra dependency.
+
+- Engineer alone works on a disposable copy. Close other writers. Check the target, back up every affected file outside the project and record the full inventory. Review settings, plugin commands and documented prerequisites. Inspect registry data without executing JavaScript.
+- Use [plugin_checks.py](scripts/plugin_checks.py) from a Python session at the game root. Supply reviewed entries in registry order and only documented earlier dependencies. This checks explicit declarations. It cannot infer conflicts, save compatibility or undocumented requirements.
+
+```python
+import runpy
+checks = runpy.run_path(".agents/skills/discover-resources/scripts/plugin_checks.py")
+checks["check_order"](entries, plugin_name, required_before)
+checks["check_hashes"](expected)
+```
+
+Here entries is a list of name/status dictionaries, plugin_name is the enabled plugin and required_before is a list of names. Set expected to a mapping of every authorized path to its expected current SHA-256 hex digest. Check all paths together immediately before each change and recovery. Stop on any exception or unexpected diff. Record new hashes only after verifying the exact change.
+
+- Run identical normal inputs in fresh sessions with the plugin enabled, disabled and re-enabled. Compare captures before and after the action, verify control inputs still work and record errors. A failed launch cannot prove a missing effect. QA independently reviews evidence and inventories read-only.
+- For recovery, verify backup hashes and all current hashes first. Restore exact bytes, including dependent events and registry order. Compare the full inventory. Preflight cannot prevent concurrent writes or roll back an interrupted restore. Stop on interruption and preserve the backups.

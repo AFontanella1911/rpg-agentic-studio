@@ -14,9 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ".agents/skills/validate-mz-project/"
 VALIDATOR = SKILL + "scripts/validate.py"
 MANIFEST = ".studio/manifest.json"
+PLUGIN_CHECKS = ".agents/skills/discover-resources/scripts/plugin_checks.py"
 PACKAGE = {
     dest: "distribution/" + dest for dest in (
-        "studio/mcp/check_exit.py", "studio/mcp/gated-exit.md",
+        PLUGIN_CHECKS, "studio/mcp/check_exit.py", "studio/mcp/gated-exit.md",
         ".codex/config.toml", "studio/mcp/package.json", "studio/mcp/package-lock.json",
         "studio/mcp/launch.py", "studio/mcp/map_guard.py", "studio/mcp/README.md", "studio/mcp/.gitignore",
         "AGENTS.md", ".agents/skills/discover-resources/SKILL.md", SKILL + "SKILL.md", VALIDATOR,
@@ -39,9 +40,10 @@ def full_id(value):
     return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", value)
 
 
-LAYOUT_006 = frozenset(PACKAGE) - {"studio/mcp/check_exit.py", "studio/mcp/gated-exit.md"}
+LAYOUT_007 = frozenset(PACKAGE) - {PLUGIN_CHECKS}
+LAYOUT_006 = LAYOUT_007 - {"studio/mcp/check_exit.py", "studio/mcp/gated-exit.md"}
 LAYOUT_005 = frozenset(p for p in LAYOUT_006 if not p.startswith("studio/asset-studio/"))
-LAYOUTS = (LAYOUT_005, LAYOUT_006, frozenset(PACKAGE))
+LAYOUTS = (LAYOUT_005, LAYOUT_006, LAYOUT_007, frozenset(PACKAGE))
 
 
 def git(*args):

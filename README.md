@@ -38,7 +38,7 @@ python3 tools/bootstrap.py update "$game" --revision "$revision"
 python3 tools/bootstrap.py check "$game"
 ```
 
-The updater accepts complete 005, 006, 006.1 and 007 layouts. Both commits must be available locally. Select the same commit or a descendant containing the full current package. The offline check compares files with their recorded checksums. Updates additionally verify the baseline against Git and repeat preflight before writing.
+The updater accepts complete 005, 006, 006.1, 007 and 008 layouts. Both commits must be available locally. Select the same commit or a descendant containing the full current package. The offline check compares files with their recorded checksums. Updates additionally verify the baseline against Git and repeat preflight before writing.
 
 Resolve any reported conflicts manually, preserving local work, then preview again. No dependencies are installed. The manifest is written last. A disk error can leave a partial update. If interrupted, move the affected folder aside, restore the complete backup into a clean location and run check on the restored project before retrying.
 

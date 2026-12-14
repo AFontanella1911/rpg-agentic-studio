@@ -17,7 +17,7 @@ class Updates(ProjectFixture):
         self.history()
         self.later = self.git('rev-parse', 'HEAD')
         self.git('checkout', '-qf', self.rev)
-        extra = ['distribution/studio/mcp/check_exit.py', 'distribution/studio/mcp/gated-exit.md']
+        extra = ['distribution/' + bootstrap.PLUGIN_CHECKS, 'distribution/studio/mcp/check_exit.py', 'distribution/studio/mcp/gated-exit.md']
         self.git('rm', '-qr', 'distribution/studio/asset-studio', *extra)
         (self.repo / PROFILE).write_text('old')
         self.old = self.commit('005')

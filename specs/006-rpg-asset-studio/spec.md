@@ -1,8 +1,8 @@
 # 006 — RPG Asset Studio
 
-Status: DRAFT
+Status: APPROVED
 
-On 2026-12-14 the owner endorsed a visual library for all game art with manual and bulk workflows. This proposed first release awaits approval under the [constitution](../../CONSTITUTION.md). Implementation and owner acceptance are separate decisions.
+On 2026-12-14 the owner endorsed a visual library for all game art with manual and bulk workflows. The owner approved A–C at e946a71 and isolated Pillow installation under the [constitution](../../CONSTITUTION.md). Implementation and owner acceptance are separate decisions.
 
 ## Outcome
 

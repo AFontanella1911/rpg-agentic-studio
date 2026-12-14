@@ -1,0 +1,76 @@
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "distribution/studio/asset-studio"))
+try:
+    from PIL import Image
+except ImportError:
+    raise unittest.SkipTest("Run with the isolated asset studio environment")
+from studio import Library, process
+
+
+def png(image):
+    buf = io.BytesIO()
+    image.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+class Assets(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name) / "art"
+        self.lib = Library(self.root)
+        self.data = png(Image.new("RGB", (4, 3), "red"))
+
+    def test_scan(self):
+        inbox = self.root / "inbox"
+        (inbox / "nested").mkdir()
+        (inbox / "nested/a.png").write_bytes(self.data)
+        (inbox / "a.png").write_bytes(self.data)
+        (inbox / "bad.png").write_bytes(b"bad")
+        (inbox / "link").symlink_to(self.root.parent)
+        self.lib.scan()
+        self.lib.scan()
+        self.lib.add("nested/a.png", self.data)
+        self.assertEqual(len(self.lib.items), 3)
+        self.assertEqual(sum(bool(x.get("error")) for x in self.lib.items.values()), 1)
+        with self.assertRaises(ValueError):
+            self.lib.add("../escape", self.data)
+        self.assertEqual((inbox / "a.png").read_bytes(), self.data)
+
+    def test_export(self):
+        key = self.lib.add("a.png", self.data)
+        self.assertEqual(self.lib.batch([key], True)[0]["status"], "review")
+        settings = dict(crop=[1, 0, 2, 3], scale=2, pad=1, key="#00ff00")
+        self.lib.save(key, dict(category="Items", source="Test", terms="Own", cleared=True,
+                                settings=settings))
+        lib = Library(self.root)
+        self.assertEqual(lib.items[key]["category"], "Items")
+        self.assertEqual(lib.batch([key], True)[0]["status"], "ready")
+        self.assertEqual(lib.batch([key], True)[0]["status"], "review")
+        with Image.open(next((self.root / "processed").glob("*.png"))) as out:
+            self.assertEqual(out.size, (6, 8))
+            self.assertEqual(out.getpixel((1, 1)), (255, 0, 0, 255))
+            self.assertEqual(out.getpixel((0, 0))[3], 0)
+        self.assertEqual(process(self.data, {"key":"#ff0000"})[0].getbbox(), None)
+
+    def test_walk(self):
+        img = Image.new("RGBA", (32, 32))
+        for i in range(16):
+            img.putpixel((8*(i%4)+3, 8*(i//4)+6), (i, 0, 0, 255))
+        s = dict(walk=True, cell=[8, 8], rows=[3, 2, 1, 0], poses=[2, 1, 0])
+        out, warnings = process(png(img), s)
+        self.assertFalse(warnings)
+        self.assertEqual(out.size, (24, 32))
+        self.assertEqual(out.getpixel((3, 6))[0], 14)
+        with self.assertRaises(ValueError):
+            process(png(img), dict(s, poses=[0, 1, 4]))
+        img.putpixel((3, 6), (0, 0, 0, 0))
+        with self.assertRaises(ValueError):
+            process(png(img), s)
+        img.putpixel((3, 7), (0, 0, 0, 255))
+        self.assertEqual(len(process(png(img), s)[1]), 2)

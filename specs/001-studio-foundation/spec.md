@@ -2,7 +2,7 @@
 
 Status: APPROVED
 
-Owner acceptance of results: pending
+Owner acceptance of results: accepted on 2026-12-14 for the seven tabletop checks.
 
 ## Owner decision (2026-12-14)
 The owner approved the constitution and 001 for the studio operating model and its seven tabletop checks only. The reviewed texts have these Git blob IDs before status and evidence updates.

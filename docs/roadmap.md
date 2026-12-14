@@ -4,9 +4,9 @@
 
 The owner accepted 001 through [005](../specs/005-plugin-asset-discovery/spec.md). Discovery checks passed for plugins, graphics and audio. The game repository owns creative direction and adoption decisions. The original playground has no studio installation.
 
-## Planning for 006
+## 006 verification
 
-[RPG Asset Studio](../specs/006-rpg-asset-studio/spec.md) is in progress. The proposed first release covers a mixed-art library, shared browser and bulk processing, and one walking sprite verified on a playground copy. A–C and isolated Pillow installation are approved. Additional export presets, layers and AI remain proposals. Owner acceptance is pending.
+[RPG Asset Studio](../specs/006-rpg-asset-studio/spec.md) passed AC1–AC5. The first release covers a mixed-art library, shared browser and bulk processing, and one walking sprite verified on a playground copy. A–C and isolated Pillow installation are approved. Additional export presets, layers and AI remain proposals. Owner acceptance is pending.
 
 ## Milestones
 
@@ -17,7 +17,7 @@ The owner accepted 001 through [005](../specs/005-plugin-asset-discovery/spec.md
 | [003](../specs/003-studio-distribution/spec.md) | Accepted | Studio distribution, skills and bootstrap | Verify pinned install, local edit detection and isolated validation |
 | [004](../specs/004-mz-mcp-integration/spec.md) | Accepted | MZ MCP integration | Prove scoped write, render, playtest and recovery |
 | [005](../specs/005-plugin-asset-discovery/spec.md) | Accepted | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
-| [006](../specs/006-rpg-asset-studio/spec.md) | In progress | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
+| [006](../specs/006-rpg-asset-studio/spec.md) | Awaiting acceptance | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
 | 007 | Planned | Automated playtesting | Catch a deliberately broken exit in a disposable copy |
 | 008 | Planned | RPG design knowledge | Verify one reproducible d20 check and CTB example |
 | 009 | Planned | End-to-end validation | Play the tavern scenario and inspect evidence |

@@ -33,6 +33,10 @@ python3 .agents/skills/validate-mz-project/scripts/validate.py .
 
 Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pack with what the project already provides. The [resource discovery skill](distribution/.agents/skills/discover-resources/SKILL.md) checks costs, terms and compatibility. It leaves purchases, installation and game decisions to the owner.
 
+## Prepare graphics
+
+[Asset Studio](distribution/studio/asset-studio/README.md) provides local folder import, a searchable library, reversible transforms, walking previews and batch PNG export. Use the same isolated Pillow environment for the editor and asset tests. The first engine preset supports single walking characters. Engine import remains a separate approved operation.
+
 ## Optional MZ MCP integration on macOS
 
 Fresh installs include [local MCP configuration and setup instructions](distribution/studio/mcp/README.md) for macOS. Bootstrap does not download dependencies. Install the pinned package separately only in an authorized test copy. Use the [simulated project check](specs/004-mz-mcp-integration/checks.md) before attempting the scenario on a copy of rpg-studio-playground. Keep my-first-rpg separate.

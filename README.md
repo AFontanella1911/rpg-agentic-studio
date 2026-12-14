@@ -21,6 +21,27 @@ python3 tools/bootstrap.py check "$game"
 
 Installation adds game-specific instructions, two profiles, a validation skill, a first-session guide, a brief template and a checksum manifest. Existing destination files block installation. Run check again to detect missing or edited package files. Automatic updates and conflict merging are outside the current scope.
 
+## Update an installed Studio
+
+Close the editor and stop other writers. Back up the entire project folder outside the game, including hidden files. From the Studio checkout, select a reviewed local commit and preview the changes.
+
+```sh
+game="/path/to/my-game"
+revision="$(git rev-parse HEAD)"
+python3 tools/bootstrap.py preview-update "$game" --revision "$revision"
+```
+
+Check the two revisions and the paths marked add, change or unchanged. If the preview succeeds and you want those changes, use the same shell and revision.
+
+```sh
+python3 tools/bootstrap.py update "$game" --revision "$revision"
+python3 tools/bootstrap.py check "$game"
+```
+
+The updater accepts complete 005, 006 and 006.1 layouts. Both commits must be available locally. Select the same commit or a descendant containing the full current package. The offline check compares files with their recorded checksums. Updates additionally verify the baseline against Git and repeat preflight before writing.
+
+Resolve any reported conflicts manually, preserving local work, then preview again. No dependencies are installed. The manifest is written last. A disk error can leave a partial update. If interrupted, move the affected folder aside, restore the complete backup into a clean location and run check on the restored project before retrying.
+
 ## Start a game session
 
 Open the game folder in Codex and ask it to validate the project and help plan the first playable minute. Follow the [first-session guide](distribution/studio/docs/starting-a-project.md). To run the read-only structure and map reference check yourself, run this from the game root.

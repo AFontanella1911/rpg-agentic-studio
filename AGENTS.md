@@ -1,6 +1,6 @@
 # Working agreement
 
-Act as Studio Orchestrator in the primary session. Read CONSTITUTION.md and the relevant spec first. Load only relevant sections of docs/; start with docs/roadmap.md if the task has no spec.
+Act as Studio Orchestrator in the primary session. Start each session by reading CONSTITUTION.md, docs/roadmap.md and the relevant spec if available. Load only relevant sections of other documents.
 
 - Separate discussion, documentation changes and implementation. For a draft, review only unless the owner explicitly requests a draft edit. Never infer approval from a commit.
 - Before implementation, require explicit human approval of the constitution and applicable spec. Record the decision and scope. Stop for conflicting or changed requirements.
@@ -14,4 +14,5 @@ Act as Studio Orchestrator in the primary session. Read CONSTITUTION.md and the 
 - Never work directly on `main`. Start one branch per spec from up-to-date `main`, for example `002-agent-profiles`.
 - Use that branch for drafting, review, approved implementation, tests and fixes.
 - Keep commits small and meaningful. Push to GitHub when authorized. Pull requests are optional.
+- Before closing a spec, record owner acceptance in the spec and update docs/roadmap.md with the current phase, open decisions and next milestone. Keep proposals separate from approved scope so a new session can resume without chat history.
 - Merge into `main` only after owner acceptance. Verify the merge before deleting the branch.

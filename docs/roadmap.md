@@ -2,11 +2,11 @@
 
 ## Current state
 
-The owner accepted 001 through [009](../specs/009-first-game-validation/spec.md), including 003.1 and 006.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
+The owner accepted 001 through [009.1](../specs/009.1-game-engineering-standards/spec.md), including 003.1 and 006.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
 
 ## Delivery order
 
-Review 009.1 verification for owner acceptance. Adoption in any game is a separate decision. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Apply the engineering guidance in the next game sprint and use observed friction to select the next Studio milestone. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -23,13 +23,13 @@ Review 009.1 verification for owner acceptance. Adoption in any game is a separa
 | [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
 | [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
-| [009.1](../specs/009.1-game-engineering-standards/spec.md) | Verified, awaiting owner acceptance | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
+| [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 
 ## Decisions before each milestone
 
-- 009.1 — Decide when to keep code local, configure existing behavior or extract a shared component. Preserve native MZ behavior outside the intended scope.
+- Next milestone is open. Check whether a second use case justifies shared behavior before proposing new tooling.
 
-## Proposals after 009
+## Proposals after 009.1
 
 Pick the next problem from actual game work. These IDs reserve discussion topics. Skip or reorder them if a native feature, existing skill or short recipe suffices.
 

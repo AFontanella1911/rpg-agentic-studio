@@ -1,6 +1,6 @@
 # 009.1 — Game engineering standards
 
-Status: VERIFIED on synthetic cases, pending owner acceptance under the [constitution](../../CONSTITUTION.md). On 2026-12-15 the owner approved implementation of fcb3373 for the Studio package, profiles, documentation and synthetic checks only. No delegation or game update authorized.
+Status: ACCEPTED under the [constitution](../../CONSTITUTION.md). On 2026-12-15 the owner approved implementation of fcb3373 for the Studio package, profiles, documentation and synthetic checks only. On 2026-12-15 the owner accepted AC1–AC5 at 884a1e4, authorized the local merge and separately approved updating the game workspace and applying the guidance from the next sprint. No preemptive refactor.
 
 ## Outcome
 

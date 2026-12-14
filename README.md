@@ -29,9 +29,13 @@ Open the game folder in Codex and ask it to validate the project and help plan t
 python3 .agents/skills/validate-mz-project/scripts/validate.py .
 ```
 
+## Optional MZ integration (004 in progress)
+
+Fresh installs include [local MCP configuration and setup instructions](distribution/studio/mcp/README.md) for macOS. Bootstrap does not download dependencies. Install the pinned package separately only in an authorized test copy. Use the [simulated project check](specs/004-mz-mcp-integration/checks.md) before attempting the scenario on a copy of rpg-studio-playground. Keep my-first-rpg separate.
+
 ## Verification and roadmap
 
-Run `python3 -m unittest discover -s tests -v` from the studio root. The tests use disposable simulated projects. A separate Codex CLI session discovered both profiles and ran the installed skill. Delegation from the installed package and execution in the MZ editor remain unverified. MCP integration is planned for 004.
+Run `python3 -m unittest discover -s tests -v` from the studio root. The tests use disposable simulated projects. A separate Codex CLI session discovered both profiles and ran the installed skill. See [004 evidence](specs/004-mz-mcp-integration/spec.md) for specialist checks. Rendering and gameplay still need a real MZ project.
 
 [Operating model](specs/001-studio-foundation/spec.md) · [Agent profiles](specs/002-agent-profiles/spec.md) · [Distribution and evidence](specs/003-studio-distribution/spec.md) · [Roadmap](docs/roadmap.md)
 

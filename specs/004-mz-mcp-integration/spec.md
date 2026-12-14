@@ -32,7 +32,17 @@ After approval, define failing tests first. Run AC1–AC3 and AC5 on disposable 
 | AC4 | R4 | A wrong expected line fails. Capture the innkeeper on screen and the correct dialogue after walking and interacting. Record errors separately. |
 | AC5 | R5 | An intervening map edit blocks restoration. A clean repeat restores the exact original snapshot, including unrelated changes. |
 
-All criteria are UNVERIFIED. Simulated tests cannot establish real rendering or gameplay. No dependency installation, specialist runs or real project access have occurred for this draft.
+## Evidence on 2026-12-14
+
+[Reproduction steps](checks.md). Tested f825874 on macOS, Codex CLI 0.177.4, Node 25.8.2, npm 11.11.1. All nine tests passed via python3 -m unittest discover -s tests -v. Separate noninteractive sessions used temporary per-tool approvals for inspection and Engineer create_npc. The first run exposed a missing parentId in the synthetic map index. A clean repeat used parentId 0.
+
+- AC1 PASS. A fresh Git fixture used preview, install, check and standalone validation before npm ci. The lockfile matches published 1.4.0 integrity. Existing config blocks installation.
+- AC2 PASS on macOS. The Engineer saw six tools including create_npc. Independent QA saw seven without it. Both verified the local project. The QA CLI logged a config reload warning but used its startup configuration. A separate direct create_npc probe against a disposable protected server returned EPERM with unchanged bytes. A nested Node write was also denied. The Engineer parent shares its write tools. Never use that parent for QA.
+- AC3 PASS on simulated data. Preview followed by one apply changed only data/Map001.json. Independent qa_engineer confirmed Innkeeper at (2,2), action trigger, exact text, unchanged remaining map and zero reference warnings. All 4,081 files matched across QA. The absent sprite warning is expected.
+- AC4 UNVERIFIED. No engine, sprites or live map were available. Repeat with a visible character and include the negative dialogue test.
+- AC5 PASS on simulated data. The conflict test refused stale checks and restoration. The Engineer restored the original from the saved copy. All 4,081 SHA-256 entries matched the baseline including an unrelated marker edit.
+
+Keep 004 open for the licensed playground run and owner acceptance.
 
 ## Deferred
 

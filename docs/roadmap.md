@@ -2,11 +2,11 @@
 
 ## Current state
 
-The owner accepted 001, 002 and [003](../specs/003-studio-distribution/spec.md). AC1–AC6 passed on simulated projects. A fresh Codex CLI session discovered the installed profiles and ran the skill. Delegation from the installed package, independent QA and real MZ execution remain unverified.
+The owner accepted 001, 002 and [003](../specs/003-studio-distribution/spec.md). AC1–AC6 passed on simulated projects. A fresh Codex CLI session discovered the installed profiles and ran the skill. 004 subsequently verified delegation and independent QA on simulated data. Real MZ execution remains unverified.
 
-## Planning for 004
+## 004 verification
 
-[004](../specs/004-mz-mcp-integration/spec.md) is in progress. Use Redseb 1.4.0 for one NPC interaction. Verify QA write isolation and reserve live rendering and playtesting for a licensed project.
+[004](../specs/004-mz-mcp-integration/spec.md) is in progress. Redseb 1.4.0 passed simulated NPC creation, QA isolation and recovery. Next, create a licensed playground and test a visible NPC, rendering, movement, dialogue and recovery on a disposable copy.
 
 For 005, evaluate a reusable CTB plugin before considering custom work. No plugin has been selected.
 

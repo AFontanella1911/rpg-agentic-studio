@@ -48,6 +48,7 @@ class ProjectFixture(unittest.TestCase):
         for name in ('AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/project-brief.md', SCRIPT,
                      '.agents/skills/validate-mz-project/SKILL.md',
+                     'studio/mcp/check_exit.py', 'studio/mcp/gated-exit.md',
                      'studio/asset-studio/index.html',
                      'studio/asset-studio/app.js',
                      'studio/asset-studio/app.css',

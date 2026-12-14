@@ -17,10 +17,11 @@ class Updates(ProjectFixture):
         self.history()
         self.later = self.git('rev-parse', 'HEAD')
         self.git('checkout', '-qf', self.rev)
-        self.git('rm', '-qr', 'distribution/studio/asset-studio')
+        extra = ['distribution/studio/mcp/check_exit.py', 'distribution/studio/mcp/gated-exit.md']
+        self.git('rm', '-qr', 'distribution/studio/asset-studio', *extra)
         (self.repo / PROFILE).write_text('old')
         self.old = self.commit('005')
-        self.git('checkout', self.rev, '--', 'distribution/studio/asset-studio', PROFILE)
+        self.git('checkout', self.rev, '--', 'distribution/studio/asset-studio', PROFILE, *extra)
         self.middle = self.commit('006')
         (self.repo / PROFILE).write_text('new')
         self.target = self.commit('006.1')
@@ -29,7 +30,7 @@ class Updates(ProjectFixture):
         (self.repo / PROFILE).write_text('dirty')
         self.new = dict(self.sources, **{PROFILE: b'new'})
         self.original = {k: v for k, v in self.sources.items()
-                         if not k.startswith('studio/asset-studio/')}
+                         if k in bootstrap.LAYOUT_005}
         self.original[PROFILE] = b'old'
         self.manifest = self.game / MANIFEST
         self.seed(self.old, self.original)

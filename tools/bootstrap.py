@@ -16,6 +16,7 @@ VALIDATOR = SKILL + "scripts/validate.py"
 MANIFEST = ".studio/manifest.json"
 PACKAGE = {
     dest: "distribution/" + dest for dest in (
+        "studio/mcp/check_exit.py", "studio/mcp/gated-exit.md",
         ".codex/config.toml", "studio/mcp/package.json", "studio/mcp/package-lock.json",
         "studio/mcp/launch.py", "studio/mcp/map_guard.py", "studio/mcp/README.md", "studio/mcp/.gitignore",
         "AGENTS.md", ".agents/skills/discover-resources/SKILL.md", SKILL + "SKILL.md", VALIDATOR,
@@ -38,8 +39,9 @@ def full_id(value):
     return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", value)
 
 
-LAYOUT_005 = frozenset(p for p in PACKAGE if not p.startswith("studio/asset-studio/"))
-LAYOUTS = (LAYOUT_005, frozenset(PACKAGE))
+LAYOUT_006 = frozenset(PACKAGE) - {"studio/mcp/check_exit.py", "studio/mcp/gated-exit.md"}
+LAYOUT_005 = frozenset(p for p in LAYOUT_006 if not p.startswith("studio/asset-studio/"))
+LAYOUTS = (LAYOUT_005, LAYOUT_006, frozenset(PACKAGE))
 
 
 def git(*args):
@@ -59,8 +61,10 @@ def package_at(revision, historical=False):
                 meta, path = row.split(b"\t", 1)
                 entries[path.decode()] = meta
         layout = PACKAGE.keys()
-        if historical and not any(PACKAGE[p] in entries for p in layout - LAYOUT_005):
-            layout = LAYOUT_005
+        if historical:
+            layout = {p for p, source in PACKAGE.items() if source in entries}
+            if layout not in LAYOUTS:
+                raise ValueError("unsupported historical package layout")
         files = {}
         for dest, source in PACKAGE.items():
             if dest not in layout:

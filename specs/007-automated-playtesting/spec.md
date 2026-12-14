@@ -1,6 +1,6 @@
 # 007 — Automated playtesting of a gated exit
 
-Status: APPROVED for implementation. On 2026-12-14 the owner authorized revision 6ef9101, including the same-map scenario and scoped Engineer and independent QA runs on a disposable copy under the [constitution](../../CONSTITUTION.md).
+Status: VERIFIED, awaiting owner acceptance. On 2026-12-14 the owner authorized revision 6ef9101, including the same-map scenario and scoped Engineer and independent QA runs on a disposable copy under the [constitution](../../CONSTITUTION.md).
 
 ## Outcome
 
@@ -39,3 +39,17 @@ Define failing fixture checks first, then implement the result check and package
 Human acceptance follows verification.
 
 On 2026-12-14 the owner granted a single setup exception for the disposable copy. Restore only pinned MCP dependencies from the local cache with `npm ci --offline --ignore-scripts --no-audit --no-fund`.
+
+## Engineering evidence (2026-12-14)
+
+The two new tests failed before implementation. At 9c8a17e the existing Python environment with Pillow passed all 25 tests via `python3 -m unittest discover -s tests -v`. The [installed recipe](../../distribution/studio/mcp/gated-exit.md) describes reproduction and exit codes.
+
+- AC1 PASS. A complete trace returned 0. Wrong map, position and dialogue returned 1. Missing evidence, a timeout and tool failure returned 2.
+- AC2 PASS. Fresh installation and simulated upgrade passed. A separate fixture populated from 006.1 commit 1212af2 upgraded to 9c8a17e, adding only the guide and checker and updating the manifest. The installed checker accepted the good browser result and rejected the fault.
+- AC3 browser observations. On a disposable MZ 1.10.0 copy, the Engineer added events 1 and 2 using previously unused switch 20. The Orchestrator ran MCP 1.4.0 with the default project write protection. The 14 inputs produced "Exit locked.", departure from (8,5), "Exit unlocked." and arrival at (12,6) on map 1.
+- AC4 browser observations. The Engineer changed only the transfer X coordinate. The real faulty run completed every input and passed reference validation. The checker returned 1 at finalState.x, expected 12 and observed 13. After guarded repair, a fresh run returned 0 and its trace matched the first byte for byte.
+- AC5 recovery. The Engineer restored the original map with map_guard.py. All 5,397 file hashes matched the pre-edit inventory. The existing stale-checksum test refused both check and restore without losing intervening edits.
+
+Three fresh browser runs used identical inputs and left project hashes unchanged. All logged a browser permissions-policy error for unload, also seen in 004. No native editor run was attempted. The copy used the pre-007 package for MCP. The checker ran outside the copy and was separately verified in the upgraded fixture.
+
+Independent QA reviewed saved results in a separate read-only Codex session after the initial session declined the writable parent. AC3 and AC4 passed. AC5 initially lacked the stale-checksum log in the review folder. A second read-only review passed AC5 after the guard fixture was repeated and the logs supplied. QA inspected saved evidence and did not drive the browser. Results, requests, checksums and reviews are stored privately outside Git.

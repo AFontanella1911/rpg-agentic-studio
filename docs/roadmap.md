@@ -2,12 +2,13 @@
 
 ## Current state
 
-The owner accepted 001 and 002. Next is planning for 003. Its specification has not been drafted or approved.
+The owner accepted 001 and 002. [003](../specs/003-studio-distribution/spec.md) is in draft review. Implementation is pending owner approval.
 
-## Open decisions for 003
+## Decisions for 003
 
-- Choose a first reusable procedure from the [skills catalog](skills-catalog.md). Candidate Python checks include validating MZ project structure and references between data files.
-- Decide which studio files a separate game project needs and how to preview a pinned revision and detect local edits before copying files.
+The creator makes a separate game project in RPG Maker MZ. Install only game development resources into its root. Use disposable simulated projects for initial checks.
+
+Review the proposed package layout, pinned installation and conflict policy, and the minimum project and map reference checks. Real MZ validation remains pending.
 
 ## Milestones
 
@@ -15,7 +16,7 @@ The owner accepted 001 and 002. Next is planning for 003. Its specification has 
 |---|---|---|---|
 | [001](../specs/001-studio-foundation/spec.md) | Accepted | Studio architecture and operating model | Walk through a scoped task and a blocked task |
 | [002](../specs/002-agent-profiles/spec.md) | Accepted | Codex profiles and delegation | Observe developer and independent QA on a disposable change; add other roles on demand |
-| 003 | Next | Skills and project bootstrap | Preview a pinned install and detect local edits |
+| [003](../specs/003-studio-distribution/spec.md) | Draft | Studio distribution, skills and bootstrap | Verify pinned install, local edit detection and isolated validation |
 | 004 | Planned | MZ MCP integration | Prove scoped write, render, playtest and recovery |
 | 005 | Planned | Plugin and asset discovery | Compare a native option and a candidate with cost and license |
 | 006 | Planned | Pixel art pipeline | Import one validated sprite and inspect movement |

@@ -111,7 +111,7 @@ async function preview(){
   if(!m)return;
   original=original||m.frames>1;
   $('original').classList.toggle('on',original);
-  if(m.error){$('size').textContent='';return msg(m.error,true)}
+  if(m.error){image?.close();image=null;$('size').textContent='';return msg(m.error,true)}
   async function load(i){
     try{
       const response=await post('image',{id:active,original,frame:i,settings:settings()});
@@ -229,7 +229,7 @@ function travel(from,to){
 click('undo',()=>travel(undo,redo));click('redo',()=>travel(redo,undo));
 for(const id of ['pen','erase','pick'])click(id,()=>{tool=id;buttons()});
 click('swap',()=>{
-  if(!active||original)return msg('Select the editable preview first.',true);
+  if(!active||original||items[active].error)return msg('Select the editable preview first.',true);
   swaps.push([$('ink').value,$('target').value]);change();
 });
 click('useInk',()=>{$('remove').checked=true;$('key').value=$('ink').value;change()});
@@ -280,7 +280,13 @@ function choices(){
       const b=icon($('order'),image,id==='poses'?i*w:w,id==='rows'?i*h:0,w,h,name,()=>{
         if(first===null){first=i;b.classList.add('chosen');return}
         const arr=nums(id);[arr[i],arr[first]]=[arr[first],arr[i]];$(id).value=arr;
-        pixels=[];change();
+        const axis=id==='poses'?0:1, size=nums('cell')[axis];
+        pixels=pixels.map(point=>{
+          const copy=point.slice(), pos=Math.floor(point[axis]/size);
+          if(pos===first||pos===i)copy[axis]+=((pos===first?i:first)-pos)*size;
+          return copy;
+        });
+        change();
       });
     });
   }
@@ -290,6 +296,7 @@ function layout(eight){
   const w=sheet.width/(eight?12:3),h=sheet.height/(eight?8:4);
   if(!Number.isInteger(w)||!Number.isInteger(h))return msg('Grid does not fit. Enter a manual crop and cell size.',true);
   function select(index){
+    if((pixels.length||swaps.length)&&!confirm('Start a new extraction and clear current touch-ups?'))return;
     const x=(index%4)*3*w,y=Math.floor(index/4)*4*h;
     fill({walk:true,cell:[w,h],crop:[x,y,w*3,h*4]});
     grid=true;$('grid').classList.add('on');

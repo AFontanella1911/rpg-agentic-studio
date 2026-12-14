@@ -1,5 +1,6 @@
 """Local asset library and reproducible PNG export for RPG Maker MZ."""
 import argparse
+import sys
 import copy
 import hashlib
 import io
@@ -278,6 +279,15 @@ if __name__ == "__main__":
     root = args.project.resolve(strict=True)
     if not (root / "game.rmmzproject").is_file():
         parser.error("Choose an existing MZ project root")
+    # Hold the directory lock for this process, including the browser session.
+    if sys.platform == "darwin" or sys.platform.startswith("linux"):
+        import fcntl
+        import os
+        fd = os.open(root, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error("Asset Studio already has this project open")
     library = Library(root / "art")
     if args.action == "serve":
         from server import serve

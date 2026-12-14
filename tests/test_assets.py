@@ -74,3 +74,31 @@ class Assets(unittest.TestCase):
             process(png(img), s)
         img.putpixel((3, 7), (0, 0, 0, 255))
         self.assertEqual(len(process(png(img), s)[1]), 2)
+
+    def test_batch_and_protected_paths(self):
+        image = Image.new("RGB", (4, 4), "red")
+        gif = io.BytesIO()
+        image.save(gif, "GIF", save_all=True, append_images=[Image.new("RGB", (4, 4), "blue")])
+        ids = [self.lib.add(name, data) for name, data in
+               [("still.png", self.data), ("loop.gif", gif.getvalue()), ("oops", b"broken")]]
+        for k in ids:
+            self.lib.save(k, dict(cleared=True, source="Fixture", terms="Own"))
+        self.assertEqual(self.lib.items[ids[1]]["frames"], 2)
+        report = self.lib.batch(ids)
+        self.assertEqual([x["status"] for x in report], ["ready", "review", "failed"])
+        processed = self.root / "processed"
+        self.assertFalse(list(processed.iterdir()))
+        processed.rmdir()
+        processed.symlink_to(self.root.parent)
+        self.assertEqual(self.lib.batch(ids[:1], True)[0]["status"], "review")
+        self.assertFalse(list(self.root.parent.glob("*.png")))
+
+    def test_color_and_padding(self):
+        im = Image.new("RGBA", (2,1), (12,34,56,255))
+        im.putpixel((1,0), (12,34,57,125))
+        out,_ = process(png(im), dict(key="#0c2238", scale=2, pad=2))
+        self.assertEqual(out.size, (8,6))
+        self.assertEqual(out.getpixel((3,2))[3], 0)
+        self.assertEqual(out.getpixel((4,2)), (12,34,57,125))
+        with self.assertRaises(ValueError):
+            process(png(im), dict(crop=[0,0,3,1]))

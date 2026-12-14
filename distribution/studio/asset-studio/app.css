@@ -48,3 +48,4 @@ dialog{max-width:80%;background:#20262c;border:1px solid #56616b;border-radius:1
 dialog::backdrop{background:#0009}
 #close{float:right}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){body{display:block}main{display:flex;flex-direction:column}#stage{height:45vh;flex:auto}aside:first-child{max-height:300px}header,footer,.bar{flex-wrap:wrap;padding:9px}footer{position:sticky;bottom:0}}
+[hidden]{display:none!important}

@@ -90,11 +90,15 @@ def safe(path):
 
 class Library:
     def __init__(self, root):
-        self.root = safe(root)
+        self._root = safe(root)
         for folder in ("inbox", "originals", "processed"):
             safe(root / folder).mkdir(parents=True, exist_ok=True)
         self.file = safe(root / "catalog.json")
         self.items = json.loads(self.file.read_text()) if self.file.exists() else {}
+
+    @property
+    def root(self):
+        return safe(self._root)
 
     def commit(self):
         tmp = safe(self.root / ".catalog.tmp")
@@ -103,7 +107,7 @@ class Library:
         tmp.replace(self.file)
 
     def add(self, name, data, error=None):
-        if not name or Path(name).is_absolute() or ".." in Path(name).parts or "\\" in name:
+        if not name or "\0" in name or Path(name).is_absolute() or ".." in Path(name).parts or "\\" in name:
             raise ValueError("Invalid relative path")
         key = hashlib.sha256(name.encode()+b"\0"+data).hexdigest()
         if key in self.items:
@@ -149,6 +153,10 @@ class Library:
 
     def save(self, key, values):
         item = self.items[key]
+        if "settings" in values and not isinstance(values["settings"], dict):
+            raise ValueError("Invalid settings")
+        if any(not isinstance(values.get(f, ""), str) for f in ("source", "terms")):
+            raise ValueError("Invalid metadata")
         if values.get("category", item["category"]) not in CATEGORIES:
             raise ValueError("Unknown category")
         if "settings" in values and values["settings"] != item["settings"]:
@@ -210,6 +218,8 @@ if __name__ == "__main__":
         print(json.dumps(library.items, indent=2))
     else:
         ids = args.ids or list(library.items)
+        if any(k not in library.items for k in ids) or (args.preset and args.preset not in library.items):
+            parser.error("Unknown ID. Use scan to list the library.")
         if args.preset:
             for k in ids:
                 settings = library.items[args.preset]["settings"]

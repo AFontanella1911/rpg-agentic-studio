@@ -1,7 +1,8 @@
 """Loopback-only UI for the local library."""
 import io
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler
+from socketserver import TCPServer
 from urllib.parse import unquote
 from studio import HOME, CATEGORIES, LIMIT, read, process
 
@@ -83,7 +84,7 @@ def serve(lib, port):
                 self.send_header("X-Notes", json.dumps(self.notes))
             super().end_headers()
 
-    with HTTPServer(("127.0.0.1", port), Handler) as server:
+    with TCPServer(("127.0.0.1", port), Handler) as server:
         host = "127.0.0.1:" + str(server.server_port)
         print("http://" + host, flush=True)
         server.serve_forever()

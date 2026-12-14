@@ -104,7 +104,7 @@ async function preview(){
   if(!m)return;
   original=original||m.frames>1;
   $('original').classList.toggle('on',original);
-  if(m.error)return msg(m.error,true);
+  if(m.error){$('size').textContent='';return msg(m.error,true)}
   async function load(i){
     try{
       const response=await post('image',{id:active,original,frame:i,settings:settings()});
@@ -153,9 +153,10 @@ async function save(){
 }
 click('metadata',save);click('save',save);
 click('apply',async()=>{
+  if(dirty)return msg('Save the current edits first.',true);
   if(!confirm('Replace settings on checked assets? Rights stay separate.'))return;
   await post('save',{ids:[...checked],values:{settings:settings(),reviewed:false}});
-  await refresh();msg('Settings copied. Review each walk cycle before export.');
+  await refresh();choose(active);msg('Settings copied. Review each walk cycle before export.');
 });
 function report(lines){$('details').textContent=lines.join('\n');$('report').showModal()}
 click('close',()=>$('report').close());

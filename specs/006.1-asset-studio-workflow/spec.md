@@ -1,8 +1,8 @@
 # 006.1 — Asset Studio in game development
 
-Status: DRAFT
+Status: APPROVED
 
-On 2026-12-14 the owner requested improvements and a practical game workflow. Implementation awaits explicit approval under the [constitution](../../CONSTITUTION.md). Retain the [006](../006-rpg-asset-studio/spec.md) boundaries.
+On 2026-12-14 the owner requested improvements and a practical game workflow. The owner approved 567399b on 2026-12-14 including the Engineer import, QA trial and recovery on a disposable playground copy only, under the [constitution](../../CONSTITUTION.md). Retain the [006](../006-rpg-asset-studio/spec.md) boundaries.
 
 ## Outcome
 

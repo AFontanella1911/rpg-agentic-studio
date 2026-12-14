@@ -6,9 +6,9 @@ The owner accepted 001 through [006 A–C](../specs/006-rpg-asset-studio/spec.md
 
 ## Current planning
 
-[006.1](../specs/006.1-asset-studio-workflow/spec.md) is in draft review before 007. The proposal connects game sessions to the local library, adds visual character selection and small corrections, and preserves batch replay. Composition and AI remain future proposals. The full drawing editor is deferred.
+[006.1](../specs/006.1-asset-studio-workflow/spec.md) is approved for implementation before 007. The proposal connects game sessions to the local library, adds visual character selection and small corrections, and preserves batch replay. Composition and AI remain future proposals. The full drawing editor is deferred.
 
-For 007, choose an exit scenario and a reproducible broken transfer on a disposable copy. Neither proposal has implementation approval.
+For 007, choose an exit scenario and a reproducible broken transfer on a disposable copy. 007 has no implementation approval.
 
 ## Milestones
 
@@ -20,7 +20,7 @@ For 007, choose an exit scenario and a reproducible broken transfer on a disposa
 | [004](../specs/004-mz-mcp-integration/spec.md) | Accepted | MZ MCP integration | Prove scoped write, render, playtest and recovery |
 | [005](../specs/005-plugin-asset-discovery/spec.md) | Accepted | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
 | [006](../specs/006-rpg-asset-studio/spec.md) | Accepted | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
-| [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Draft | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
+| [006.1](../specs/006.1-asset-studio-workflow/spec.md) | In progress | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
 | 007 | Planned | Automated playtesting | Catch a deliberately broken exit in a disposable copy |
 | 008 | Planned | RPG design knowledge | Verify one reproducible d20 check and CTB example |
 | 009 | Planned | End-to-end validation | Play the tavern scenario and inspect evidence |

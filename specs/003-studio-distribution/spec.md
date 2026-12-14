@@ -1,8 +1,10 @@
 # 003 — Studio distribution, skills and bootstrap
 
-Status: APPROVED
+Status: ACCEPTED
 
-On 2026-12-14 the owner authorized implementation of draft 9ca00a8 with R6 below under the approved constitution at that revision. Owner acceptance remains pending. The [studio constitution](../../CONSTITUTION.md) governs work in this repository.
+On 2026-12-14 the owner accepted AC1–AC6 at 4af8544 based on simulated project evidence. The outstanding verification gaps below remain open.
+
+On 2026-12-14 the owner authorized implementation of draft 9ca00a8 with R6 below under the approved constitution at that revision. The [studio constitution](../../CONSTITUTION.md) governs work in this repository.
 
 ## Outcome
 
@@ -71,7 +73,7 @@ All six initial tests failed before implementation. At de00c73, python3 -m unitt
 - AC5 PASS. Check detected the edited instructions and missing QA profile together and rejected missing, malformed and escaping manifests.
 - AC6 PASS for isolated files. Installed links resolved, profile bytes matched A and validation detected a removed map after removing the temporary studio checkout. The guide covers notes, creative decisions, a playable goal and approval.
 
-Live Codex discovery, independent QA and real MZ execution remain UNVERIFIED. The bootstrap runs preflight using the local tool checkout. The selected commit supplies the distributed files. Owner acceptance remains pending.
+Live Codex discovery, independent QA and real MZ execution remain UNVERIFIED. The bootstrap runs preflight using the local tool checkout. The selected commit supplies the distributed files.
 
 ## Out of scope
 

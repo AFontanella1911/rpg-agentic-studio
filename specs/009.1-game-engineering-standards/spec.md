@@ -1,6 +1,6 @@
 # 009.1 — Game engineering standards
 
-Status: APPROVED for implementation under the [constitution](../../CONSTITUTION.md). On 2026-12-15 the owner approved implementation of fcb3373 for the Studio package, profiles, documentation and synthetic checks only. No delegation or game update authorized.
+Status: VERIFIED on synthetic cases, pending owner acceptance under the [constitution](../../CONSTITUTION.md). On 2026-12-15 the owner approved implementation of fcb3373 for the Studio package, profiles, documentation and synthetic checks only. No delegation or game update authorized.
 
 ## Outcome
 
@@ -30,3 +30,13 @@ Define failing packaging checks and expected design decisions first. Then update
 ## Boundaries
 
 No new role, runtime framework, map editor, automatic rewrite, live game changes or dependency installation. Use synthetic cases. The owner decides separately whether to adopt the package in a game or authorize a concrete refactor.
+
+## Verification (2026-12-15)
+
+- AC1 PASS. Both new packaging tests failed before implementation. At 65829d3 the existing environment with Pillow passed 30/30 via `python3 -m unittest discover -s tests -v`. Disposable fixtures populated from 22c4677, 328596f, 1212af2, f7267dc and d73e068 upgraded successfully. Installed files matched the package and game-owned notes survived. A modified managed file on 008 and an occupied template in the synthetic history blocked updates without writes.
+- AC2 PASS by walkthrough. Local event state and a text edit required no new system.
+- AC3 PASS by walkthrough. The compatible rooms share rendering and retain separate content. A different camera contract justifies deferral.
+- AC4 PASS by design review and a synthetic Node probe. It detected both the fixed portrait and the bypassed predecessor.
+- AC5 PASS by walkthrough and package inspection. The state decision includes an old-save check. The package gained only a generic skill and template alongside instruction and profile changes.
+
+See the [case decisions and limits](checks.md). No live MZ run, specialist execution, game update or actual refactor took place. These checks do not establish future agent behavior in a real project.

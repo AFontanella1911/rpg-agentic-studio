@@ -6,7 +6,7 @@ The owner accepted 001 through [004](../specs/004-mz-mcp-integration/spec.md). A
 
 ## Planning for 005
 
-[005](../specs/005-plugin-asset-discovery/spec.md) is in draft review. The proposal covers plugin and asset discovery in one Markdown skill. Turn order and sprite comparisons are test cases only. The game repository owns creative direction and adoption decisions. Implementation approval is pending.
+[005](../specs/005-plugin-asset-discovery/spec.md) is approved for implementation. Scope covers plugin and asset discovery in one Markdown skill. Turn order and sprite comparisons are test cases only. The game repository owns creative direction and adoption decisions. Owner acceptance is pending.
 
 ## Milestones
 
@@ -16,7 +16,7 @@ The owner accepted 001 through [004](../specs/004-mz-mcp-integration/spec.md). A
 | [002](../specs/002-agent-profiles/spec.md) | Accepted | Codex profiles and delegation | Observe developer and independent QA on a disposable change; add other roles on demand |
 | [003](../specs/003-studio-distribution/spec.md) | Accepted | Studio distribution, skills and bootstrap | Verify pinned install, local edit detection and isolated validation |
 | [004](../specs/004-mz-mcp-integration/spec.md) | Accepted | MZ MCP integration | Prove scoped write, render, playtest and recovery |
-| [005](../specs/005-plugin-asset-discovery/spec.md) | Draft | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
+| [005](../specs/005-plugin-asset-discovery/spec.md) | In progress | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
 | 006 | Planned | Pixel art pipeline | Import one validated sprite and inspect movement |
 | 007 | Planned | Automated playtesting | Catch a deliberately broken exit in a disposable copy |
 | 008 | Planned | RPG design knowledge | Verify one reproducible d20 check and CTB example |

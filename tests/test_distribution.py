@@ -48,6 +48,7 @@ class Distribution(unittest.TestCase):
         for name in ('AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/project-brief.md', SCRIPT,
                      '.agents/skills/validate-mz-project/SKILL.md',
+                     '.agents/skills/discover-resources/SKILL.md',
                      PROFILE, '.codex/agents/rpg-maker-engineer.toml', '.codex/config.toml',
                      'studio/mcp/package.json', 'studio/mcp/package-lock.json',
                      'studio/mcp/launch.py', 'studio/mcp/map_guard.py', 'studio/mcp/README.md', 'studio/mcp/.gitignore'):

@@ -1,8 +1,8 @@
 # 005 — Plugin and asset discovery
 
-Status: DRAFT
+Status: APPROVED
 
-The owner requested both plugins and assets on 2026-12-14. Implementation awaits explicit approval under the [approved constitution](../../CONSTITUTION.md). Owner acceptance is separate.
+The owner requested both plugins and assets on 2026-12-14. The owner approved implementation of d6e4668 on 2026-12-14 under the [approved constitution](../../CONSTITUTION.md). Owner acceptance is separate.
 
 ## Outcome
 
@@ -18,7 +18,7 @@ Given a request for a capability or resource, the Orchestrator can recommend usi
 
 ## Plan and acceptance checks
 
-After approval, record the scope and define failing examples before editing the distribution. Write the skill, include it in the bootstrap file list, then exercise it in a fresh disposable installation.
+Scope covers a single skill, bootstrap integration and AC1–AC5 on disposable installations. Define failing examples before editing the distribution. Write the skill, include it in the bootstrap file list, then exercise it in a fresh disposable installation.
 
 | ID | Requirements | Failure case and passing evidence |
 |---|---|---|

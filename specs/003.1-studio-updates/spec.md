@@ -1,6 +1,6 @@
 # 003.1 — Updating an installed Studio
 
-Status: VERIFIED, awaiting owner acceptance. On 2026-12-14 the owner authorized draft 0fe8428 under the [constitution](../../CONSTITUTION.md). [003](../003-studio-distribution/spec.md) remains the baseline.
+Status: ACCEPTED. On 2026-12-14 the owner authorized draft 0fe8428 under the [constitution](../../CONSTITUTION.md). [003](../003-studio-distribution/spec.md) remains the baseline.
 
 ## Outcome
 
@@ -35,7 +35,7 @@ Use disposable Git histories and simulated MZ projects. Define failing tests fir
 
 ## Owner decisions
 
-The owner approved the 005 minimum and stop-on-conflict policy. Owner acceptance remains pending.
+The owner approved the 005 minimum and stop-on-conflict policy. On 2026-12-14 the owner accepted AC1–AC5 at ef3e148, including manual recovery from backup.
 
 ## Engineering evidence (2026-12-14)
 

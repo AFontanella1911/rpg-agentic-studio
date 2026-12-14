@@ -2,11 +2,11 @@
 
 ## Current state
 
-The owner accepted 001 through [006.1](../specs/006.1-asset-studio-workflow/spec.md). AC1–AC5 passed, including visual character selection, batch replay, independent QA and recovery on a disposable playground copy. The original playground has no studio installation. The game repository owns creative direction and adoption decisions.
+The owner accepted 001 through 006.1 and [003.1](../specs/003.1-studio-updates/spec.md). All five update checks passed on disposable fixtures. Recovery from interrupted writes requires a backup. The original playground has no Studio installation.
 
 ## Delivery order
 
-Review the verification evidence for [003.1](../specs/003.1-studio-updates/spec.md) first so a game can adopt later Studio improvements safely. Then work through 007 and 008 one at a time. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Draft 007 next, then work through 007 and 008 one at a time. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -19,14 +19,13 @@ Review the verification evidence for [003.1](../specs/003.1-studio-updates/spec.
 | [005](../specs/005-plugin-asset-discovery/spec.md) | Accepted | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
 | [006](../specs/006-rpg-asset-studio/spec.md) | Accepted | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
 | [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Accepted | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
-| [003.1](../specs/003.1-studio-updates/spec.md) | Verified, awaiting owner acceptance | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
-| 007 | Planned | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
+| [003.1](../specs/003.1-studio-updates/spec.md) | Accepted | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
+| 007 | Next | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
 | 008 | Planned | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | 009 | Planned | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
-- 003.1 — Support 005 onward and stop on conflicts. Verify on disposable fixtures.
 - 007 — Pick a gate condition, destination and deliberate fault. Extend MCP access only if the scenario requires it.
 - 008 — Choose a small test mechanic. Compare native events, JavaScript and plugins. On a disposable copy verify plugin compatibility, dependencies, load order, configuration and recovery. Each game chooses its own plugins and rules.
 - 009 — Define the adventure, scope and expected outcomes in the game repository. The Orchestrator can propose an original adventure without reference material. Record only reusable workflow findings here. Game acceptance and Studio acceptance are separate.

@@ -2,13 +2,11 @@
 
 ## Current state
 
-The owner accepted 001, 002 and [003](../specs/003-studio-distribution/spec.md). AC1–AC6 passed on simulated projects. A fresh Codex CLI session discovered the installed profiles and ran the skill. 004 subsequently verified delegation and independent QA on simulated data and a licensed MZ copy.
+The owner accepted 001 through [004](../specs/004-mz-mcp-integration/spec.md). AC1–AC5 passed on a disposable copy of the stock MZ map, including independent QA, browser playtest and recovery. The original playground has no studio installation. The tavern interior and native editor playtest remain separate work.
 
-## 004 verification
+## Planning for 005
 
-[004](../specs/004-mz-mcp-integration/spec.md) passed AC1–AC5 on a disposable copy of the stock MZ map. Owner acceptance remains pending. The original playground has no studio installation. The tavern interior and native editor playtest remain separate work.
-
-For 005, evaluate a reusable CTB plugin before considering custom work. No plugin has been selected.
+Compare a native MZ option with a reusable plugin or asset. Record cost, license, compatibility and removal steps. CTB is a candidate for evaluation. No plugin has been selected and no 005 spec has been approved.
 
 ## Milestones
 
@@ -17,8 +15,8 @@ For 005, evaluate a reusable CTB plugin before considering custom work. No plugi
 | [001](../specs/001-studio-foundation/spec.md) | Accepted | Studio architecture and operating model | Walk through a scoped task and a blocked task |
 | [002](../specs/002-agent-profiles/spec.md) | Accepted | Codex profiles and delegation | Observe developer and independent QA on a disposable change; add other roles on demand |
 | [003](../specs/003-studio-distribution/spec.md) | Accepted | Studio distribution, skills and bootstrap | Verify pinned install, local edit detection and isolated validation |
-| [004](../specs/004-mz-mcp-integration/spec.md) | Awaiting acceptance | MZ MCP integration | Prove scoped write, render, playtest and recovery |
-| 005 | Planned | Plugin and asset discovery | Compare a native option and a candidate with cost and license |
+| [004](../specs/004-mz-mcp-integration/spec.md) | Accepted | MZ MCP integration | Prove scoped write, render, playtest and recovery |
+| 005 | Next | Plugin and asset discovery | Compare a native option and a candidate with cost and license |
 | 006 | Planned | Pixel art pipeline | Import one validated sprite and inspect movement |
 | 007 | Planned | Automated playtesting | Catch a deliberately broken exit in a disposable copy |
 | 008 | Planned | RPG design knowledge | Verify one reproducible d20 check and CTB example |

@@ -1,6 +1,8 @@
 # 004 — RPG Maker MZ MCP integration
 
-Status: APPROVED
+Status: ACCEPTED
+
+On 2026-12-14 the owner accepted AC1–AC5 at 46198b0, including the browser playtest on a disposable licensed playground copy.
 
 On 2026-12-14 the owner approved implementation of f6c8943 under the [approved constitution](../../CONSTITUTION.md) at e1e37fd. Scope covers temporary dependency installation, official bootstrap and separate Engineer and QA checks on a disposable simulated project. Defer licensed runtime checks until available. Owner acceptance is separate.
 
@@ -52,7 +54,7 @@ Tested af5b455 on a disposable Git copy of the MZ 1.10.0 playground with Chrome 
 - AC4 PASS. QA rendered 816 by 624 pixels, walked from (8,6) to (8,5), pressed OK and captured “The north road is closed.” All six steps passed and the deliberately wrong line was rejected. Both browser operations logged an unload permissions-policy error. The read-only Git launcher reported denied cache creation. Neither interrupted the checks.
 - AC5 PASS. Engineer restored the original bytes with the checksum guard. All 5,389 hashes matched the baseline. The source playground remained unchanged.
 
-Screenshots and JSON reports are private local evidence outside Git. Owner acceptance pending.
+Screenshots and JSON reports are private local evidence outside Git.
 
 ## Deferred
 

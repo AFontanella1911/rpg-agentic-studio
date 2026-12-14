@@ -29,7 +29,7 @@ Open the game folder in Codex and ask it to validate the project and help plan t
 python3 .agents/skills/validate-mz-project/scripts/validate.py .
 ```
 
-## Optional MZ integration (004 in progress)
+## Optional MZ MCP integration on macOS
 
 Fresh installs include [local MCP configuration and setup instructions](distribution/studio/mcp/README.md) for macOS. Bootstrap does not download dependencies. Install the pinned package separately only in an authorized test copy. Use the [simulated project check](specs/004-mz-mcp-integration/checks.md) before attempting the scenario on a copy of rpg-studio-playground. Keep my-first-rpg separate.
 

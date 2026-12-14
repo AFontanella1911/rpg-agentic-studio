@@ -29,4 +29,4 @@ After approval, define failing examples before changing behavior. Build the proj
 | AC4 | R5 | Reopen a 006 catalog, edit and replay in CLI. Compare decoded RGBA, preserve originals, block stale reviews and prevent copying strokes to unrelated files. |
 | AC5 | R6 | Block unclear rights. With explicit trial approval, verify one merchant on a disposable playground copy, inspect the diff and movement, then restore the baseline. |
 
-All checks are UNVERIFIED. Full drawing tools, layers, AI generation, new dependencies and permanent game changes are outside this proposal.
+AC1–AC5 passed on 2026-12-14. See [verification evidence and limitations](checks.md). Owner acceptance is pending. Full drawing tools, layers, AI generation, new dependencies and permanent game changes are outside this proposal.

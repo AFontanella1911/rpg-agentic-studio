@@ -35,7 +35,7 @@ Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pac
 
 ## Prepare graphics
 
-[Asset Studio](distribution/studio/asset-studio/README.md) provides local folder import, a searchable library, reversible transforms, walking previews and batch PNG export. Use the same isolated Pillow environment for the editor and asset tests. The first engine preset supports single walking characters. Engine import remains a separate approved operation.
+[Asset Studio](distribution/studio/asset-studio/README.md) provides local folder import, a searchable library, reversible transforms, walking previews and batch PNG export. Use the same isolated Pillow environment for the editor and asset tests. Select a character visually from a standard eight-character sheet, recolor clothing and correct individual pixels. Export a single walking character. Engine import remains a separate approved operation. See the [merchant workflow](distribution/studio/docs/starting-a-project.md#example-a-town-merchant).
 
 ## Optional MZ MCP integration on macOS
 

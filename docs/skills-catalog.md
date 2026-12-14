@@ -1,4 +1,11 @@
-# Proposed skills
+# Studio skills
+
+## Distributed procedures
+
+- [Validate MZ projects](../distribution/.agents/skills/validate-mz-project/SKILL.md) checks project structure and map references.
+- [Discover resources](../distribution/.agents/skills/discover-resources/SKILL.md) compares plugins and assets against available options without installing them.
+
+## Proposed capabilities
 
 Logical capabilities only. Add a reusable procedure when a real task needs it.
 

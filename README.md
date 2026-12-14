@@ -1,16 +1,14 @@
 # RPG Agentic Studio
 
-A lightweight, spec-driven toolkit for directing RPG development with Codex.
-The studio is reusable; games, licensed assets and engine files belong in separate repositories.
+A personal, spec-driven RPG Maker MZ studio for Codex. One human directs the game; the primary session coordinates five specialists as needed.
 
-**Status:** documentation scaffold only. No agents, integrations or dependencies installed.
+**Design stage only.** No agent profiles, skills, MCP servers or game assets are installed. The role and skill catalogs are proposals, not executable configuration.
 
 ## Start in VS Code
-Open this folder and read [AGENTS.md](AGENTS.md), the [constitution](CONSTITUTION.md)
-and [Spec 001](specs/001-studio-foundation/spec.md).
-Ask Codex to review the draft, flag ambiguities and stop for approval.
-After approval, plan and test the smallest useful workflow before adding more roles.
+Open this repository and ask Codex:
 
-- `.codex/agents/`: future specialist profiles. The primary session is the lead.
-- `.agents/skills/`: reusable procedures, added only when needed.
-- `specs/`: versioned requirements and acceptance evidence.
+> Read AGENTS.md, CONSTITUTION.md and specs/001-studio-foundation/spec.md. Check the six-role design against the tavern scenario. Report gaps and wait for approval. Do not edit files.
+
+[Vision](docs/vision.md) · [Architecture](docs/architecture.md) · [Roles](docs/agent-responsibilities.md) · [Skills](docs/skills-catalog.md) · [Integrations](docs/integration-strategy.md) · [Roadmap](docs/roadmap.md)
+
+[Spec 001](specs/001-studio-foundation/spec.md) defines the operating model. Approving it does not authorize implementation of later milestones.

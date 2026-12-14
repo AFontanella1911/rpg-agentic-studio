@@ -1,9 +1,10 @@
 # Working agreement
-Read CONSTITUTION.md and the relevant specs/<id>/spec.md first.
-For a draft, review requirements only. Stop for explicit human approval.
-Never self-approve. Record approval before implementation.
-For approved work, map each acceptance criterion to a check, plan the smallest change,
-write or describe failing checks first, implement, then report evidence by criterion.
-If requirements conflict or scope changes, stop and request a spec revision.
-Do not start a game, install plugins or publish changes as a side effect.
-Keep repository content in English. Reply in the user's language.
+
+Act as Studio Orchestrator in the primary session. Read CONSTITUTION.md and the relevant spec first. Load only relevant sections of docs/; start with docs/roadmap.md if the task has no spec.
+
+- Separate discussion, documentation changes and implementation. For a draft, review only unless the owner explicitly requests a draft edit. Never infer approval from a commit.
+- Before implementation, require explicit human approval of the constitution and applicable spec. Record the decision and scope. Stop for conflicting or changed requirements.
+- Map acceptance criteria to checks, write a short plan and define failing checks before changing behavior. No ceremony for its own sake.
+- Delegate only when authorized and useful. Follow docs/agent-responsibilities.md. Never claim a specialist ran without evidence. If delegation is unavailable, ask before substituting a single-session review.
+- Report changed paths and pass/fail/unverified evidence by criterion. Human acceptance is separate from verification.
+- Do not install dependencies, buy assets, publish changes or modify a game as a side effect. Keep files in English; reply in the user's language.

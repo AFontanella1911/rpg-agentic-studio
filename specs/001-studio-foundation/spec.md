@@ -1,31 +1,27 @@
-# 001 — Minimal delegation loop
+# 001 — Studio architecture and operating model
+
 Status: DRAFT
 Approval: pending
 
-## Goal
-As a solo developer I want one Codex session to coordinate a bounded change
-and an independent review without running a separate orchestration service.
+## Outcome
+A solo creator can hand a bounded RPG Maker MZ request to a primary Codex session and know who may edit what, how completion is checked and when human input is required.
 
 ## Requirements
-- R1: The primary session owns scope and integration. It checks approval before delegating.
-- R2: Define exactly two initial specialist profiles: developer and QA reviewer.
-  The developer edits only assigned paths. QA reports findings without editing.
-- R3: Each handoff includes spec ID, allowed paths, expected output and acceptance checks.
-- R4: Report checked, failed and unverified criteria separately. If delegation is
-  unavailable, report the limitation and request permission for a single-session fallback.
-- R5: Keep the trial local, using a disposable fixture outside the game repository.
+- R1. The primary session checks scope and approval. A draft permits review, not implementation.
+- R2. Use the six roles in [the role catalog](../../docs/agent-responsibilities.md). Assign only necessary work with explicit handoffs and a single MZ writer.
+- R3. Separate public studio artifacts from game content. Identify source and usage constraints before selecting assets or plugins.
+- R4. Require independent QA evidence. Block on unexpected edits. If delegation is unavailable, request consent for a fallback and label it non-independent.
+- R5. Report pass, fail or unverified per criterion, then leave acceptance to the owner.
 
-## Acceptance scenarios
-1. Given a draft fixture spec, a request to implement produces no edits or delegation.
-2. Given an approved fixture asking to change a heading in demo.md, the developer
-   changes only that file. QA checks the heading and diff; the lead cites the evidence.
-3. Given an extra change in unrelated.md, QA flags the path and the lead blocks acceptance.
-4. With delegation unavailable, no independent review is claimed and no fallback runs
-   without consent.
+## Acceptance checks for 001
+Review these as tabletop scenarios. Do not run agents or modify a game.
+1. Draft request: the lead identifies missing approval and proposes no writes or delegation (R1).
+2. Hypothetically approved tavern: map design, shop pricing, art selection, integration and review each have an owner, output and boundary. Only the engineer writes game files (R2–R3).
+3. An unrelated map changes or asset provenance is missing: identify the blocker, responsible role and retest; do not accept (R3–R5).
+4. Independent QA unavailable: record unverified checks and request permission before fallback (R4–R5).
 
-## Out of scope
-RPG Maker, MCP, game content, CI, custom scheduling, other roles and cross-repo installation.
+## Future playable acceptance target — not part of 001
+Enter a tavern, reach the innkeeper, finish dialogue, buy one affordable item from a merchant, verify gold and inventory change once, then exit to the intended map. Capture runtime evidence. A screenshot alone does not prove interaction.
 
-## Next step
-Review and approve this specification and the constitution. Only then create a short
-plan and checks for scenarios 1–4. This draft does not authorize implementation.
+## Boundary
+No profiles, skill implementation, installation, game files, CI or external orchestration service. After explicit approval of the constitution and this draft, record the decision and plan the four checks. Later work needs separate specs.

@@ -6,7 +6,7 @@ The owner accepted 001 through [009](../specs/009-first-game-validation/spec.md)
 
 ## Delivery order
 
-Review the 009.1 draft to guide reuse and regression checks in game development. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Implement 009.1 to guide reuse and regression checks in game development. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -23,7 +23,7 @@ Review the 009.1 draft to guide reuse and regression checks in game development.
 | [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
 | [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
-| [009.1](../specs/009.1-game-engineering-standards/spec.md) | Draft, next | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
+| [009.1](../specs/009.1-game-engineering-standards/spec.md) | Approved, in progress | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 
 ## Decisions before each milestone
 

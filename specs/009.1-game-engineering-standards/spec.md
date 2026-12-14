@@ -1,12 +1,12 @@
 # 009.1 — Game engineering standards
 
-Status: DRAFT for owner review under the [constitution](../../CONSTITUTION.md). Implementation, delegation and game updates are pending separate authorization.
+Status: APPROVED for implementation under the [constitution](../../CONSTITUTION.md). On 2026-12-15 the owner approved implementation of fcb3373 for the Studio package, profiles, documentation and synthetic checks only. No delegation or game update authorized.
 
 ## Outcome
 
 Make the smallest maintainable change when a game adds content. The [009 retrospective](../009-first-game-validation/spec.md) found that local presentation code could be copied for each new scene. Give the existing roles a practical way to decide what varies, what should be shared and what must keep working.
 
-## Proposed contract
+## Contract
 
 1. **Orchestrator.** In distribution/AGENTS.md, trigger a short design review for new systems, repeated behavior or changes to shared hooks, state or data formats. Inspect relevant game notes, existing code and native MZ options first. Include the chosen approach, reason, affected consumers and one regression check in the existing task plan. Routine text or asset edits need no separate design document.
 2. **Engineer.** Update the existing profile. Prefer native events and existing APIs. Keep content values such as IDs, coordinates and asset names identifiable at the point of use. Configure existing behavior before copying it. Keep responsibilities separate where they change independently. A local constant or table can be enough. Avoid mandatory external files, base classes and new plugins per scene.

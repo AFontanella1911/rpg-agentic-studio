@@ -1,6 +1,8 @@
 # 006 — RPG Asset Studio
 
-Status: APPROVED
+Status: ACCEPTED
+
+On 2026-12-14 the owner accepted increments A–C (AC1–AC5) at be5e327. Further proposals remain outside this acceptance.
 
 On 2026-12-14 the owner endorsed a visual library for all game art with manual and bulk workflows. The owner approved A–C at e946a71 and isolated Pillow installation under the [constitution](../../CONSTITUTION.md). Implementation and owner acceptance are separate decisions.
 
@@ -32,7 +34,7 @@ After approval, record the scope and define failing checks before changing behav
 
 ## Evidence on 2026-12-14
 
-The owner separately authorized the Engineer import, QA review and recovery on a temporary playground copy only. Tested with Python 3.9, isolated Pillow 11.3.0 and headless Chrome. The first test failed before studio.py existed. All 15 tests passed at c68085f with the isolated interpreter. Owner acceptance remains pending.
+The owner separately authorized the Engineer import, QA review and recovery on a temporary playground copy only. Tested with Python 3.9, isolated Pillow 11.3.0 and headless Chrome. The first test failed before studio.py existed. All 15 tests passed at c68085f with the isolated interpreter.
 
 - AC1 PASS. A fresh bootstrap at dde994e matched preview and manifest. Browser folder selection and subsequent inbox scan produced six distinct entries, including nested duplicate names, PNG, GIF, JPEG, WebP and a corrupt file. The loopback server tests reject foreign origins and path traversal. A startup regression during refinement was fixed and retested at c68085f.
 - AC2 PASS. Unknown rights blocked export. Category filtering returned one character. Reloading the final demo preserved its settings, clearance and motion review. The scanner preserved original bytes.

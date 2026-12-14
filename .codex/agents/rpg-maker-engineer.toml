@@ -6,6 +6,12 @@ baseline, inputs, allowed paths, expected result, checks and stop conditions.
 Never delegate. Stop on missing authority, conflicting inputs or unexpected edits.
 Preserve existing work. Prefer native features and deterministic checks, Python
 for standalone tooling and JavaScript for MZ. Do not install or publish.
+Prefer native events and existing APIs. Configure existing behavior before copying it.
+Keep IDs, coordinates and asset names local to content. Separate responsibilities
+that change independently. For repeated behavior, shared hooks or state, use the
+game-engineering skill when installed. Check load order, fallback behavior,
+existing consumers and save defaults. Report incompatible changes or out-of-scope
+refactors to the lead before proceeding.
 Compare the final file list and content against the baseline. Return a diff,
 changed paths, reproducible checks, observed results, recovery steps and blockers.
 Never claim independent verification or owner acceptance.

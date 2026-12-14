@@ -15,9 +15,10 @@ SKILL = ".agents/skills/validate-mz-project/"
 VALIDATOR = SKILL + "scripts/validate.py"
 MANIFEST = ".studio/manifest.json"
 PLUGIN_CHECKS = ".agents/skills/discover-resources/scripts/plugin_checks.py"
+ENGINEERING = (".agents/skills/game-engineering/SKILL.md", "studio/templates/architecture.md")
 PACKAGE = {
     dest: "distribution/" + dest for dest in (
-        PLUGIN_CHECKS, "studio/mcp/check_exit.py", "studio/mcp/gated-exit.md",
+        *ENGINEERING, PLUGIN_CHECKS, "studio/mcp/check_exit.py", "studio/mcp/gated-exit.md",
         ".codex/config.toml", "studio/mcp/package.json", "studio/mcp/package-lock.json",
         "studio/mcp/launch.py", "studio/mcp/map_guard.py", "studio/mcp/README.md", "studio/mcp/.gitignore",
         "AGENTS.md", ".agents/skills/discover-resources/SKILL.md", SKILL + "SKILL.md", VALIDATOR,
@@ -40,10 +41,11 @@ def full_id(value):
     return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", value)
 
 
-LAYOUT_007 = frozenset(PACKAGE) - {PLUGIN_CHECKS}
+LAYOUT_008 = frozenset(PACKAGE).difference(ENGINEERING)
+LAYOUT_007 = LAYOUT_008 - {PLUGIN_CHECKS}
 LAYOUT_006 = LAYOUT_007 - {"studio/mcp/check_exit.py", "studio/mcp/gated-exit.md"}
 LAYOUT_005 = frozenset(p for p in LAYOUT_006 if not p.startswith("studio/asset-studio/"))
-LAYOUTS = (LAYOUT_005, LAYOUT_006, LAYOUT_007, frozenset(PACKAGE))
+LAYOUTS = (LAYOUT_005, LAYOUT_006, LAYOUT_007, LAYOUT_008, frozenset(PACKAGE))
 
 
 def git(*args):

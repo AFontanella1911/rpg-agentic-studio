@@ -1,14 +1,38 @@
 # RPG Agentic Studio
 
-A personal, spec-driven RPG Maker MZ studio for Codex. One human directs the game; the primary session coordinates five specialists as needed.
+Use Codex to plan and develop an RPG Maker MZ game in its own repository. The primary session acts as Studio Orchestrator. Two specialist profiles are available, RPG Maker Engineer and QA Engineer.
 
-**Design stage only.** No agent profiles, skills, MCP servers or game assets are installed. The role and skill catalogs are proposals, not executable configuration.
+## Install into an existing game
 
-## Start in VS Code
-Open this repository and ask Codex:
+Create the game in RPG Maker MZ first. Keep this studio checkout separate. From the studio root, use Git and Python 3 (tested with 3.9.12) to preview a local commit. Replace the example path with the folder containing game.rmmzproject.
 
-> Read AGENTS.md, CONSTITUTION.md and specs/001-studio-foundation/spec.md. Check the six-role design against the tavern scenario. Report gaps and wait for approval. Do not edit files.
+```sh
+game="/path/to/my-game"
+revision="$(git rev-parse HEAD)"
+python3 tools/bootstrap.py preview "$game" --revision "$revision"
+```
 
-[Vision](docs/vision.md) · [Architecture](docs/architecture.md) · [Roles](docs/agent-responsibilities.md) · [Skills](docs/skills-catalog.md) · [Integrations](docs/integration-strategy.md) · [Roadmap](docs/roadmap.md)
+Review the listed paths. If the preview succeeds, run these commands in the same shell.
 
-[Spec 001](specs/001-studio-foundation/spec.md) defines the operating model. Approving it does not authorize implementation of later milestones.
+```sh
+python3 tools/bootstrap.py install "$game" --revision "$revision"
+python3 tools/bootstrap.py check "$game"
+```
+
+Installation adds game-specific instructions, two profiles, a validation skill, a first-session guide, a brief template and a checksum manifest. Existing destination files block installation. Run check again to detect missing or edited package files. Automatic updates and conflict merging are outside the current scope.
+
+## Start a game session
+
+Open the game folder in Codex and ask it to validate the project and help plan the first playable minute. Follow the [first-session guide](distribution/studio/docs/starting-a-project.md). To run the read-only structure and map reference check yourself, run this from the game root.
+
+```sh
+python3 .agents/skills/validate-mz-project/scripts/validate.py .
+```
+
+## Verification and roadmap
+
+Run `python3 -m unittest discover -s tests -v` from the studio root. The tests use disposable simulated projects. A separate Codex CLI session discovered both profiles and ran the installed skill. Delegation from the installed package and execution in the MZ editor remain unverified. MCP integration is planned for 004.
+
+[Operating model](specs/001-studio-foundation/spec.md) · [Agent profiles](specs/002-agent-profiles/spec.md) · [Distribution and evidence](specs/003-studio-distribution/spec.md) · [Roadmap](docs/roadmap.md)
+
+[Vision](docs/vision.md) · [Architecture](docs/architecture.md) · [Roles](docs/agent-responsibilities.md) · [Skills](docs/skills-catalog.md) · [Integrations](docs/integration-strategy.md)

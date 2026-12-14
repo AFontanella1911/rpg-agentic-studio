@@ -2,7 +2,7 @@
 
 ## Current state
 
-The owner accepted 001, 002 and [003](../specs/003-studio-distribution/spec.md). AC1–AC6 passed on simulated projects. Live Codex discovery, independent QA and real MZ execution remain unverified.
+The owner accepted 001, 002 and [003](../specs/003-studio-distribution/spec.md). AC1–AC6 passed on simulated projects. A fresh Codex CLI session discovered the installed profiles and ran the skill. Delegation from the installed package, independent QA and real MZ execution remain unverified.
 
 ## Planning for 004
 

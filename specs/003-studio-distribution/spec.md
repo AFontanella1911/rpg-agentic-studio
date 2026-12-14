@@ -73,7 +73,13 @@ All six initial tests failed before implementation. At de00c73, python3 -m unitt
 - AC5 PASS. Check detected the edited instructions and missing QA profile together and rejected missing, malformed and escaping manifests.
 - AC6 PASS for isolated files. Installed links resolved, profile bytes matched A and validation detected a removed map after removing the temporary studio checkout. The guide covers notes, creative decisions, a playable goal and approval.
 
-Live Codex discovery, independent QA and real MZ execution remain UNVERIFIED. The bootstrap runs preflight using the local tool checkout. The selected commit supplies the distributed files.
+The bootstrap runs preflight using the local tool checkout. The selected commit supplies the distributed files.
+
+## Post-acceptance CLI check (2026-12-14)
+
+PASS for discovery and first-session behavior at a7132ab. Preview and install listed identical paths in a disposable simulated project. A fresh Codex CLI 0.177.4 session with isolated configuration and a read-only sandbox identified the Studio Orchestrator, both profile names and validate-mz-project before reading files. The initial skill listing omitted the description. The session read the skill, ran its validator successfully and proposed a playable tavern interaction pending owner approval. Bootstrap check passed before and after the session. SHA-256 snapshots of project files excluding Git metadata matched.
+
+Delegation from the installed package, independent QA and real MZ execution remain UNVERIFIED.
 
 ## Out of scope
 

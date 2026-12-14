@@ -102,3 +102,27 @@ class Assets(unittest.TestCase):
         self.assertEqual(out.getpixel((4,2)), (12,34,57,125))
         with self.assertRaises(ValueError):
             process(png(im), dict(crop=[0,0,3,1]))
+
+    def test_loopback(self):
+        import subprocess
+        import http.client
+        from urllib.parse import urlsplit
+        root = self.root.parent
+        (root / "game.rmmzproject").touch()
+        with subprocess.Popen([sys.executable, Path(sys.path[0]) / "studio.py", "serve",
+                               "--project", root, "--port", "0"],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as server:
+            try:
+                url = server.stdout.readline().strip()
+                address = urlsplit(url)
+                self.assertEqual(address.hostname, "127.0.0.1")
+                for path, origin, status in [("/list", url, 200), ("/scan", "http://example.org", 403),
+                                             ("/upload", url, 400)]:
+                    conn = http.client.HTTPConnection(address.hostname, address.port, timeout=5)
+                    conn.request("POST", path, b"{}", {"Origin": origin, "X-Name": "../escape"})
+                    response = conn.getresponse()
+                    response.read()
+                    conn.close()
+                    self.assertEqual(response.status, status)
+            finally:
+                server.terminate()

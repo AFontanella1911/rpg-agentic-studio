@@ -85,6 +85,6 @@ def serve(lib, port):
             super().end_headers()
 
     with TCPServer(("127.0.0.1", port), Handler) as server:
-        host = "127.0.0.1:" + str(server.server_port)
+        host = "127.0.0.1:" + str(server.server_address[1])
         print("http://" + host, flush=True)
         server.serve_forever()

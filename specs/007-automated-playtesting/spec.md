@@ -1,6 +1,6 @@
 # 007 — Automated playtesting of a gated exit
 
-Status: DRAFT. Owner review requested. Implementation and specialist runs await explicit authorization under the [constitution](../../CONSTITUTION.md).
+Status: APPROVED for implementation. On 2026-12-14 the owner authorized revision 6ef9101, including the same-map scenario and scoped Engineer and independent QA runs on a disposable copy under the [constitution](../../CONSTITUTION.md).
 
 ## Outcome
 
@@ -36,4 +36,4 @@ Define failing fixture checks first, then implement the result check and package
 | AC4 | The real faulty transfer fails at arrival with expected (12,6) and observed (13,6). The same check passes after repair. Retain the three results outside the project. |
 | AC5 | Verify the Engineer changed only the intended map and only the destination during fault injection. Restore original bytes after testing, compare with the baseline and demonstrate refusal on a stale checksum in a fixture. |
 
-Owner decisions pending: approve this same-map scenario and authorize the scoped Engineer and independent QA runs on a disposable copy. Human acceptance follows verification.
+Human acceptance follows verification.

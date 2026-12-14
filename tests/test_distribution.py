@@ -50,7 +50,7 @@ class Distribution(unittest.TestCase):
                      '.agents/skills/validate-mz-project/SKILL.md',
                      PROFILE, '.codex/agents/rpg-maker-engineer.toml', '.codex/config.toml',
                      'studio/mcp/package.json', 'studio/mcp/package-lock.json',
-                     'studio/mcp/launch.py', 'studio/mcp/README.md', 'studio/mcp/.gitignore'):
+                     'studio/mcp/launch.py', 'studio/mcp/map_guard.py', 'studio/mcp/README.md', 'studio/mcp/.gitignore'):
             folder = self.repo if name.startswith('.codex/agents/') else self.repo / 'distribution'
             self.sources[name] = (folder / name).read_bytes()
         (self.repo / 'distribution/mcp.js').write_text('excluded')

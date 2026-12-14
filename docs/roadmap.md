@@ -6,7 +6,7 @@ The owner accepted 001 through [007](../specs/007-automated-playtesting/spec.md)
 
 ## Delivery order
 
-Review the 008 draft next. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Verify 008 next. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -21,12 +21,12 @@ Review the 008 draft next. Start real game development with 009. Each milestone 
 | [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Accepted | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
 | [003.1](../specs/003.1-studio-updates/spec.md) | Accepted | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
 | [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
-| [008](../specs/008-plugin-integration/spec.md) | Draft, next | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
+| [008](../specs/008-plugin-integration/spec.md) | Approved, in progress | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | 009 | Planned | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
-- 008 — Review the proposed moving-player label test using the bundled TextPicture plugin. Verify dependency order separately on fixtures and confirm specialist scope. Each game chooses its own plugins and rules.
+- 008 — Verify the moving-player label test using the bundled TextPicture plugin. Verify dependency order separately on fixtures. Each game chooses its own plugins and rules.
 - 009 — Define the adventure, scope and expected outcomes in the game repository. The Orchestrator can propose an original adventure without reference material. Record only reusable workflow findings here. Game acceptance and Studio acceptance are separate.
 
 ## Proposals after 009

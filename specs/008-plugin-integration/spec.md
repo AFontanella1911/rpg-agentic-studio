@@ -1,12 +1,12 @@
 # 008 — Plugin integration and gameplay systems
 
-Status: DRAFT for owner review under the [constitution](../../CONSTITUTION.md). No implementation or game edits authorized yet.
+Status: APPROVED for implementation. On 2026-12-14 the owner authorized revision 1f2e940 under the [constitution](../../CONSTITUTION.md). Authorization covers the TextPicture scenario, scoped Engineer edits on the restored disposable copy and independent read-only QA.
 
 ## Outcome
 
 Give the Engineer and QA a short, repeatable way to configure one selected MZ plugin, prove the intended effect in play, detect a configuration mistake and recover. Extend the installed [discovery skill](../../distribution/.agents/skills/discover-resources/SKILL.md) with a concise handoff and verification recipe. Keep the example in Studio test documentation. The game owns plugin selection, rules and balancing.
 
-## Proposed example
+## Approved example
 
 Display a temporary text label while the player can still walk. Compare native Show Text, Show Picture with a prepared image, a script and a bundled plugin. For this test use TextPicture, already present in the stock playground. Its set command supplies text to the next unnamed picture. No custom plugin, download or change to engine source is needed.
 
@@ -33,4 +33,4 @@ Define failing checks first. Verify the installed recipe and simulated cases, th
 | AC4 | Only the enabled flag changes for the fault. The label disappears and returns after repair with identical inputs and successful movement in all three runs. |
 | AC5 | Check project hashes around each run and verify exact full recovery. Demonstrate that a stale checksum for either file blocks recovery before either is overwritten in a fixture. |
 
-Owner decision pending on this example and the scoped Engineer and independent QA runs. Owner acceptance follows verification.
+Owner acceptance follows verification.

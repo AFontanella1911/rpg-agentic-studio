@@ -1,6 +1,6 @@
 # 009 — Validate the Studio through a first playable milestone
 
-Status: AC1 VERIFIED, pending owner acceptance under the [constitution](../../CONSTITUTION.md). On 2026-12-14 the owner authorized AC1 of dba44cb for the permanent game repository, including local Git, Studio 008, initial notes, offline locked MCP dependencies without scripts and read-only verification. AC2–AC5 remain draft. No MZ edits or delegation authorized.
+Status: ACCEPTED by the owner on 2026-12-15 at 1d46389 with verification gaps recorded below under the [constitution](../../CONSTITUTION.md). On 2026-12-14 the owner authorized AC1 of dba44cb for the permanent game repository, including local Git, Studio 008, initial notes, offline locked MCP dependencies without scripts and read-only verification. The Studio authorization covered setup only. Subsequent game work took place separately.
 
 ## Outcome
 
@@ -24,4 +24,15 @@ Keep the brief, setting, maps, rules, plugins, assets, saves and raw playtest ev
 
 PASS. A separate local Git repository preserves the original MZ 1.10.0 project on main and setup on 009-setup. Preview and installation used the accepted Studio commit d73e068. Bootstrap check and structure validation passed. All 1,312 original file hashes matched after setup. An initial aggregate comparison used a different sort order. Repeating with the original path ordering matched exactly.
 
-The locked MCP dependencies installed offline with scripts disabled. The protected launcher returned the expected project and zero reference warnings. A fresh read-only Codex session read the game notes and specialist configurations and summarized the proposed interaction. No gameplay, delegated work or editor playtest was attempted. AC2–AC5 are pending.
+The locked MCP dependencies installed offline with scripts disabled. The protected launcher returned the expected project and zero reference warnings. A fresh read-only Codex session read the game notes and specialist configurations and summarized the proposed interaction. No gameplay, delegated work or editor playtest was attempted. This was the AC1 setup check only.
+
+## Retrospective and acceptance (2026-12-15)
+
+The owner closed 009 following two game sprints. The retrospective inspected game main at 7ffebe6 read-only. No new playtest or specialist session ran during this review.
+
+- AC2 PARTIAL. The game records an approved opening, a repeat interaction and alternate outcomes. The exact timing of the checks relative to authoring was not independently established.
+- AC3 PARTIAL. The game records an accepted playtest. Native event pages implement the branching outcome. The visual update preserved the map data. Structure and Studio integrity checks passed. Writer attribution and a fresh runtime replay were not verified here.
+- AC4 PARTIAL. The game records both routes and recovery of movement. Static reachability covered all 105 open cells. Independent QA and rejection of a deliberately wrong expectation remain unverified. The game also lists audio review as open.
+- AC5 PASS. The owner played the milestone and reported positive results. The review found scene-specific identifiers, presentation and collision behavior coupled in one plugin. The next step is to guide reuse decisions before a second use case leads to duplication.
+
+Acceptance closes this Studio milestone without treating unverified checks as passed. No follow-up game edits are authorized by this record.

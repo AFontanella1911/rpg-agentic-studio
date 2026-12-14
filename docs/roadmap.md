@@ -2,11 +2,11 @@
 
 ## Current state
 
-The owner accepted 001 through [008](../specs/008-plugin-integration/spec.md), including 003.1 and 006.1. The TextPicture comparison and recovery passed. Dependency order was tested on synthetic fixtures only. The original playground has no Studio installation.
+The owner accepted 001 through [009](../specs/009-first-game-validation/spec.md), including 003.1 and 006.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
 
 ## Delivery order
 
-The separate game workspace is ready. Review the first playable proposal there before authorizing any MZ edits. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Prepare 009.1 to guide reuse and regression checks in game development. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -22,11 +22,11 @@ The separate game workspace is ready. Review the first playable proposal there b
 | [003.1](../specs/003.1-studio-updates/spec.md) | Accepted | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
 | [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
 | [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
-| [009](../specs/009-first-game-validation/spec.md) | AC1 verified | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
+| [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
-- 009 — Define the adventure, scope and expected outcomes in the game repository. The Orchestrator can propose an original adventure without reference material. Record only reusable workflow findings here. Game acceptance and Studio acceptance are separate.
+- 009.1 — Decide when to keep code local, configure existing behavior or extract a shared component. Preserve native MZ behavior outside the intended scope.
 
 ## Proposals after 009
 

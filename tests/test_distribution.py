@@ -1,0 +1,147 @@
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = '.agents/skills/validate-mz-project/scripts/validate.py'
+PROFILE = '.codex/agents/qa-engineer.toml'
+MANIFEST = '.studio/manifest.json'
+
+
+def snapshot(root):
+    return {str(p.relative_to(root)): ('link' if p.is_symlink() else
+            p.read_bytes() if p.is_file() else None) for p in root.rglob('*')}
+
+
+class Distribution(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.game = self.base / 'my game'
+        self.repo = self.base / 'studio'
+        self.repo.mkdir()
+        (self.game / 'data').mkdir(parents=True)
+        for name, value in [('game.rmmzproject', 'MZ'), ('data/System.json', '{}'),
+                            ('data/MapInfos.json', '[null,{"id":1}]'),
+                            ('data/Map001.json', '{}'), ('.notes', 'keep')]:
+            (self.game / name).write_text(value)
+        self.sources = {}
+
+    def git(self, *args):
+        return subprocess.check_output(['git', '-c', 'user.name=Test', '-c',
+            'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', *args],
+            cwd=self.repo, text=True).strip()
+
+    def history(self):
+        for folder in ('distribution', '.codex/agents', 'tools'):
+            shutil.copytree(ROOT / folder, self.repo / folder)
+        self.git('init', '-q')
+        self.git('commit', '--allow-empty', '-qm', 'empty')
+        self.empty = self.git('rev-parse', 'HEAD')
+        for folder in ('distribution', '.codex/agents'):
+            for path, content in snapshot(self.repo / folder).items():
+                if content is not None:
+                    self.sources[path if folder == 'distribution' else folder+'/'+path] = content
+        (self.repo / 'distribution/mcp.js').write_text('excluded')
+        (self.repo / 'AGENTS.md').write_text('studio only')
+        self.git('add', '-f', '.')
+        self.git('commit', '-qm', 'A')
+        self.rev = self.git('rev-parse', 'HEAD')
+        (self.repo / PROFILE).write_text('B')
+        self.git('commit', '-qam', 'B')
+        (self.repo / PROFILE).write_text('dirty')
+
+    def invoke(self, script, *args, error=None):
+        before = snapshot(self.base)
+        result = subprocess.run([sys.executable, script, *args], cwd=self.game,
+                                capture_output=True, text=True)
+        out = result.stdout + result.stderr
+        self.assertNotIn('Traceback', out)
+        if error is not None:
+            self.assertNotEqual(result.returncode, 0, out)
+            self.assertIn(error, out)
+        else:
+            self.assertEqual(result.returncode, 0, out)
+        if 'install' not in args or error is not None:
+            self.assertEqual(before, snapshot(self.base))
+        return out
+
+    def cli(self, op, error=None, rev=None):
+        args = [] if op == 'check' else ['--revision', rev or self.rev]
+        return self.invoke(self.repo / 'tools/bootstrap.py', op, self.game, *args, error=error)
+
+    def test_ac1(self):
+        script = ROOT / 'distribution' / SCRIPT
+        self.invoke(script, '.')
+        for name, value in [('game.rmmzproject', None), ('data/System.json', '{'),
+                            ('data/MapInfos.json', '[{"id":true}]'),
+                            ('data/Map001.json', None), ('data/Map001.json', '{')]:
+            path = self.game / name
+            old = path.read_bytes()
+            path.unlink() if value is None else path.write_text(value)
+            self.invoke(script, '.', error=name)
+            path.write_bytes(old)
+
+    def test_ac2(self):
+        self.history()
+        out = self.cli('preview')
+        self.assertEqual(set(out.splitlines()), {*self.sources, MANIFEST, self.rev})
+        for rev in (self.empty, '0'*40, 'HEAD'):
+            self.cli('preview', 'revision', rev)
+
+    def test_ac3(self):
+        self.history()
+        for name in ('AGENTS.md', 'studio', MANIFEST, '.codex'):
+            path = self.game / name
+            path.parent.mkdir(exist_ok=True)
+            if name == '.codex':
+                path.symlink_to(self.repo)
+            else:
+                path.write_text('keep')
+            self.cli('preview', name)
+            self.cli('install', name)
+            path.unlink()
+        (self.game / 'data/System.json').unlink()
+        self.cli('install', 'data/System.json')
+
+    def test_ac4(self):
+        self.history()
+        before = snapshot(self.game)
+        self.cli('install')
+        after = snapshot(self.game)
+        manifest = json.loads(after.pop(MANIFEST))
+        self.assertEqual(manifest, {'revision': self.rev, 'files': {
+            p: hashlib.sha256(b).hexdigest() for p, b in self.sources.items()}})
+        self.assertEqual({k:v for k,v in after.items() if v is not None},
+                         {**{k:v for k,v in before.items() if v is not None}, **self.sources})
+        self.cli('install', MANIFEST)
+
+    def test_ac5(self):
+        self.history()
+        self.cli('install')
+        self.cli('check')
+        (self.game / PROFILE).unlink()
+        (self.game / 'AGENTS.md').write_text('local')
+        self.assertIn(PROFILE, self.cli('check', 'AGENTS.md'))
+        path = self.game / MANIFEST
+        data = json.loads(path.read_text())
+        data['files']['../outside'] = '0'*64
+        for bad in (json.dumps(data), '{', '{}'):
+            path.write_text(bad)
+            self.cli('check', MANIFEST)
+        path.unlink()
+        self.cli('check', MANIFEST)
+
+    def test_ac6(self):
+        self.history()
+        self.cli('install')
+        shutil.rmtree(self.repo)
+        self.invoke(SCRIPT, '.')
+        (self.game / 'data/Map001.json').unlink()
+        self.invoke(SCRIPT, '.', error='data/Map001.json')

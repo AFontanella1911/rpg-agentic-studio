@@ -4,13 +4,11 @@
 
 The owner accepted 001 through [006 A–C](../specs/006-rpg-asset-studio/spec.md). AC1–AC5 passed, including browser and bulk PNG comparison, four-direction movement and recovery on a disposable playground copy. The original playground has no studio installation. The game repository owns creative direction and adoption decisions.
 
-## Planning for 007
+## Current planning
 
-Choose a small exit scenario, the expected destination and a reproducible way to break the transfer on a disposable copy. Verify that the test detects the defect and passes after restoration. No 007 spec has been approved.
+[006.1](../specs/006.1-asset-studio-workflow/spec.md) is in draft review before 007. The proposal connects game sessions to the local library, adds visual character selection and small corrections, and preserves batch replay. Composition and AI remain future proposals. The full drawing editor is deferred.
 
-## Asset Studio proposals
-
-Prioritize bulk classification, sprite sheet extraction and conversion, then improved background removal. Later candidates include palette replacement, small manual touch-ups, composition and AI assistance. Defer a full drawing editor. These proposals require separate scope approval.
+For 007, choose an exit scenario and a reproducible broken transfer on a disposable copy. Neither proposal has implementation approval.
 
 ## Milestones
 
@@ -22,7 +20,8 @@ Prioritize bulk classification, sprite sheet extraction and conversion, then imp
 | [004](../specs/004-mz-mcp-integration/spec.md) | Accepted | MZ MCP integration | Prove scoped write, render, playtest and recovery |
 | [005](../specs/005-plugin-asset-discovery/spec.md) | Accepted | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
 | [006](../specs/006-rpg-asset-studio/spec.md) | Accepted | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
-| 007 | Next | Automated playtesting | Catch a deliberately broken exit in a disposable copy |
+| [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Draft | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
+| 007 | Planned | Automated playtesting | Catch a deliberately broken exit in a disposable copy |
 | 008 | Planned | RPG design knowledge | Verify one reproducible d20 check and CTB example |
 | 009 | Planned | End-to-end validation | Play the tavern scenario and inspect evidence |
 

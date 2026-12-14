@@ -13,3 +13,8 @@ Logical capabilities only. Add a reusable procedure when a real task needs it.
 
 ## Pixel art workflow
 Read the game's target frame layout, palette, scale, facing order and anchor. Prefer a coherent licensed pack or generator. Create original missing art only when needed. Stage outside the engine folder. Check transparency, dimensions, frame count and foot alignment mechanically. Preview at game scale in motion; reject jitter or inconsistent silhouettes. Only the engineer imports approved outputs.
+
+## Deterministic first
+Check native features and existing tools before writing code. Prefer Python for standalone automation and JavaScript for MZ integration where required. Keep a script with its skill until multiple procedures need it. Document inputs, how to run it, expected output and how to recognize failure.
+
+For example, a combat simulation can record its rules revision, starting state, random seed and trial count. The tool calculates outcomes. The Game Designer interprets the results and recommends changes. A replay with identical inputs should reproduce the same results.

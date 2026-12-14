@@ -15,3 +15,10 @@ The owner is not an agent. The primary session is the lead, not a seventh proces
 Include spec and criterion IDs, objective, baseline, inputs, allowed paths, forbidden changes, output, checks and stop conditions. Return actual changes, evidence and unresolved questions. The lead resolves conflicts before integration.
 
 Example: 009 / exit — World Designer supplies doorway coordinates and destination; Engineer alone edits assigned map files; QA walks through the door and checks the destination. Missing destination ID blocks implementation. Do not recruit unused specialists.
+
+## Dependencies and escalation
+The lead checks delegation authority and identifies required inputs before assigning work. For example, agree on tile dimensions before parallel map and art work. If a specialist is unavailable, mark dependent checks unverified and request owner consent before substituting a single-session review.
+
+After repeated failures, stop retrying the same action. Return the attempted steps, observed errors and remaining blocker. The lead revises the approach within scope or escalates conflicting requirements to the owner.
+
+QA reviews work independently of its author. Label any authorized self-review non-independent and leave the independent check unverified. Only the owner may explicitly accept the remaining gap. Record that decision separately without changing the verification result.

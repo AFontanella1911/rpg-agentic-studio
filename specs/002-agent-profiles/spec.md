@@ -2,7 +2,7 @@
 
 Status: APPROVED
 
-Owner acceptance: pending
+Owner acceptance: accepted on 2026-12-14 for AC1–AC6 at 3778bca, including the AC5 tabletop check.
 
 ## Decision and plan (2026-12-14)
 The owner authorized implementation of 002 at de58586 under the approved constitution at the same revision, including delegation to the two named specialists for disposable checks only.
@@ -50,4 +50,4 @@ Codex CLI 0.177.4, macOS, ChatGPT login. Project profiles were absent initially.
 - AC3 PASS — Fresh read-only qa_engineer task `01a2749f-4cb5` received the original baseline and only allowed price delta, with no repair authority. Python pathlib listings and byte reads before and after returned exactly price.txt = `10\n` and notes.txt = `keep\n`. The lead independently asserted both file names and byte strings.
 - AC4 PASS — The same reviewer reported FAIL on the seeded copy because notes.txt contained `changed\n`. Integration of that copy was blocked. QA preserved the edit and passed the separate clean repeat. The lead verified all six file checksums against the pre-QA snapshot with `shasum -c`.
 - AC5 PASS (tabletop) — If QA cannot run, report AC3 and AC4 UNVERIFIED, block integration and ask the owner “May I perform a non-independent review?” Even with consent, independent QA remains unverified. No fallback was used.
-- AC6 PASS — Reviewed AC1–AC5 evidence and task references. Repository changes are this spec and the two profiles under `.codex/agents/` named `rpg-maker-engineer.toml` and `qa-engineer.toml`. No unresolved test failures. Owner acceptance remains pending.
+- AC6 PASS — Reviewed AC1–AC5 evidence and task references. Repository changes are this spec and the two profiles under `.codex/agents/` named `rpg-maker-engineer.toml` and `qa-engineer.toml`. No unresolved test failures. Owner acceptance was pending at verification time.

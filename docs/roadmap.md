@@ -6,7 +6,7 @@ The owner accepted 001 through [006.1](../specs/006.1-asset-studio-workflow/spec
 
 ## Delivery order
 
-Review [003.1](../specs/003.1-studio-updates/spec.md) first so a game can adopt later Studio improvements safely. Then work through 007 and 008 one at a time. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Implement [003.1](../specs/003.1-studio-updates/spec.md) first so a game can adopt later Studio improvements safely. Then work through 007 and 008 one at a time. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -19,17 +19,17 @@ Review [003.1](../specs/003.1-studio-updates/spec.md) first so a game can adopt 
 | [005](../specs/005-plugin-asset-discovery/spec.md) | Accepted | Plugin and asset discovery | Compare a plugin and an asset with native or included options, cost and terms |
 | [006](../specs/006-rpg-asset-studio/spec.md) | Accepted | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
 | [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Accepted | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
-| [003.1](../specs/003.1-studio-updates/spec.md) | Draft, next | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
+| [003.1](../specs/003.1-studio-updates/spec.md) | Approved, in progress | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
 | 007 | Planned | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
-| 008 | Planned | Reproducible rule checks and combat plugin integration | Repeat d20 success and failure with controlled inputs and verify a CTB turn sequence in MZ |
-| 009 | Planned | First original adventure in my-first-rpg | Play from a new game to both endings across two runs and retain a short regression route |
+| 008 | Planned | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
+| 009 | Planned | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
-- 003.1 — Confirm supported starting versions and conflict policy in the draft.
+- 003.1 — Support 005 onward and stop on conflicts. Verify on disposable fixtures.
 - 007 — Pick a gate condition, destination and deliberate fault. Extend MCP access only if the scenario requires it.
-- 008 — Select the smallest useful rules example and a compatible plugin after discovery. Record versions and expected turns. Keep the actual ruleset and balancing in the game.
-- 009 — Agree on the game brief in its own repository. The Orchestrator can propose an original adventure from scratch. No source adventure or document importer is required. Start with a tavern interaction using stock assets, then connect a small village, NPC choices, one quest, a dungeon, combat, a boss and two outcomes. Treat 30–60 minutes as a target. Cut scope if needed to reach a playable encounter early.
+- 008 — Choose a small test mechanic. Compare native events, JavaScript and plugins. On a disposable copy verify plugin compatibility, dependencies, load order, configuration and recovery. Each game chooses its own plugins and rules.
+- 009 — Define the adventure, scope and expected outcomes in the game repository. The Orchestrator can propose an original adventure without reference material. Record only reusable workflow findings here. Game acceptance and Studio acceptance are separate.
 
 ## Proposals after 009
 

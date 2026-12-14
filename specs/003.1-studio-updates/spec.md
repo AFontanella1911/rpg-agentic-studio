@@ -1,12 +1,12 @@
 # 003.1 — Updating an installed Studio
 
-Status: DRAFT for owner review. Implementation is pending explicit approval under the [constitution](../../CONSTITUTION.md). [003](../003-studio-distribution/spec.md) remains the baseline.
+Status: APPROVED for implementation. On 2026-12-14 the owner authorized draft 0fe8428 under the [constitution](../../CONSTITUTION.md). [003](../003-studio-distribution/spec.md) remains the baseline.
 
 ## Outcome
 
 Adopt a selected Studio commit in an existing MZ project without reinstalling over local work. Today check compares the manifest keys to the current package, so adding a tool can invalidate an intact older installation.
 
-## Proposed contract
+## Contract
 
 From the Studio checkout, with a backed-up game and no concurrent writers, use the same local full commit ID for both commands.
 
@@ -35,4 +35,4 @@ Use disposable Git histories and simulated MZ projects. Define failing tests fir
 
 ## Owner decisions
 
-Confirm the proposed 005 minimum and the stop-on-conflict policy. Verification and acceptance remain pending.
+The owner approved the 005 minimum and stop-on-conflict policy. Verification and acceptance remain pending.

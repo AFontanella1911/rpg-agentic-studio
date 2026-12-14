@@ -2,11 +2,11 @@
 
 ## Current state
 
-The owner accepted 001 through 006.1 and [003.1](../specs/003.1-studio-updates/spec.md). All five update checks passed on disposable fixtures. Recovery from interrupted writes requires a backup. The original playground has no Studio installation.
+The owner accepted 001 through [007](../specs/007-automated-playtesting/spec.md), including 003.1 and 006.1. The gated exit passed, failed at the deliberately wrong destination and passed after repair. All 5,397 file hashes matched after recovery. The original playground has no Studio installation.
 
 ## Delivery order
 
-Complete 007 before starting 008. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Prepare 008 next. Start real game development with 009. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -20,13 +20,12 @@ Complete 007 before starting 008. Start real game development with 009. Each mil
 | [006](../specs/006-rpg-asset-studio/spec.md) | Accepted | RPG Asset Studio | Compare browser and bulk output and inspect a walking sprite in MZ |
 | [006.1](../specs/006.1-asset-studio-workflow/spec.md) | Accepted | Asset Studio workflow | Prepare one character visually, replay edits and verify in game |
 | [003.1](../specs/003.1-studio-updates/spec.md) | Accepted | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
-| [007](../specs/007-automated-playtesting/spec.md) | Verified, awaiting owner acceptance | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
-| 008 | Planned | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
+| [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
+| 008 | Next | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | 009 | Planned | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
-- 007 — Review the passing route, detected one-tile fault and recovery evidence. Owner acceptance remains open.
 - 008 — Choose a small test mechanic. Compare native events, JavaScript and plugins. On a disposable copy verify plugin compatibility, dependencies, load order, configuration and recovery. Each game chooses its own plugins and rules.
 - 009 — Define the adventure, scope and expected outcomes in the game repository. The Orchestrator can propose an original adventure without reference material. Record only reusable workflow findings here. Game acceptance and Studio acceptance are separate.
 

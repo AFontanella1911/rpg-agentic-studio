@@ -1,6 +1,6 @@
 # 007 — Automated playtesting of a gated exit
 
-Status: VERIFIED, awaiting owner acceptance. On 2026-12-14 the owner authorized revision 6ef9101, including the same-map scenario and scoped Engineer and independent QA runs on a disposable copy under the [constitution](../../CONSTITUTION.md).
+Status: ACCEPTED. On 2026-12-14 the owner accepted AC1–AC5 at f192406. On 2026-12-14 the owner authorized revision 6ef9101, including the same-map scenario and scoped Engineer and independent QA runs on a disposable copy under the [constitution](../../CONSTITUTION.md).
 
 ## Outcome
 

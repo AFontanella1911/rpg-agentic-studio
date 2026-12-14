@@ -37,3 +37,5 @@ Define failing fixture checks first, then implement the result check and package
 | AC5 | Verify the Engineer changed only the intended map and only the destination during fault injection. Restore original bytes after testing, compare with the baseline and demonstrate refusal on a stale checksum in a fixture. |
 
 Human acceptance follows verification.
+
+On 2026-12-14 the owner granted a single setup exception for the disposable copy. Restore only pinned MCP dependencies from the local cache with `npm ci --offline --ignore-scripts --no-audit --no-fund`.

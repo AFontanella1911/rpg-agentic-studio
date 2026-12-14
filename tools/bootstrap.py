@@ -16,7 +16,7 @@ PACKAGE = {
     dest: "distribution/" + dest for dest in (
         ".codex/config.toml", "studio/mcp/package.json", "studio/mcp/package-lock.json",
         "studio/mcp/launch.py", "studio/mcp/map_guard.py", "studio/mcp/README.md", "studio/mcp/.gitignore",
-        "AGENTS.md", SKILL + "SKILL.md", VALIDATOR,
+        "AGENTS.md", ".agents/skills/discover-resources/SKILL.md", SKILL + "SKILL.md", VALIDATOR,
         "studio/docs/starting-a-project.md", "studio/templates/project-brief.md",
     )
 }

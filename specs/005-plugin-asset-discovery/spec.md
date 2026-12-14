@@ -1,8 +1,10 @@
 # 005 — Plugin and asset discovery
 
-Status: APPROVED
+Status: ACCEPTED
 
-The owner requested both plugins and assets on 2026-12-14. The owner approved implementation of d6e4668 on 2026-12-14 under the [approved constitution](../../CONSTITUTION.md). Owner acceptance is separate.
+The owner accepted AC1–AC5 at 333dbeb on 2026-12-14.
+
+The owner requested both plugins and assets on 2026-12-14. The owner approved implementation of d6e4668 on 2026-12-14 under the [approved constitution](../../CONSTITUTION.md).
 
 ## Outcome
 
@@ -28,7 +30,7 @@ Scope covers a single skill, bootstrap integration and AC1–AC5 on disposable i
 | AC4 | R1, R2, R5 | A request satisfied by an included sound ends without unnecessary shopping. No example turns a test preference into a studio default or changes a game. |
 | AC5 | R1–R5 | Confirm the skill is absent before distribution, then verify preview, install, manifest check and discovery in a fresh Codex session. Existing bootstrap tests still pass. |
 
-AC1–AC5 passed on 2026-12-14. See [inputs, sources and observed results](checks.md). Owner acceptance is pending. Examples exercise discovery only. No plugin or asset is selected for any game.
+AC1–AC5 passed on 2026-12-14. See [inputs, sources and observed results](checks.md). Examples exercise discovery only. No plugin or asset is selected for any game.
 
 ## Out of scope
 

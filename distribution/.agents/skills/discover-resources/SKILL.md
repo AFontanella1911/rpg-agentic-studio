@@ -35,8 +35,10 @@ Discovery ends with a recommendation. Pass the selected version, evidence, const
 ```python
 import runpy
 checks = runpy.run_path(".agents/skills/discover-resources/scripts/plugin_checks.py")
-checks["check_order"](entries, plugin_name, required_before)
-checks["check_hashes"](expected)
+check_order = checks["check_order"]
+check_hashes = checks["check_hashes"]
+check_order(entries, plugin_name, required_before)
+check_hashes(expected)
 ```
 
 Here entries is a list of name/status dictionaries, plugin_name is the enabled plugin and required_before is a list of names. Set expected to a mapping of every authorized path to its expected current SHA-256 hex digest. Check all paths together immediately before each change and recovery. Stop on any exception or unexpected diff. Record new hashes only after verifying the exact change.

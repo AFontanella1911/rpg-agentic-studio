@@ -22,7 +22,7 @@ Start real game development with 009. Each milestone needs its own scope, implem
 | [003.1](../specs/003.1-studio-updates/spec.md) | Accepted | Preview and apply a pinned Studio update | Upgrade an older fixture, preserve game files and block local conflicts |
 | [007](../specs/007-automated-playtesting/spec.md) | Accepted | Events, conditions, transfers and automated playtesting | Test both states of a gated exit, detect a broken transfer and pass again after repair on a disposable copy |
 | [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
-| [009](../specs/009-first-game-validation/spec.md) | Draft, next | End-to-end Studio validation through my-first-rpg | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
+| [009](../specs/009-first-game-validation/spec.md) | AC1 approved | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 
 ## Decisions before each milestone
 
@@ -46,4 +46,4 @@ Asset composition, AI assistance and a full drawing editor remain deferred. Pers
 
 - This repository owns reusable tooling, agent instructions, recipes and verification procedures.
 - Use temporary Git fixtures for automated checks and disposable copies of the existing rpg-studio-playground for engine experiments. Preserve the original.
-- my-first-rpg owns the MZ project, creative brief, setting, references, rules, assets, saves and adventure decisions. Install the Studio into that project separately. Bring reusable lessons back here and adopt updates explicitly. Never copy the playground wholesale.
+- The separate game repository owns the MZ project, creative brief, setting, references, rules, assets, saves and adventure decisions. Install the Studio into that project separately. Bring reusable lessons back here and adopt updates explicitly. Never copy the playground wholesale.

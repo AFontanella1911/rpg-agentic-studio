@@ -1,10 +1,10 @@
 # 009 — Validate the Studio through a first playable milestone
 
-Status: DRAFT for discussion under the [constitution](../../CONSTITUTION.md). No game edits, installation or delegation authorized.
+Status: AC1 APPROVED under the [constitution](../../CONSTITUTION.md). On 2026-12-14 the owner authorized AC1 of dba44cb for the permanent game repository, including local Git, Studio 008, initial notes, offline locked MCP dependencies without scripts and read-only verification. AC2–AC5 remain draft. No MZ edits or delegation authorized.
 
 ## Outcome
 
-Use the distributed Studio in my-first-rpg to take one owner-approved idea from a short brief to a playable result. Stop at the smallest meaningful interaction with a visible consequence. A complete adventure can follow in the game repository.
+Use the distributed Studio in the separate game repository to take one owner-approved idea from a short brief to a playable result. Stop at the smallest meaningful interaction with a visible consequence. A complete adventure can follow in the game repository.
 
 ## Plan and acceptance checks
 

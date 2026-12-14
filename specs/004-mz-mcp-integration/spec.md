@@ -1,8 +1,8 @@
 # 004 — RPG Maker MZ MCP integration
 
-Status: DRAFT
+Status: APPROVED
 
-On 2026-12-14 the owner requested implementation. This first draft awaits explicit approval under the [approved constitution](../../CONSTITUTION.md) at e1e37fd. Record approval, revision and scope here before implementation. Owner acceptance is separate.
+On 2026-12-14 the owner approved implementation of f6c8943 under the [approved constitution](../../CONSTITUTION.md) at e1e37fd. Scope covers temporary dependency installation, official bootstrap and separate Engineer and QA checks on a disposable simulated project. Defer licensed runtime checks until available. Owner acceptance is separate.
 
 ## First playable outcome
 

@@ -1,0 +1,5 @@
+[mcp_servers.mz]
+command = "python3"
+args = ["studio/mcp/launch.py"]
+enabled_tools = ["get_project", "get_map", "get_map_events", "get_map_event", "validate_references", "render_map", "run_playtest"]
+tool_timeout_sec = 180

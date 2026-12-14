@@ -48,8 +48,10 @@ class Distribution(unittest.TestCase):
         for name in ('AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/project-brief.md', SCRIPT,
                      '.agents/skills/validate-mz-project/SKILL.md',
-                     PROFILE, '.codex/agents/rpg-maker-engineer.toml'):
-            folder = self.repo if name.startswith('.codex/') else self.repo / 'distribution'
+                     PROFILE, '.codex/agents/rpg-maker-engineer.toml', '.codex/config.toml',
+                     'studio/mcp/package.json', 'studio/mcp/package-lock.json',
+                     'studio/mcp/launch.py', 'studio/mcp/README.md', 'studio/mcp/.gitignore'):
+            folder = self.repo if name.startswith('.codex/agents/') else self.repo / 'distribution'
             self.sources[name] = (folder / name).read_bytes()
         (self.repo / 'distribution/mcp.js').write_text('excluded')
         (self.repo / 'AGENTS.md').write_text('studio only')
@@ -100,7 +102,7 @@ class Distribution(unittest.TestCase):
 
     def test_ac3(self):
         self.history()
-        for name in ('AGENTS.md', 'studio', MANIFEST, '.codex'):
+        for name in ('AGENTS.md', '.codex', '.codex/config.toml', 'studio', MANIFEST):
             path = self.game / name
             path.parent.mkdir(exist_ok=True)
             if name == '.codex':

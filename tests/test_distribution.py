@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -44,10 +45,12 @@ class Distribution(unittest.TestCase):
         self.git('init', '-q')
         self.git('commit', '--allow-empty', '-qm', 'empty')
         self.empty = self.git('rev-parse', 'HEAD')
-        for folder in ('distribution', '.codex/agents'):
-            for path, content in snapshot(self.repo / folder).items():
-                if content is not None:
-                    self.sources[path if folder == 'distribution' else folder+'/'+path] = content
+        for name in ('AGENTS.md', 'studio/docs/starting-a-project.md',
+                     'studio/templates/project-brief.md', SCRIPT,
+                     '.agents/skills/validate-mz-project/SKILL.md',
+                     PROFILE, '.codex/agents/rpg-maker-engineer.toml'):
+            folder = self.repo if name.startswith('.codex/') else self.repo / 'distribution'
+            self.sources[name] = (folder / name).read_bytes()
         (self.repo / 'distribution/mcp.js').write_text('excluded')
         (self.repo / 'AGENTS.md').write_text('studio only')
         self.git('add', '-f', '.')
@@ -142,6 +145,11 @@ class Distribution(unittest.TestCase):
         self.history()
         self.cli('install')
         shutil.rmtree(self.repo)
+        for doc in self.game.rglob('*.md'):
+            for link in re.findall(r'\]\((.*?)\)', doc.read_text()):
+                target = (doc.parent / link).resolve()
+                self.assertIn(self.game.resolve(), target.parents)
+                self.assertTrue(target.is_file(), link)
         self.invoke(SCRIPT, '.')
         (self.game / 'data/Map001.json').unlink()
         self.invoke(SCRIPT, '.', error='data/Map001.json')

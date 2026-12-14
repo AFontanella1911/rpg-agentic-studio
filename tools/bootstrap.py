@@ -1,0 +1,147 @@
+"""Preview, install or verify studio files in an existing game."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ".agents/skills/validate-mz-project/"
+VALIDATOR = SKILL + "scripts/validate.py"
+MANIFEST = ".studio/manifest.json"
+PACKAGE = {
+    dest: "distribution/" + dest for dest in (
+        "AGENTS.md", SKILL + "SKILL.md", VALIDATOR,
+        "studio/docs/starting-a-project.md", "studio/templates/project-brief.md",
+    )
+}
+for profile in ("qa-engineer", "rpg-maker-engineer"):
+    dest = f".codex/agents/{profile}.toml"
+    PACKAGE[dest] = dest
+
+
+def full_id(value):
+    return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", value)
+
+
+def package_at(revision):
+    if not full_id(revision):
+        raise ValueError("revision must be a full Git commit ID")
+
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", *args],
+                                       cwd=ROOT, stderr=subprocess.PIPE)
+
+    try:
+        if git("cat-file", "-t", revision).strip() != b"commit":
+            raise ValueError("revision must identify a commit")
+        files = {}
+        for dest, source in PACKAGE.items():
+            entry = git("ls-tree", revision, "--", source)
+            if not entry.startswith((b"100644 blob ", b"100755 blob ")):
+                raise ValueError(f"incomplete revision: {source}")
+            files[dest] = git("cat-file", "blob", revision + ":" + source)
+        return files
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(f"unavailable revision: {revision}") from exc
+
+
+def destination(root, name):
+    path = root
+    for part in Path(name).parts:
+        path /= part
+        if path.is_symlink():
+            raise ValueError(f"{name}: symbolic link at {path.relative_to(root)}")
+        if path != root / name and path.exists() and not path.is_dir():
+            raise ValueError(f"{name}: blocked parent {path.relative_to(root)}")
+    return path
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def check(root):
+    path = destination(root, MANIFEST)
+    if not path.is_file():
+        raise ValueError(f"{MANIFEST}: missing or invalid file")
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        hashes = record["files"]
+        if (not full_id(record["revision"]) or not isinstance(hashes, dict)
+                or hashes.keys() != PACKAGE.keys()
+                or not all(isinstance(h, str) and re.fullmatch("[a-f0-9]{64}", h)
+                           for h in hashes.values())):
+            raise ValueError
+    except (ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"{MANIFEST}: invalid manifest") from exc
+    issues = []
+    for name, expected in hashes.items():
+        try:
+            target = destination(root, name)
+            if not target.is_file():
+                issues.append(f"{name}: missing or invalid file")
+            elif digest(target.read_bytes()) != expected:
+                issues.append(f"{name}: modified")
+        except (ValueError, OSError) as exc:
+            issues.append(str(exc))
+    if issues:
+        raise ValueError("\n".join(issues))
+    print("All managed files match", record["revision"])
+
+
+def prepare(root, revision, install):
+    files = package_at(revision)
+    record = {"revision": revision, "files": {p: digest(b) for p, b in files.items()}}
+    files[MANIFEST] = (json.dumps(record, indent=2) + "\n").encode()
+    print(revision, *files, sep="\n")
+    runpy.run_path(str(ROOT / PACKAGE[VALIDATOR]))["validate"](root)
+    conflicts = []
+    for name in files:
+        try:
+            if destination(root, name).exists():
+                conflicts.append(f"{name}: already exists")
+        except ValueError as exc:
+            conflicts.append(str(exc))
+    if conflicts:
+        raise ValueError("\n".join(conflicts))
+    if not install:
+        return
+    created = []
+    try:
+        for name, data in files.items():
+            target = destination(root, name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as stream:
+                created.append(name)
+                stream.write(data)
+    except OSError:
+        print("Files created before interruption:", *created, file=sys.stderr)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(required=True, dest="operation")
+    for op in ("preview", "install", "check"):
+        sub = commands.add_parser(op)
+        sub.add_argument("project", type=Path)
+        if op != "check":
+            sub.add_argument("--revision", required=True)
+    args = parser.parse_args()
+    if args.project.is_symlink() or not args.project.is_dir():
+        parser.error("Expected an existing project directory")
+    if args.operation == "check":
+        check(args.project)
+    else:
+        prepare(args.project, args.revision, args.operation == "install")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as error:
+        sys.exit(str(error))

@@ -51,6 +51,14 @@ MAP_FILES = ("studio/maps/maps.py", "studio/maps/mz.py", "studio/maps/README.md"
 PACKAGE.update({name: "distribution/" + name for name in MAP_FILES})
 LAYOUTS += (frozenset(PACKAGE),)
 
+WORLD_FILES = (
+    ".agents/skills/world-state/SKILL.md", "studio/world-state/README.md",
+    "studio/world-state/world_state.py", "studio/world-state/mz.py",
+    "studio/world-state/example.json",
+)
+PACKAGE.update({name: "distribution/" + name for name in WORLD_FILES})
+LAYOUTS += (frozenset(PACKAGE),)
+
 MZ = "rpg-maker-mz"
 GODOT = "godot"
 GSKILL = ".agents/skills/validate-godot-project/"

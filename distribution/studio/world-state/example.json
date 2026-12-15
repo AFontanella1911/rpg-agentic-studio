@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "states": {
+    "delivery": {
+      "values": ["unasked", "declined", "active", "complete"],
+      "default": "unasked",
+      "owner": "keeper",
+      "readers": ["keeper", "witness"],
+      "persistence": "save",
+      "reset": "new game"
+    },
+    "clue_known": {
+      "values": [false, true],
+      "default": false,
+      "owner": "witness",
+      "readers": ["keeper", "witness"],
+      "persistence": "save",
+      "reset": "new game"
+    }
+  },
+  "transitions": [
+    {"id": "accept", "quest": "delivery", "from": "unasked", "to": "active", "requires": {}},
+    {"id": "decline", "quest": "delivery", "from": "unasked", "to": "declined", "requires": {}},
+    {"id": "reconsider", "quest": "delivery", "from": "declined", "to": "active", "requires": {}},
+    {"id": "report_delivery", "quest": "delivery", "from": "active", "to": "complete", "requires": {"clue_known": true}}
+  ],
+  "mz": {
+    "consumers": {"keeper": "map:1/event:1", "witness": "map:2/event:1"},
+    "delivery": {"variable": 12, "values": {"unasked": 0, "declined": 1, "active": 2, "complete": 3}},
+    "clue_known": {"switch": 12}
+  }
+}

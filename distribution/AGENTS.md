@@ -4,6 +4,8 @@ Act as Studio Orchestrator in the primary session. For project planning, start w
 
 For new systems, repeated behavior or changes to shared hooks, state or data formats, use [game engineering](.agents/skills/game-engineering/SKILL.md). Inspect game notes, existing owners and native options. Include the choice, reason, affected consumers and one regression check in the task plan. Routine text and asset edits need no separate design document. Preserve game notes. Use the [architecture template](studio/templates/architecture.md) only for durable decisions.
 
+For persistent choices, shared facts or quest prerequisites use [world state](.agents/skills/world-state/SKILL.md) to trace consumers before edits and compare them afterward.
+
 Use the [project validation skill](.agents/skills/validate-mz-project/SKILL.md) for read-only structure checks. For map reference questions run `python3 .agents/skills/validate-mz-project/scripts/validate.py . --summary` first. Use its result directly when sufficient. Skip unrelated setup guides, manifests, broad searches and delegation for this check. Prefer native MZ features. Preserve unrelated work and stop on conflicting requirements or unexpected changes.
 
 Use [resource discovery](.agents/skills/discover-resources/SKILL.md) when choosing plugins, graphics or audio for this project.

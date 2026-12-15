@@ -8,6 +8,9 @@ import sys
 import tempfile
 import unittest
 
+WORLD_FILES = ('.agents/skills/world-state/SKILL.md', 'studio/world-state/README.md',
+               'studio/world-state/world_state.py', 'studio/world-state/mz.py',
+               'studio/world-state/example.json')
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = '.agents/skills/validate-mz-project/scripts/validate.py'
 PROFILE = '.codex/agents/qa-engineer.toml'
@@ -45,7 +48,7 @@ class ProjectFixture(unittest.TestCase):
         self.git('init', '-q')
         self.git('commit', '--allow-empty', '-qm', 'empty')
         self.empty = self.git('rev-parse', 'HEAD')
-        for name in ('studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
+        for name in (*WORLD_FILES, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
                      'AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/architecture.md', '.agents/skills/game-engineering/SKILL.md',
                      'studio/templates/project-brief.md', SCRIPT,

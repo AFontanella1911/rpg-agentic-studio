@@ -99,6 +99,8 @@ For a new system or repeated behavior, the [game engineering skill](distribution
 
 Use the [gated exit recipe](distribution/studio/mcp/gated-exit.md) for a reproducible browser check. The installed Python checker generates inputs and verifies a saved MCP result offline. It reports a wrong destination separately from an incomplete run.
 
+For cross-map choices, start with the [world-state skill](distribution/.agents/skills/world-state/SKILL.md). Run `python3 studio/world-state/world_state.py scan` from the installed MZ root to inspect switch and variable use. The [command guide](distribution/studio/world-state/README.md) explains how to check a game-owned registry and trace prerequisites or downstream effects before changing an event.
+
 ## Verification and roadmap
 
 Run `python3 -m unittest discover -s tests -v` from the studio root. The tests use disposable simulated projects. A separate Codex CLI session discovered both profiles and ran the installed skill. See [004 evidence](specs/004-mz-mcp-integration/spec.md) for specialist checks. Browser rendering and dialogue passed on a disposable MZ 1.10.0 playground copy.

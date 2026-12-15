@@ -3,7 +3,7 @@ import subprocess
 import sys
 import unittest
 
-from test_distribution import ProjectFixture, ROOT
+from test_distribution import WORLD_FILES, ProjectFixture, ROOT
 
 CHECK = 'studio/mcp/check_exit.py'
 GUIDE = 'studio/mcp/gated-exit.md'
@@ -62,7 +62,7 @@ class ExitPackage(ProjectFixture):
         self.assertEqual([s['action'] for s in steps], [s['action'] for s in trace()['steps']])
         self.assertFalse(any('force' in s or s['action'] == 'eval' for s in steps))
         self.git('checkout', '-qf', self.rev)
-        additions = ('studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
+        additions = (*WORLD_FILES, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
                      CHECK, GUIDE, '.agents/skills/discover-resources/scripts/plugin_checks.py',
                      'studio/templates/architecture.md', '.agents/skills/game-engineering/SKILL.md')
         self.git('rm', *('distribution/' + name for name in additions))

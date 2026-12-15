@@ -1,8 +1,8 @@
 # 012 — World state and quest dependencies
 
-**APPROVED for implementation on 2026-12-15.** The owner approved d28dcae, AC1–AC10, and Astra for implementation on `012-world-state` under the [approved constitution](../../CONSTITUTION.md). Scope covers Studio distribution, synthetic fixtures and disposable MZ checks. Game adoption and owner acceptance remain separate decisions.
+**ACCEPTED by the owner on 2026-12-15 at 1df7af8.** The owner authorized merging 012 into main. Independent QA remains unverified. Game adoption requires a separate decision. See [checks and remaining limits](checks.md).
 
-Implementation is ready for owner review. See [checks and remaining limits](checks.md).
+**Implementation approval, 2026-12-15.** The owner approved d28dcae, AC1–AC10, and Astra for implementation on `012-world-state` under the [approved constitution](../../CONSTITUTION.md). Scope covers Studio distribution, synthetic fixtures and disposable MZ checks.
 
 ## Outcome
 

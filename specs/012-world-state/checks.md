@@ -1,6 +1,6 @@
 # 012 verification — 2026-12-15
 
-The owner approved d28dcae. Studio package 0ff0bf0 and browser checks da5c4b2 are on branch 012-world-state. The first five tests failed before the new command and example existed. The final suite passed 52 tests with zero skips, including eight world-state cases, existing 007 and 011 regressions and package checks. Independent QA is unverified. Owner acceptance remains pending.
+The owner approved d28dcae. Studio package 0ff0bf0 and browser checks da5c4b2 are on branch 012-world-state. The first five tests failed before the new command and example existed. The final suite passed 52 tests with zero skips, including eight world-state cases, existing 007 and 011 regressions and package checks. Independent QA is unverified. The owner accepted the milestone at 1df7af8 on 2026-12-15.
 
 ## Evidence by criterion
 

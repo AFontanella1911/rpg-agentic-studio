@@ -10,7 +10,7 @@ The owner closed 010 on the Godot feature branch. Native Godot and MZ checks pas
 
 On 2026-12-15 the owner prioritized RPG Maker MZ for development and verification. Godot development and the proposed private parity trial are paused. Retain the existing Godot package. Revisit the pause by owner decision.
 
-The current phase is review of [011 — Agent-Driven Map Authoring](../specs/011-map-authoring/spec.md). The first outdoor map required hand-written collision rows and a one-off connectivity check. The owner chose to direct map creation through conversation and review illustrated revisions. The draft proposes PNG previews, agent-assisted placement and deterministic checks. Implementation awaits approval.
+The current phase is implementation of [011 — Agent-Driven Map Authoring](../specs/011-map-authoring/spec.md). The first outdoor map required hand-written collision rows and a one-off connectivity check. The owner chose to direct map creation through conversation and review illustrated revisions. The owner approved AC1–AC7 at aee5771 for Studio and disposable tests.
 
 ## Milestones
 
@@ -29,11 +29,11 @@ The current phase is review of [011 — Agent-Driven Map Authoring](../specs/011
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
-| [011](../specs/011-map-authoring/spec.md) | Draft | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
+| [011](../specs/011-map-authoring/spec.md) | Approved | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
 
-## Decisions before 011 implementation
+## Next decision
 
-- Review the proposed revision workflow, visual checks, movement rules and export boundary. Approve a specific draft revision before implementation.
+- Review 011 evidence and decide on acceptance before any merge or separate game adoption.
 
 ## Future proposals
 

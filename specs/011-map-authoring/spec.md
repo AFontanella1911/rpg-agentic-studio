@@ -1,14 +1,16 @@
 # 011 — Agent-Driven Map Authoring
 
-**DRAFT for owner review, 2026-12-15.** Under the [approved constitution](../../CONSTITUTION.md), the owner authorized this draft and the roadmap update, including Astra for that work. Implementation, installation and game edits require separate authorization. MZ is the priority. Godot development is paused.
+**APPROVED for implementation, 2026-12-15.** The owner approved revision aee5771, AC1–AC7 and Astra for milestone 011 on branch `011-map-authoring`. Scope covers Studio tooling, packaging and disposable verification only. Owner acceptance remains pending.
+
+**Draft history.** Under the [approved constitution](../../CONSTITUTION.md), the owner authorized this draft and the roadmap update, including Astra for that work. MZ is the priority. Godot development is paused.
 
 ## Outcome
 
-The owner chose the creative director role. They describe a location, inspect an illustrated preview, request changes in ordinary language and choose a revision to play. The workflow must work without opening an editor, specifying coordinates or editing scripts. The technical design below is proposed for review.
+The owner chose the creative director role. They describe a location, inspect an illustrated preview, request changes in ordinary language and choose a revision to play. The workflow must work without opening an editor, specifying coordinates or editing scripts. The owner approved the technical design below.
 
 The first outdoor map required hand-coded floor spans, obstacle exceptions and a flood fill. Reuse those techniques with per-scene data. Keep private plans, artwork and captures in the game workspace. Verify Studio with synthetic examples.
 
-## Proposed workflow
+## Workflow
 
 1. **Brief.** The orchestrator reads the creative direction and identifies the entrance, landmarks, intended routes and interactions. Use approved art when available. Otherwise use ImageGen to produce a background from the brief. Keep movable actors separate from scenery.
 2. **First draft.** The agent inspects the image against a numbered grid and proposes walkable spans, obstacles, an arrival, a stationary character, a sign and a return door. Identify ambiguous edges for visual review. Python expands the plan into cells, checks movement and renders previews.
@@ -16,7 +18,7 @@ The first outdoor map required hand-coded floor spans, obstacle exceptions and a
 4. **Revision.** For “move the guard to the left of the gate”, change placement and recompute routes using the same background. For “widen the path through the trees”, edit the illustration, inspect it for unintended changes and reassess collision boundaries and placements before rendering. Show before and after at the same scale. Flag conflicts with prior creative decisions.
 5. **Play.** After the owner selects a revision, preview the MZ change set and stage it in an authorized disposable copy. The RPG Maker Engineer handles approved game integration separately. Choosing a preview authorizes no live writes.
 
-## Implementation choices for review
+## Implementation choices
 
 - **Revision history.** Save each plan with its parent revision, source image hash, grid dimensions, placements and review notes. Preserve the underlying images. Support replay and return to an earlier revision without another image generation. Reject mismatched images and incomplete cells. Resolve references such as “move it again” against the displayed revision.
 - **Tools.** Use the existing agent for visual judgment and conversation. Expose deterministic Python commands for plan validation, traversal, preview rendering and staging. Reuse Asset Studio image handling where compatible. A second layout must work through the same commands with different data.

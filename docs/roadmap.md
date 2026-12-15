@@ -8,7 +8,9 @@ The owner accepted 001 through [010](../specs/010-multi-engine-efficiency/spec.m
 
 The owner closed 010 on the Godot feature branch. Native Godot and MZ checks passed, including a local Apple Silicon MCP trial with six tools enabled. The token target was missed. See [verification results](../specs/010-multi-engine-efficiency/checks.md).
 
-The next proposed milestone is to recreate the existing playable portion of the private MZ game in a separate Godot project. Use a pinned revision of that game to define which scenes, interactions and visual details to reproduce. Document the baseline and parity checks in the private game workspace. Compare the same player route in both engines and verify the Godot version through MCP playtest and independent QA.
+On 2026-12-15 the owner prioritized RPG Maker MZ for development and verification. Godot development and the proposed private parity trial are paused. Retain the existing Godot package. Revisit the pause by owner decision.
+
+The current phase is review of [011 — Map authoring](../specs/011-map-authoring/spec.md). The first outdoor map required hand-written collision rows and a one-off connectivity check. The draft proposes a visual workflow for the next illustrated map. The owner authorized drafting only.
 
 ## Milestones
 
@@ -27,10 +29,11 @@ The next proposed milestone is to recreate the existing playable portion of the 
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
+| [011](../specs/011-map-authoring/spec.md) | Draft | Illustrated grid maps and native MZ export | Block a route, repair it and walk a round trip in a disposable MZ project |
 
-## Decisions before each milestone
+## Decisions before 011 implementation
 
-- Choose the MZ baseline revision and the separate Godot project, then agree on the parity checks before implementation. Use the result to decide whether any Studio tooling needs to change.
+- Review the proposed Asset Studio workflow, supported movement rules and export boundary. Approve a specific draft revision before implementation.
 
 ## Future proposals
 
@@ -39,9 +42,10 @@ Pick the next problem from actual game work. IDs remain provisional. The earlier
 | ID | Candidate capability | Example evidence |
 |---|---|---|
 | TBD | Adapt reference documents into playable plans | Trace an encounter to its source, choices, required assets and missing decisions |
-| 011 | Map and dungeon authoring | Walk a connected route, an alternate entrance and the return path |
-| 012 | Bulk MZ database changes | Preview a batch, validate references and preserve existing IDs |
-| 013 | World state and quest dependencies | Test out-of-order objectives, mutually exclusive outcomes and persistence after reload |
+| 011.1 | Reusable playtests | Synchronize input with game state, replay a route and retain failure evidence |
+| 012 | World state and quest dependencies | Test out-of-order objectives, mutually exclusive outcomes and persistence after reload |
+| TBD | Bulk MZ database changes | Preview a batch, validate references and preserve existing IDs |
+| TBD | Dungeon routes | Walk a connected route, an alternate entrance and the return path |
 | 014 | Saves, performance and distribution | Load a prior save and measure a representative route. Check packaged resources only if deployment becomes a goal. |
 
 Asset composition, AI assistance and a full drawing editor remain deferred. Personal play is the immediate goal. Publication is a separate owner decision.

@@ -13,7 +13,7 @@ Act as Studio Orchestrator in the primary session. Start each session by reading
 
 - Never work directly on `main`. Start one branch per spec from up-to-date `main`, for example `002-agent-profiles`.
 - Use that branch for drafting, review, approved implementation, tests and fixes.
-- Keep commits small and meaningful. Push to GitHub when authorized. Pull requests are optional.
+- Keep commits small and meaningful. The owner authorizes pushing this Studio repository to GitHub by default. Push committed work to its spec branch and push `main` after each accepted merge. Verify remote revisions. Pull requests are optional.
 - Before closing a spec, record owner acceptance in the spec and update docs/roadmap.md with the current phase, open decisions and next milestone. Keep proposals separate from approved scope so a new session can resume without chat history.
 - Merge into `main` only after owner acceptance. Verify the merge before deleting the branch.
 

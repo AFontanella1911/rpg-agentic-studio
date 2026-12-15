@@ -2,6 +2,8 @@
 
 **APPROVED for implementation on 2026-12-15.** The owner approved d28dcae, AC1–AC10, and Astra for implementation on `012-world-state` under the [approved constitution](../../CONSTITUTION.md). Scope covers Studio distribution, synthetic fixtures and disposable MZ checks. Game adoption and owner acceptance remain separate decisions.
 
+Implementation is ready for owner review. See [checks and remaining limits](checks.md).
+
 ## Outcome
 
 The creator describes what a character should remember and what changes elsewhere. The agent returns a short table of player actions and visible consequences, identifies any unresolved story decisions and verifies the approved routes. The creator can review the behavior without assigning database IDs or editing event pages.

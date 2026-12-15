@@ -12,7 +12,7 @@ On 2026-12-15 the owner prioritized RPG Maker MZ for development and verificatio
 
 The owner accepted 011 after an illustrated town playtest and authorized local merge. A missing walkable cell prevented a loop around an obstacle even though all declared free cells were reachable. See [verification results and limits](../specs/011-map-authoring/checks.md).
 
-Current phase: implementation of [012 — World state and quest dependencies](../specs/012-world-state/spec.md). The owner prioritized 012 over the proposed 011.1 playtest improvements. The owner approved AC1–AC10 at d28dcae for Studio and disposable tests.
+Current phase: owner review of [012 — World state and quest dependencies](../specs/012-world-state/spec.md). The owner prioritized 012 over the proposed 011.1 playtest improvements. The owner approved AC1–AC10 at d28dcae for Studio and disposable tests. See [012 verification results](../specs/012-world-state/checks.md). Independent QA remains unverified.
 
 ## Milestones
 
@@ -32,7 +32,7 @@ Current phase: implementation of [012 — World state and quest dependencies](..
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
-| [012](../specs/012-world-state/spec.md) | Approved | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
+| [012](../specs/012-world-state/spec.md) | Awaiting acceptance | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 
 ## Next decision
 

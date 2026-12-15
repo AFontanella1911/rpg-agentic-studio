@@ -45,7 +45,8 @@ class ProjectFixture(unittest.TestCase):
         self.git('init', '-q')
         self.git('commit', '--allow-empty', '-qm', 'empty')
         self.empty = self.git('rev-parse', 'HEAD')
-        for name in ('AGENTS.md', 'studio/docs/starting-a-project.md',
+        for name in ('studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
+                     'AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/architecture.md', '.agents/skills/game-engineering/SKILL.md',
                      'studio/templates/project-brief.md', SCRIPT,
                      '.agents/skills/validate-mz-project/SKILL.md',

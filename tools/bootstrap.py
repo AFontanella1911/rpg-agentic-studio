@@ -47,6 +47,10 @@ LAYOUT_005 = frozenset(p for p in LAYOUT_006 if not p.startswith("studio/asset-s
 LAYOUTS = (LAYOUT_005, LAYOUT_006, LAYOUT_007, LAYOUT_008, frozenset(PACKAGE))
 
 
+MAP_FILES = ("studio/maps/maps.py", "studio/maps/mz.py", "studio/maps/README.md")
+PACKAGE.update({name: "distribution/" + name for name in MAP_FILES})
+LAYOUTS += (frozenset(PACKAGE),)
+
 MZ = "rpg-maker-mz"
 GODOT = "godot"
 GSKILL = ".agents/skills/validate-godot-project/"

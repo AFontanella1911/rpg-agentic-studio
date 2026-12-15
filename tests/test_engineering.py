@@ -32,10 +32,11 @@ class EngineeringPackage(ProjectFixture):
         self.cli('install')
         self.assert_package()
         self.git('checkout', '-qf', self.rev)
-        self.git('rm', 'distribution/' + SKILL, 'distribution/' + TEMPLATE)
+        legacy_missing = (SKILL, TEMPLATE, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md')
+        self.git('rm', *('distribution/' + name for name in legacy_missing))
         manifest = self.game / MANIFEST
         record = json.loads(manifest.read_text())
-        for name in (SKILL, TEMPLATE):
+        for name in legacy_missing:
             (self.game / name).unlink()
             del record['files'][name]
         self.git('commit', '-qm', '008 layout')

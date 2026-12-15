@@ -126,3 +126,35 @@ class Assets(unittest.TestCase):
                     self.assertEqual(response.status, status)
             finally:
                 server.terminate()
+
+    def test_suggest(self):
+        from studio import suggest
+        for size, name, layout in [((144,192), "$A.png", "single"),
+                                   ((576,384), "People.png", "eight"),
+                                   ((96,96), "art.png", "review")]:
+            im = Image.new("RGBA", size)
+            im.putpixel((2,2), (255,0,0,255))
+            self.assertEqual(suggest(im, name)["layout"], layout)
+
+    def test_touchup(self):
+        im = Image.new("RGB", (5,5), "white")
+        for x,y in [(1,2),(2,1),(3,2),(2,3)]:
+            im.putpixel((x,y),(0,0,0))
+        im.putpixel((0,0),(250,250,250))
+        s = dict(key="#ffffff", edge=True, tolerance=6,
+                 swaps=[["#000000","#ff0000"]], pixels=[[1,2,None],[3,2,"#00ff00"]])
+        out,_ = process(png(im), s)
+        self.assertEqual(out.getpixel((0,0))[3],0)
+        self.assertEqual(out.getpixel((2,2)),(255,255,255,255))
+        self.assertEqual(out.getpixel((2,1)),(255,0,0,255))
+        self.assertEqual(out.getpixel((1,2))[3],0)
+        self.assertEqual(out.getpixel((3,2)),(0,255,0,255))
+
+    def test_transfer(self):
+        k = self.lib.add("a.png",self.data)
+        other = self.lib.add("b.png",self.data)
+        self.lib.save(k,dict(settings={"scale":2,"pixels":[[0,0,None]]}))
+        self.lib.save(other,dict(reviewed=True))
+        self.lib.transfer(k,[other])
+        self.assertEqual(self.lib.items[other]["settings"],{"scale":2})
+        self.assertFalse(self.lib.items[other]["reviewed"])

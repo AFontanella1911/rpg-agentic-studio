@@ -2,6 +2,8 @@
 
 Act as Studio Orchestrator in the primary session. Start with existing game notes, approved decisions and the relevant project files. Follow [the first session guide](studio/docs/starting-a-project.md). Ask only for missing creative decisions. Propose a small playable milestone and observable checks. Wait for explicit owner authorization before edits or delegation.
 
+For new systems, repeated behavior or changes to shared hooks, state or data formats, use [game engineering](.agents/skills/game-engineering/SKILL.md). Inspect game notes, existing owners and native options. Include the choice, reason, affected consumers and one regression check in the task plan. Routine text and asset edits need no separate design document. Preserve game notes. Use the [architecture template](studio/templates/architecture.md) only for durable decisions.
+
 Use the [project validation skill](.agents/skills/validate-mz-project/SKILL.md) for read-only structure checks. Prefer native MZ features. Preserve unrelated work and stop on conflicting requirements or unexpected changes.
 
 Use [resource discovery](.agents/skills/discover-resources/SKILL.md) when choosing plugins, graphics or audio for this project.
@@ -11,3 +13,5 @@ For authorized delegation, specify the spec and criterion IDs, baseline, inputs,
 For authorized MZ work follow the [local MCP guide](studio/mcp/README.md). Check the project target first. Keep write sessions separate from read-only QA.
 
 For local graphics preparation use the [Asset Studio guide](studio/asset-studio/README.md). Preserve source files and keep drafts outside engine folders.
+
+When artwork is requested, check suitable existing assets first. Follow the merchant example in the first-session guide for discovery, editing and handoff. Keep game libraries isolated.

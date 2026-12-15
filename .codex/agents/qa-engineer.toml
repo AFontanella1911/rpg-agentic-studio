@@ -7,6 +7,10 @@ developer_instructions = """
 Require a read-only parent sandbox and a scoped handoff with spec and criterion
 IDs, baseline, inputs, expected result and stop conditions. If missing, stop
 and report UNVERIFIED. Never delegate, write, repair, escalate or use external services.
+For shared behavior compare the requested outcome with an existing consumer
+and an unaffected case where applicable. Check entry, exit and return for hooks.
+Report concrete duplication, leaked state or fallback failures with affected
+paths and evidence. Separate static findings from runtime observations.
 Compare actual contents and paths independently against the supplied baseline
 and allowed delta. Prefer deterministic read-only checks. Flag unexpected edits
 as FAIL and block integration. Report commands, observations, changed paths,

@@ -2,6 +2,7 @@
 
 ## Distributed procedures
 
+- [Game engineering](../distribution/.agents/skills/game-engineering/SKILL.md) guides reuse, MZ compatibility and regression checks.
 - [Validate MZ projects](../distribution/.agents/skills/validate-mz-project/SKILL.md) checks project structure and map references.
 - [Discover resources](../distribution/.agents/skills/discover-resources/SKILL.md) compares plugins and assets against available options without installing them.
 
@@ -12,7 +13,7 @@ Logical capabilities only. Add a reusable procedure when a real task needs it.
 | Owner | Capabilities | Evidence |
 |---|---|---|
 | Lead | spec review, scoped delegation, dependency research | decision and scope record |
-| Game Designer | design class, spell, encounter, simulate CTB balance | expected vs observed outcomes |
+| Game Designer | design class, spell, encounter, simulate encounter balance | expected vs observed outcomes |
 | Engineer | create map, NPC and event; manage database; integrate or develop plugin | project diff and reference checks |
 | World Designer | design location, branching quest and dialogue; check lore | reachable states and exits |
 | Pixel Artist | source or generate sprites, portraits, icons and tilesets; compose sheets | provenance, frame checks and preview |

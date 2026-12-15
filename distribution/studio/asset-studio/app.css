@@ -49,3 +49,20 @@ dialog::backdrop{background:#0009}
 #close{float:right}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){body{display:block}main{display:flex;flex-direction:column}#stage{height:45vh;flex:auto}aside:first-child{max-height:300px}header,footer,.bar{flex-wrap:wrap;padding:9px}footer{position:sticky;bottom:0}}
 [hidden]{display:none!important}
+#project{font-size:12px;color:#acbdc7;max-width:35vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.paint{padding:7px 14px;flex-wrap:wrap;border-top:1px solid var(--line);background:#1c2127}
+.paint button{padding:5px 9px}
+#canvas{cursor:crosshair;touch-action:none}
+#hint,.hint{color:var(--lime);font-size:12px;line-height:1.6}
+#actors{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+#actors button,#order button{padding:3px;display:grid;place-items:center;gap:3px;font-size:11px}
+#actors canvas,#order canvas{display:block;width:34px;height:34px}
+#order{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#order button{flex:1}
+#order span{width:100%;font-size:12px;color:#c3ccd5}
+#order .chosen{border-color:#f6cb73}
+#actors button.on{background:#324833}
+.tile em{font-size:10px;font-style:normal;display:block;padding:4px;color:#afc7d7}
+#controls,#controls button{min-width:0}
+#controls button{white-space:normal}
+#mapping{border:1px solid #465246;border-radius:8px;padding:8px}

@@ -1,12 +1,13 @@
 """Local asset library and reproducible PNG export."""
 import argparse
+import sys
 import copy
 import hashlib
 import io
 import json
 import re
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageChops, ImageDraw, ImageColor
 
 HOME = Path(__file__).resolve().parent
 LIMIT = 32 * 1024 * 1024
@@ -28,6 +29,32 @@ def read(data, frame=0):
         return ImageOps.exif_transpose(im).convert("RGBA"), count, im.format, im.info.get("duration", 100)
 
 
+def suggest(im, name):
+    w, h = im.size
+    alpha = im.getchannel("A").getextrema()[0] == 0
+    single = Path(name).name.startswith(("$", "!$"))
+    result = dict(layout="review", reason=f"{w} × {h} · check layout")
+    for layout, cols, rows in [("eight",12,8), ("single",3,4)]:
+        size = w // cols
+        if w != cols*size or h != rows*size or size < 8:
+            continue
+        if not alpha or (single and layout == "eight"):
+            return result
+        label = "single" if single else "transparent"
+        return dict(layout=layout, cell=size, reason=f"{cols} × {rows} grid · {size}px · {label}")
+    return result
+
+
+def color_mask(im, color, tolerance):
+    if not re.fullmatch("#[0-9a-fA-F]{6}", color):
+        raise ValueError("Use #RRGGBB")
+    mask = Image.new("L", im.size, 255)
+    for band, channel in zip(im.split(), ImageColor.getrgb(color)):
+        mask = ImageChops.multiply(mask, band.point(
+            lambda v: 255 if abs(v-channel) <= tolerance else 0))
+    return mask
+
+
 def process(data, settings):
     im, count, _, _ = read(data)
     if count > 1:
@@ -39,13 +66,20 @@ def process(data, settings):
         im = im.crop((x, y, x+w, y+h))
     color = settings.get("key")
     if color:
-        if not re.fullmatch("#[0-9a-fA-F]{6}", color):
-            raise ValueError("Use #RRGGBB")
-        mask = Image.new("L", im.size, 255)
-        from PIL import ImageChops
-        for band, value in zip(im.split(), bytes.fromhex(color[1:])):
-            mask = ImageChops.multiply(mask, band.point(lambda v: 255 if v == value else 0))
+        tolerance = settings.get("tolerance",0) if settings.get("edge") else 0
+        if not isinstance(tolerance,int) or not 0 <= tolerance <= 255:
+            raise ValueError("Tolerance must be 0–255")
+        mask = color_mask(im, color, tolerance)
+        if settings.get("edge"):
+            background = im.getchannel("A").point(lambda a: 255 if not a else 0)
+            border = ImageOps.expand(ImageChops.lighter(mask, background), 1, fill=255)
+            ImageDraw.floodfill(border, (0,0), 127)
+            mask = ImageOps.crop(border, 1).point(lambda v: 255 if v == 127 else 0)
         im.paste((0, 0, 0, 0), mask=mask)
+    for old, new in settings.get("swaps", []):
+        alpha = im.getchannel("A")
+        im.paste(ImageColor.getrgb(new)+(255,), mask=color_mask(im, old, 0))
+        im.putalpha(alpha)
     scale, pad = settings.get("scale", 1), settings.get("pad", 0)
     if type(scale) != int or type(pad) != int or not 1 <= scale <= 16 or not 0 <= pad <= 1024:
         raise ValueError("Use integer scale 1–16 and padding 0–1024")
@@ -75,6 +109,11 @@ def process(data, settings):
     for row, y in enumerate(ys):
         for col, x in enumerate(xs):
             part = im.crop((x*w, y*h, (x+1)*w, (y+1)*h))
+            for px, py, value in settings.get("pixels", []):
+                if not 0 <= px < w*cols or not 0 <= py < h*rows:
+                    raise ValueError("Correction outside current layout")
+                if px//w == col and py//h == row:
+                    part.putpixel((px%w, py%h), ImageColor.getcolor(value, "RGBA") if value else (0,0,0,0))
             if walk:
                 box = part.getchannel("A").getbbox()
                 if not box:
@@ -104,6 +143,9 @@ class Library:
             safe(root / folder).mkdir(parents=True, exist_ok=True)
         self.file = safe(root / "catalog.json")
         self.items = json.loads(self.file.read_text()) if self.file.exists() else {}
+        for key, item in self.items.items():
+            if not item.get("error") and "hint" not in item:
+                item["hint"] = suggest(read(self.data(key))[0], item["name"])
 
     @property
     def root(self):
@@ -127,7 +169,7 @@ class Library:
         else:
             try:
                 im, frames, fmt, _ = read(data)
-                meta.update(width=im.width, height=im.height, frames=frames, format=fmt)
+                meta.update(hint=suggest(im, name), width=im.width, height=im.height, frames=frames, format=fmt)
             except Exception:
                 meta["error"] = "Unreadable or unsupported image"
             dest = safe(safe(self.root / "originals") / key)
@@ -170,16 +212,40 @@ class Library:
             raise ValueError("Unknown category")
         if "settings" in values and values["settings"] != item["settings"]:
             item["reviewed"] = False
-        for field in ("settings", "category", "source", "terms", "cleared", "reviewed"):
+        for field in ("settings", "category", "source", "terms", "cleared", "reviewed", "purpose"):
             if field in values:
                 item[field] = values[field]
         self.commit()
 
-    def batch(self, keys, export=False):
+    def transfer(self, source, keys, persist=True):
+        src = self.items[source]
+        skipped = []
+        for k in keys:
+            m = self.items[k]
+            if k == source:
+                continue
+            if (src.get("frames") != 1 or m.get("frames") != 1 or
+                    (src["width"],src["height"]) != (m["width"],m["height"])):
+                skipped.append(k)
+                continue
+            settings = copy.deepcopy(src["settings"])
+            settings.pop("pixels", None)
+            if m["settings"].get("pixels"):
+                skipped.append(k)
+                continue
+            if settings != m["settings"]:
+                m.update(settings=settings, reviewed=False)
+        if persist:
+            self.commit()
+        return skipped
+
+    def batch(self, keys, export=False, skipped=()):
         report = []
         for key in keys:
             try:
                 m = self.items[key]
+                if key in skipped:
+                    raise ValueError("Incompatible preset or local corrections")
                 if m.get("error"):
                     raise OSError(m["error"])
                 s = m["settings"]
@@ -203,7 +269,11 @@ class Library:
                 status, reason = "review", str(exc)
             except Exception as exc:
                 status, reason = "failed", str(exc)
-            report.append(dict(id=key, status=status, reason=reason))
+            row = dict(id=key, status=status, reason=reason)
+            if status == "ready":
+                row.update(source=m["source"], terms=m["terms"], purpose=m.get("purpose",""),
+                           destination="img/characters/"+filename if s.get("walk") else "Choose destination")
+            report.append(row)
         return report
 
 
@@ -219,6 +289,15 @@ if __name__ == "__main__":
     godot = (root / "project.godot").is_file()
     if godot == (root / "game.rmmzproject").is_file():
         parser.error("Choose one supported project root")
+    # Hold the directory lock for this process, including the browser session.
+    if sys.platform == "darwin" or sys.platform.startswith("linux"):
+        import fcntl
+        import os
+        fd = os.open(root, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error("Asset Studio already has this project open")
     library = Library(root / (".studio-art" if godot else "art"))
     if args.action == "serve":
         from server import serve
@@ -230,11 +309,7 @@ if __name__ == "__main__":
         ids = args.ids or list(library.items)
         if any(k not in library.items for k in ids) or (args.preset and args.preset not in library.items):
             parser.error("Unknown ID. Use scan to list the library.")
-        if args.preset:
-            for k in ids:
-                settings = library.items[args.preset]["settings"]
-                if settings != library.items[k]["settings"]:
-                    library.items[k].update(settings=copy.deepcopy(settings), reviewed=False)
-        results = library.batch(ids, args.action == "export")
+        skipped = library.transfer(args.preset, ids, False) if args.preset else []
+        results = library.batch(ids, args.action == "export", skipped)
         print(json.dumps(results, indent=2))
         raise SystemExit(int(any(r["status"] != "ready" for r in results)))

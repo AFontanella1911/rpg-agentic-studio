@@ -160,3 +160,26 @@ class Engines(unittest.TestCase):
             self.assertIn(item, workflow)
         self.assertIn('enabled = false', (self.game/'.codex/config.toml').read_text())
         self.call('check')
+
+    def test_engineering_upgrade(self):
+        self.godot()
+        self.call('install')
+        for path in ('AGENTS.md', '.agents/skills/game-engineering/SKILL.md',
+                     '.agents/skills/discover-resources/SKILL.md',
+                     'studio/templates/architecture.md', '.codex/agents/godot-engineer.toml'):
+            contents = (self.game/path).read_text()
+            self.assertNotRegex(contents, 'RPG Maker|plugin_checks.py|self switch')
+        (self.repo/'distribution/godot/AGENTS.md').write_text('new version')
+        self.git('commit', '-qam', 'new version')
+        self.rev = self.git('rev-parse', 'HEAD')
+        self.call('preview-update', 'rpg-maker-mz', False)
+        self.call('preview-update')
+        (self.game/'project.godot').write_text('config_version=3')
+        self.call('update', ok=False)
+        (self.game/'project.godot').write_text('config_version=5')
+        result = subprocess.run([sys.executable, self.repo/'tools/bootstrap.py', 'update',
+                                 self.game, '--revision', self.rev], capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.call('check')
+        self.assertEqual((self.game/'AGENTS.md').read_text(), 'new version')
+        self.assertEqual(json.loads((self.game/base.MANIFEST).read_text())['engine'], 'godot')

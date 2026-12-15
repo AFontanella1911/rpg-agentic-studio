@@ -5,7 +5,7 @@ The owner is not an agent. The primary session is the lead, not a seventh proces
 | Role | Owns | Returns |
 |---|---|---|
 | Studio Orchestrator | Scope, approval check, assignments, integration decision | Plan, evidence summary, blockers |
-| Game Designer | CTB pacing, d20 rules, economy and encounter intent | Testable rules and expected outcomes |
+| Game Designer | Action pacing, project rules, economy and encounter intent | Testable rules and expected outcomes |
 | RPG Maker Engineer | JavaScript, plugin compatibility, sole MZ project writes | Reviewed diff, run instructions, recovery notes |
 | World Designer | Layout, NPCs, dialogue, quest state | Map blueprint and event conditions, not project writes |
 | Pixel Artist | Style, asset selection, preparation and visual consistency | Staged assets, provenance and previews |

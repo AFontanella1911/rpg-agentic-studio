@@ -1,10 +1,11 @@
-"""Preview, install or verify studio files in an existing game."""
+"""Preview, install, update or verify studio files in an existing game."""
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 import re
-import tempfile
 import subprocess
 import sys
 
@@ -12,8 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ".agents/skills/validate-mz-project/"
 VALIDATOR = SKILL + "scripts/validate.py"
 MANIFEST = ".studio/manifest.json"
+PLUGIN_CHECKS = ".agents/skills/discover-resources/scripts/plugin_checks.py"
+ENGINEERING = (".agents/skills/game-engineering/SKILL.md", "studio/templates/architecture.md")
 PACKAGE = {
     dest: "distribution/" + dest for dest in (
+        *ENGINEERING, PLUGIN_CHECKS, "studio/mcp/check_exit.py", "studio/mcp/gated-exit.md",
         ".codex/config.toml", "studio/mcp/package.json", "studio/mcp/package-lock.json",
         "studio/mcp/launch.py", "studio/mcp/map_guard.py", "studio/mcp/README.md", "studio/mcp/.gitignore",
         "AGENTS.md", ".agents/skills/discover-resources/SKILL.md", SKILL + "SKILL.md", VALIDATOR,
@@ -32,15 +36,27 @@ for profile in ("qa-engineer", "rpg-maker-engineer"):
     PACKAGE[dest] = dest
 
 
+def full_id(value):
+    return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", value)
+
+
+LAYOUT_008 = frozenset(PACKAGE).difference(ENGINEERING)
+LAYOUT_007 = LAYOUT_008 - {PLUGIN_CHECKS}
+LAYOUT_006 = LAYOUT_007 - {"studio/mcp/check_exit.py", "studio/mcp/gated-exit.md"}
+LAYOUT_005 = frozenset(p for p in LAYOUT_006 if not p.startswith("studio/asset-studio/"))
+LAYOUTS = (LAYOUT_005, LAYOUT_006, LAYOUT_007, LAYOUT_008, frozenset(PACKAGE))
+
+
 MZ = "rpg-maker-mz"
 GODOT = "godot"
 GSKILL = ".agents/skills/validate-godot-project/"
 GVALIDATOR = GSKILL + "scripts/validate.py"
 SHARED = {k: v for k, v in PACKAGE.items() if k in (
-    ".codex/agents/qa-engineer.toml", ".agents/skills/discover-resources/SKILL.md"
+    ".codex/agents/qa-engineer.toml", "studio/templates/architecture.md"
 ) or k.startswith("studio/asset-studio/") and not k.endswith(("README.md", "index.html"))}
 GODOT_PACKAGE = {**SHARED, **{dest: "distribution/godot/" + dest for dest in (
-    "AGENTS.md", ".codex/config.toml", GSKILL + "SKILL.md", GVALIDATOR,
+    "AGENTS.md", ".codex/config.toml", ".agents/skills/game-engineering/SKILL.md",
+    ".agents/skills/discover-resources/SKILL.md", GSKILL + "SKILL.md", GVALIDATOR,
     "studio/mcp/launch.py", "studio/mcp/README.md", "studio/docs/starting-a-project.md",
     "studio/asset-studio/index.html", "studio/asset-studio/README.md", "studio/.gdignore",
     "studio/templates/project-brief.md",
@@ -63,27 +79,45 @@ def require_engine(root, engine):
             raise ValueError(f"{marker}: missing project")
 
 
-def full_id(value):
-    return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", value)
+GODOT_LEGACY = frozenset(GODOT_PACKAGE).difference(ENGINEERING)
 
 
-def package_at(revision, engine):
+def layouts(engine):
+    return LAYOUTS if engine == MZ else (GODOT_LEGACY, frozenset(GODOT_PACKAGE))
+
+
+def git(*args):
+    return subprocess.check_output(["git", "--no-replace-objects", *args],
+                                   cwd=ROOT, stderr=subprocess.PIPE)
+
+
+def package_at(revision, historical=False, engine=MZ):
+    package = PACKAGES[engine]
     if not full_id(revision):
         raise ValueError("revision must be a full Git commit ID")
-
-    def git(*args):
-        return subprocess.check_output(["git", "--no-replace-objects", *args],
-                                       cwd=ROOT, stderr=subprocess.PIPE)
-
     try:
         if git("cat-file", "-t", revision).strip() != b"commit":
             raise ValueError("revision must identify a commit")
+        # The first Godot preview used the shared discovery guide.
+        if engine == GODOT and not git("ls-tree", revision, "--", package[ENGINEERING[0]]):
+            guide = ".agents/skills/discover-resources/SKILL.md"
+            package = {**package, guide: PACKAGE[guide]}
+        entries = {}
+        for row in git("ls-tree", "-z", revision, "--", *package.values()).split(b"\0"):
+            if row:
+                meta, path = row.split(b"\t", 1)
+                entries[path.decode()] = meta
+        layout = {p for p, source in package.items() if source in entries}
+        if layout not in layouts(engine) or (not historical and engine == GODOT and layout != package.keys()):
+            raise ValueError("incomplete revision or unsupported historical package layout")
         files = {}
-        for dest, source in PACKAGES[engine].items():
-            entry = git("ls-tree", revision, "--", source)
+        for dest, source in package.items():
+            if dest not in layout:
+                continue
+            entry = entries.get(source, b"")
             if not entry.startswith((b"100644 blob ", b"100755 blob ")):
                 raise ValueError(f"incomplete revision: {source}")
-            files[dest] = git("cat-file", "blob", revision + ":" + source)
+            files[dest] = git("cat-file", "blob", entry.split()[2].decode())
         return files
     except subprocess.CalledProcessError as exc:
         raise ValueError(f"unavailable revision: {revision}") from exc
@@ -104,7 +138,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check(root):
+def verified_record(root):
     path = destination(root, MANIFEST)
     if not path.is_file():
         raise ValueError(f"{MANIFEST}: missing or invalid file")
@@ -113,7 +147,7 @@ def check(root):
         hashes = record["files"]
         engine = record.get("engine", MZ)
         if (not full_id(record["revision"]) or not isinstance(hashes, dict)
-                or hashes.keys() != PACKAGES[engine].keys()
+                or engine not in PACKAGES or hashes.keys() not in layouts(engine)
                 or not all(isinstance(h, str) and re.fullmatch("[a-f0-9]{64}", h)
                            for h in hashes.values())):
             raise ValueError
@@ -132,17 +166,93 @@ def check(root):
             issues.append(str(exc))
     if issues:
         raise ValueError("\n".join(issues))
-    print("All managed files match", record["revision"])
+    return record
 
 
-def prepare(root, revision, install, engine):
-    require_engine(root, engine)
-    files = package_at(revision, engine)
+def check(root):
+    print("All managed files match", verified_record(root)["revision"])
+
+
+def manifest_bytes(revision, files, engine=MZ):
     record = {"revision": revision, "files": {p: digest(b) for p, b in files.items()}}
     if engine != MZ:
         record["engine"] = engine
-    files[MANIFEST] = (json.dumps(record, indent=2) + "\n").encode()
-    print(revision, *files, sep="\n")
+    return (json.dumps(record, indent=2) + "\n").encode()
+
+
+def write_update(root, name, data, adding):
+    target = destination(root, name)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if adding:
+        with target.open("xb") as stream:
+            stream.write(data)
+        return
+    # Replace the directory entry so even a hard-linked backup remains intact.
+    temp = tempfile.NamedTemporaryFile(dir=target.parent, delete=False)
+    try:
+        with temp:
+            temp.write(data)
+        os.replace(temp.name, target)
+    finally:
+        Path(temp.name).unlink(missing_ok=True)
+
+
+def update(root, revision, apply, requested=None):
+    record = verified_record(root)
+    engine = record.get("engine", MZ)
+    if requested and requested != engine:
+        raise ValueError("Engine switch requires a clean target")
+    baseline = record["revision"]
+    print("From", baseline, "to", revision)
+    old = package_at(baseline, historical=True, engine=engine)
+    if old.keys() != record["files"].keys():
+        raise ValueError(f"{MANIFEST}: layout differs from installed revision")
+    for name, data in old.items():
+        if digest(data) != record["files"][name]:
+            raise ValueError(f"{name}: manifest differs from installed revision")
+    files = package_at(revision, engine=engine)
+    try:
+        git("merge-base", "--is-ancestor", baseline, revision)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("target must be the same revision or a verified descendant") from exc
+
+    if not old.keys() <= files.keys():
+        raise ValueError("Removing managed files is unsupported")
+    validate_pinned(root, files, engine)
+    changes = {}
+    conflicts = []
+    for name, data in files.items():
+        if name not in old:
+            action = "add"
+            try:
+                if destination(root, name).exists():
+                    conflicts.append(f"{name}: already exists")
+            except ValueError as exc:
+                conflicts.append(str(exc))
+        else:
+            action = "unchanged" if old[name] == data else "change"
+        print(action, name)
+        if action != "unchanged":
+            changes[name] = data
+    if baseline != revision:
+        changes[MANIFEST] = manifest_bytes(revision, files, engine)
+    print("change" if MANIFEST in changes else "unchanged", MANIFEST)
+    if conflicts:
+        raise ValueError("\n".join(conflicts))
+    if not apply:
+        return
+    completed = []
+    for name, data in changes.items():
+        try:
+            write_update(root, name, data, name != MANIFEST and name not in old)
+        except (OSError, ValueError) as exc:
+            done = ", ".join(completed) or "none"
+            raise ValueError(f"Completed: {done}\nFailed: {name}: {exc}\n"
+                             "Restore the project from backup before retrying.") from exc
+        completed.append(name)
+
+
+def validate_pinned(root, files, engine):
     # Execute only a trusted revision. -I isolates imports, not filesystem access.
     with tempfile.TemporaryDirectory() as tmp:
         validator = Path(tmp) / "validate.py"
@@ -151,6 +261,14 @@ def prepare(root, revision, install, engine):
                                 cwd=tmp, capture_output=True, text=True)
         if result.returncode:
             raise ValueError(result.stderr.strip() or "project validation failed")
+
+
+def prepare(root, revision, install, engine=MZ):
+    require_engine(root, engine)
+    files = package_at(revision, engine=engine)
+    files[MANIFEST] = manifest_bytes(revision, files, engine)
+    validate_pinned(root, files, engine)
+    print(revision, *files, sep="\n")
     conflicts = []
     for name in files:
         try:
@@ -178,19 +296,21 @@ def prepare(root, revision, install, engine):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True, dest="operation")
-    for op in ("preview", "install", "check"):
+    for op in ("preview", "install", "check", "preview-update", "update"):
         sub = commands.add_parser(op)
         sub.add_argument("project", type=Path)
         if op != "check":
-            sub.add_argument("--engine", choices=PACKAGES, default=MZ)
+            sub.add_argument("--engine", choices=PACKAGES)
             sub.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.project.is_symlink() or not args.project.is_dir():
         parser.error("Expected an existing project directory")
     if args.operation == "check":
         check(args.project)
+    elif args.operation in ("preview-update", "update"):
+        update(args.project, args.revision, args.operation == "update", args.engine)
     else:
-        prepare(args.project, args.revision, args.operation == "install", args.engine)
+        prepare(args.project, args.revision, args.operation == "install", args.engine or MZ)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ def snapshot(root):
             p.read_bytes() if p.is_file() else None) for p in root.rglob('*')}
 
 
-class Distribution(unittest.TestCase):
+class ProjectFixture(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -46,8 +46,10 @@ class Distribution(unittest.TestCase):
         self.git('commit', '--allow-empty', '-qm', 'empty')
         self.empty = self.git('rev-parse', 'HEAD')
         for name in ('AGENTS.md', 'studio/docs/starting-a-project.md',
+                     'studio/templates/architecture.md', '.agents/skills/game-engineering/SKILL.md',
                      'studio/templates/project-brief.md', SCRIPT,
                      '.agents/skills/validate-mz-project/SKILL.md',
+                     'studio/mcp/check_exit.py', 'studio/mcp/gated-exit.md',
                      'studio/asset-studio/index.html',
                      'studio/asset-studio/app.js',
                      'studio/asset-studio/app.css',
@@ -56,6 +58,7 @@ class Distribution(unittest.TestCase):
                      'studio/asset-studio/requirements.txt',
                      'studio/asset-studio/README.md',
                      '.agents/skills/discover-resources/SKILL.md',
+                     '.agents/skills/discover-resources/scripts/plugin_checks.py',
                      PROFILE, '.codex/agents/rpg-maker-engineer.toml', '.codex/config.toml',
                      'studio/mcp/package.json', 'studio/mcp/package-lock.json',
                      'studio/mcp/launch.py', 'studio/mcp/map_guard.py', 'studio/mcp/README.md', 'studio/mcp/.gitignore'):
@@ -81,7 +84,7 @@ class Distribution(unittest.TestCase):
             self.assertIn(error, out)
         else:
             self.assertEqual(result.returncode, 0, out)
-        if 'install' not in args or error is not None:
+        if not {'install', 'update'}.intersection(args) or error is not None:
             self.assertEqual(before, snapshot(self.base))
         return out
 
@@ -89,6 +92,8 @@ class Distribution(unittest.TestCase):
         args = [] if op == 'check' else ['--revision', rev or self.rev]
         return self.invoke(self.repo / 'tools/bootstrap.py', op, self.game, *args, error=error)
 
+
+class Distribution(ProjectFixture):
     def test_ac1(self):
         script = ROOT / 'distribution' / SCRIPT
         self.invoke(script, '.')

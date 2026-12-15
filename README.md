@@ -46,6 +46,27 @@ python3 tools/bootstrap.py check "$game"
 
 Installation adds game-specific instructions, two profiles, a validation skill, a first-session guide, a brief template and a checksum manifest. Existing destination files block installation. Run check again to detect missing or edited package files. Automatic updates and conflict merging are outside the current scope.
 
+## Update an installed Studio
+
+Close the editor and stop other writers. Back up the entire project folder outside the game, including hidden files. From the Studio checkout, select a reviewed local commit and preview the changes.
+
+```sh
+game="/path/to/my-game"
+revision="$(git rev-parse HEAD)"
+python3 tools/bootstrap.py preview-update "$game" --revision "$revision"
+```
+
+Check the two revisions and the paths marked add, change or unchanged. If the preview succeeds and you want those changes, use the same shell and revision.
+
+```sh
+python3 tools/bootstrap.py update "$game" --revision "$revision"
+python3 tools/bootstrap.py check "$game"
+```
+
+The updater accepts complete 005, 006, 006.1, 007, 008 and 009.1 layouts. Both commits must be available locally. Select the same commit or a descendant containing the full current package. The offline check compares files with their recorded checksums. Updates additionally verify the baseline against Git and repeat preflight before writing.
+
+Resolve any reported conflicts manually, preserving local work, then preview again. No dependencies are installed. The manifest is written last. A disk error can leave a partial update. If interrupted, move the affected folder aside, restore the complete backup into a clean location and run check on the restored project before retrying.
+
 ## Start a game session
 
 Open the game folder in Codex and ask it to validate the project and help plan the first playable minute. Follow the [first-session guide](distribution/studio/docs/starting-a-project.md). To run the read-only structure and map reference check yourself, run this from the game root.
@@ -56,15 +77,23 @@ python3 .agents/skills/validate-mz-project/scripts/validate.py .
 
 ## Find plugins and assets
 
-Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pack with what the project already provides. The [resource discovery skill](distribution/.agents/skills/discover-resources/SKILL.md) checks costs, terms and compatibility. It leaves purchases, installation and game decisions to the owner.
+Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pack with what the project already provides. The [resource discovery skill](distribution/.agents/skills/discover-resources/SKILL.md) checks costs, terms and compatibility. It leaves purchases, installation and game decisions to the owner. Its plugin handoff includes read-only checks for declared load order and file hashes. See the [disposable plugin trial](specs/008-plugin-integration/checks.md) for a worked example.
 
 ## Prepare graphics
 
-[Asset Studio](distribution/studio/asset-studio/README.md) provides local folder import, a searchable library, reversible transforms, walking previews and batch PNG export. Use the same isolated Pillow environment for the editor and asset tests. The first engine preset supports single walking characters. Engine import remains a separate approved operation.
+[Asset Studio](distribution/studio/asset-studio/README.md) provides local folder import, a searchable library, reversible transforms, walking previews and batch PNG export. Use the same isolated Pillow environment for the editor and asset tests. Select a character visually from a standard eight-character sheet, recolor clothing and correct individual pixels. Export a single walking character. Engine import remains a separate approved operation. See the [merchant workflow](distribution/studio/docs/starting-a-project.md#example-a-town-merchant).
 
 ## Optional MZ MCP integration on macOS
 
 Fresh installs include [local MCP configuration and setup instructions](distribution/studio/mcp/README.md) for macOS. Bootstrap does not download dependencies. Install the pinned package separately only in an authorized test copy. Use the [simulated project check](specs/004-mz-mcp-integration/checks.md) before attempting the scenario on a copy of rpg-studio-playground. Keep my-first-rpg separate.
+
+## Game engineering
+
+For a new system or repeated behavior, the [game engineering skill](distribution/.agents/skills/game-engineering/SKILL.md) guides the choice between native events, existing configuration and shared code. Include the reason and a regression check in the task plan. For lasting decisions, use the [optional template](distribution/studio/templates/architecture.md) in game-owned notes. Updates leave those notes alone.
+
+## Automated playtesting
+
+Use the [gated exit recipe](distribution/studio/mcp/gated-exit.md) for a reproducible browser check. The installed Python checker generates inputs and verifies a saved MCP result offline. It reports a wrong destination separately from an incomplete run.
 
 ## Verification and roadmap
 

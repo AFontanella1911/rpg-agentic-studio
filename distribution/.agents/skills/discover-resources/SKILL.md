@@ -1,13 +1,13 @@
 ---
 name: discover-resources
-description: Find and compare RPG Maker MZ plugins, graphics, music or sound effects against built-in options. Use for resource selection, cost, compatibility and licensing questions. Discovery only, without installation or asset creation.
+description: Find and compare engine plugins, graphics, music or sound effects against built-in options. Use for resource selection, cost, compatibility and licensing questions. Discovery only, without installation or asset creation.
 ---
 
 # Choose a resource
 
-Start with the user's desired result. Read relevant project notes and check the target MZ version, platform, existing resources and constraints when available. Ask only about missing facts that could change the decision. Keep private filenames and unpublished game details out of web queries.
+Start with the user's desired result. Read relevant project notes and check the active engine and version, platform, existing resources and constraints when available. Ask only about missing facts that could change the decision. Keep private filenames and unpublished game details out of web queries.
 
-Check native MZ features or included files first. If they meet the need, explain how to try them and stop unless the user requested alternatives. Distinguish files actually present from stock examples. A filename alone cannot confirm how a sound plays or a sprite looks.
+Check native engine features or included files first. If they meet the need, explain how to try them and stop unless the user requested alternatives. Distinguish files actually present from stock examples. A filename alone cannot confirm how a sound plays or a sprite looks.
 
 ## Compare when useful
 

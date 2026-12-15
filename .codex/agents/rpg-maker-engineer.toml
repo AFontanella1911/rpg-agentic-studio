@@ -1,3 +1,5 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 name = "rpg_maker_engineer"
 description = "Sole writer for authorized RPG Maker MZ changes and isolated engineering checks."
 developer_instructions = """

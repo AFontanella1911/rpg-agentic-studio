@@ -16,3 +16,5 @@ Act as Studio Orchestrator in the primary session. Start each session by reading
 - Keep commits small and meaningful. Push to GitHub when authorized. Pull requests are optional.
 - Before closing a spec, record owner acceptance in the spec and update docs/roadmap.md with the current phase, open decisions and next milestone. Keep proposals separate from approved scope so a new session can resume without chat history.
 - Merge into `main` only after owner acceptance. Verify the merge before deleting the branch.
+
+Use the installed project routing defaults. Use Astra only by explicit owner decision for a particular task. Stop on unsupported routing. Send a scoped handoff once, not the lead transcript. Prefer short deterministic summaries and inspect detailed failures on demand.

@@ -1,6 +1,6 @@
 # 011 — Agent-Driven Map Authoring
 
-**APPROVED for implementation, 2026-12-15.** The owner approved revision aee5771, AC1–AC7 and Astra for milestone 011 on branch `011-map-authoring`. Scope covers Studio tooling, packaging and disposable verification only. Owner acceptance remains pending.
+**APPROVED for implementation, 2026-12-15.** The owner approved revision aee5771, AC1–AC7 and Astra for milestone 011 on branch `011-map-authoring`. Scope covers Studio tooling, packaging and disposable verification only. See [verification evidence](checks.md). Owner acceptance remains pending.
 
 **Draft history.** Under the [approved constitution](../../CONSTITUTION.md), the owner authorized this draft and the roadmap update, including Astra for that work. MZ is the priority. Godot development is paused.
 

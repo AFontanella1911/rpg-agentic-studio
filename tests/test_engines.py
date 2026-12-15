@@ -87,3 +87,40 @@ class Engines(unittest.TestCase):
         self.assertEqual(result.getpixel((7,1)),(255,0,0,255))
         with self.assertRaises(ValueError):
             process(stream.getvalue(),dict(opts,grid=[4,2]))
+
+    def test_uid_and_launcher(self):
+        self.godot()
+        marker = self.game/'project.godot'
+        marker.write_text('config_version=5\n[application]\nrun/main_scene="uid://abc"\n')
+        scene = self.game/'main.tscn'
+        scene.write_text('[gd_scene format=3 uid="uid://abc"]\n')
+        self.call('preview')
+        other = self.game/'other.tscn'
+        other.write_bytes(scene.read_bytes())
+        self.call('preview',ok=False)
+        other.unlink()
+        self.call('install')
+        run = subprocess.run([sys.executable, self.game/'studio/mcp/launch.py'],
+                             cwd=self.base, capture_output=True, text=True)
+        self.assertNotEqual(run.returncode,0)
+        self.assertIn('Wrong project',run.stderr)
+        marker.write_text('config_version=5\n[application]\nrun/main_scene="res://other.tscn"\n')
+        other.symlink_to(scene)
+        self.call('check')
+        run = subprocess.run([sys.executable,self.game/'.agents/skills/validate-godot-project/scripts/validate.py',self.game],
+                             capture_output=True,text=True)
+        self.assertNotEqual(run.returncode,0)
+        self.assertIn('Linked main scene',run.stderr)
+
+    def test_routing(self):
+        self.godot()
+        self.call('install')
+        for path, model, effort in [('config','gpt-6.2-sol','medium'),
+                                   ('agents/godot-engineer','gpt-6.2-sol','medium'),
+                                   ('agents/qa-engineer','gpt-6-luna','high')]:
+            data = (self.game/'.codex'/(path+'.toml')).read_text()
+            self.assertIn(f'model = "{model}"',data)
+            self.assertIn(f'model_reasoning_effort = "{effort}"',data)
+            if effort == 'high':
+                self.assertIn('sandbox_mode = "read-only"',data)
+        self.assertIn('enabled = false',(self.game/'.codex/config.toml').read_text())

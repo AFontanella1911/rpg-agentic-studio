@@ -70,6 +70,12 @@ func _ready():
     npc.position = Vector3(1.2,1,-1.1)
     add_child(npc)
     add_child(dialogue)
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--capture="):
+            await RenderingServer.frame_post_draw
+            var image := get_viewport().get_texture().get_image()
+            if image.save_png(arg.trim_prefix("--capture=")) != OK:
+                fail("capture")
 
 func fail(reason: String):
     print("FAIL ",reason)
@@ -140,7 +146,13 @@ def run(game, args):
     finally:
         bad.unlink()
     if args.window:
-        subprocess.run([args.godot,'--path',game],check=True)
+        capture = game.parent / (game.name + '-room.png')
+        if capture.exists() or capture.is_symlink():
+            raise SystemExit('Refusing to overwrite capture')
+        subprocess.run([args.godot,'--path',game,'--','--capture='+str(capture.absolute())],check=True)
+        if not capture.is_file() or capture.stat().st_size == 0:
+            raise SystemExit('Missing window capture')
+        print('Inspect', capture)
 
 
 if __name__ == '__main__':
@@ -149,5 +161,7 @@ if __name__ == '__main__':
     parser.add_argument('--keep',type=Path,help='New disposable path only')
     parser.add_argument('--window',action='store_true')
     args = parser.parse_args()
+    if args.window and not args.keep:
+        parser.error('--window requires --keep NEW_PATH for the screenshot')
     with tempfile.TemporaryDirectory() as tmp:
         run(args.keep or Path(tmp)/'game',args)

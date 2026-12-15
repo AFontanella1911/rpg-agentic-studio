@@ -1,8 +1,33 @@
 # RPG Agentic Studio
 
-Use Codex to plan and develop an RPG Maker MZ game in its own repository. The primary session acts as Studio Orchestrator. Two specialist profiles are available, RPG Maker Engineer and QA Engineer.
+Use Codex with one engine per game: RPG Maker MZ (default) or Godot 4 Standard with GDScript (experimental). Install in a separate game repository. The primary session leads one selected engine writer and independent QA. Project defaults: Sol medium for lead and writer, Luna high for QA. Verify actual routing before relying on it. Use only reviewed local commits: preflight executes the selected revision's Python validator, even for preview.
 
-## Install into an existing game
+## Try Godot without touching your game
+
+From a clean checkout with Python 3 and Godot 4 Standard on PATH:
+
+```sh
+python3 tools/godot_smoke.py
+# On macOS, close the game window to finish:
+trial="$(mktemp -d)"
+python3 tools/godot_smoke.py --godot /Applications/Godot.app/Contents/MacOS/Godot --keep "$trial/game" --window
+```
+
+The middle FAIL collision is intentional; a restored pass and detected script fault must follow. In window mode hold Right until blocked, release, press Enter to talk and again to exit. Inspect the sibling game-room.png. This is a technical fixture, not final artwork. See [010 checks](specs/010-multi-engine-efficiency/checks.md) before adoption.
+
+For an existing Godot project use a fresh disposable copy, inspect preview, then install:
+
+```sh
+game="/path/to/disposable-copy"
+revision="$(git rev-parse HEAD)"
+python3 tools/bootstrap.py preview "$game" --engine godot --revision "$revision"
+python3 tools/bootstrap.py install "$game" --engine godot --revision "$revision"
+python3 tools/bootstrap.py check "$game"
+```
+
+The [optional Godot MCP](distribution/godot/studio/mcp/README.md) is off by default. Bootstrap never fetches it. Keep the two engines in separate targets. Use --engine rpg-maker-mz or omit it for the original workflow. Legacy manifests without engine are MZ.
+
+## Install into an existing MZ game
 
 Create the game in RPG Maker MZ first. Keep this studio checkout separate. From the studio root, use Git and Python 3 (tested with 3.9.12) to preview a local commit. Replace the example path with the folder containing game.rmmzproject.
 

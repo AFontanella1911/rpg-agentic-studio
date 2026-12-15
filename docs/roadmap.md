@@ -2,6 +2,8 @@
 
 ## Current state
 
+[010](../specs/010-multi-engine-efficiency/spec.md) is in verification on feature/godot-engine-support. [Evidence and remaining checks](../specs/010-multi-engine-efficiency/checks.md). No game migration or owner acceptance yet.
+
 The owner accepted 001 through [006 A–C](../specs/006-rpg-asset-studio/spec.md). AC1–AC5 passed, including browser and bulk PNG comparison, four-direction movement and recovery on a disposable playground copy. The original playground has no studio installation. The game repository owns creative direction and adoption decisions.
 
 ## Planning for 007

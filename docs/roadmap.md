@@ -6,7 +6,7 @@ The owner accepted 001 through [009.1](../specs/009.1-game-engineering-standards
 
 ## Delivery order
 
-Review [010](../specs/010-multi-engine-efficiency/spec.md) for owner acceptance. Native Godot and MZ checks passed. The optional MCP remains unverified and the token target was missed. See [evidence and open checks](../specs/010-multi-engine-efficiency/checks.md). No game migration or final acceptance. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Review [010](../specs/010-multi-engine-efficiency/spec.md) for owner acceptance. Native Godot and MZ checks passed. The optional MCP passed a local Apple Silicon trial with six tools enabled. The token target was missed. See [evidence and open checks](../specs/010-multi-engine-efficiency/checks.md). No game migration or final acceptance. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 

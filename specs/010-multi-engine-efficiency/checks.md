@@ -56,3 +56,13 @@ Matched prompt above, one Tavern map, same CLI and Sol medium in fresh read-only
 | c41e180 | 34.4 | 83369 | 70988 | 1151 | 84520 |
 
 Median totals rose 29.5% from 67622 (67542–85879) to 87549 (84520–130148). Median time rose from 21.0 s (18.4–22.9) to 34.4 s (21.4–40.2). The proposed 25% reduction was missed. Godot runs are excluded. The subsequent MZ --summary check failed before implementation and passed after 2da3975. The owner chose automated checks only for this change. Its effect on usage is unknown.
+
+## AC4 local trial after owner authorization — 2026-12-15
+
+PASS on Apple M1, Godot 4.8 Standard and Codex CLI 0.177.4. This supersedes the earlier unverified runtime result. The owner authorized local evaluation with the upstream license unverified.
+
+- Built the pinned source ff65bf18f128dbf471336b9710b9ddfe468ca7ce with checksum-verified Go 1.27.3 for macOS arm64 and locked Go modules. Build SHA-256 f6a4184c9f561ec70741722cb3a1aff0762a727ee4a37833942aaa3cf7710855.
+- The server returned 17 tools for its selected groups. Codex App Server, in a trusted thread rooted in the disposable project, exposed exactly the six allowlisted tools. This discovery check used no model turn. Playtest calls used a direct stdio MCP client.
+- Project info confirmed the designated root, Godot version and disconnected editor. Script check passed for both game scripts and reported line 2 of a malformed GDScript. Windowed playtest sent movement and interaction input, captured 1152x648 frames and reached the 2D courtyard. Screen inspection confirmed the dialogue and transition.
+- The game subprocess wrote a probe within the playground and could not write the sibling probe outside it. The earlier wrong-target, wrong-hash and linked-path rejection checks still apply. The launcher restricts writes. Reads and networking are outside that restriction.
+- Game stop returned stopped and the child process exited. The five source files still matched the baseline. Removed the launcher runtime directories from the trial's dedicated temporary root. The playground, compiled binary and captures are local artifacts.

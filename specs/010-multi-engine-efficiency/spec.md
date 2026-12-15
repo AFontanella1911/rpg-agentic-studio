@@ -1,6 +1,6 @@
 # 010 — Multi-engine support & token efficiency
 
-APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. The owner subsequently authorized merging main into this branch (c41e180), isolated role checks and three paired trials. Further paid trials were declined. Optional OREBRON execution required verified licensing and was withheld. No private game changes, global settings changes, reverse merge or final acceptance authorized at this stage.
+APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. The owner subsequently authorized merging main into this branch (c41e180), isolated role checks and three paired trials. Further paid trials were declined. The owner subsequently authorized a local OREBRON build and trial in a disposable playground with upstream license unverified. No private game changes, global settings changes, reverse merge or final acceptance authorized at this stage.
 
 ## Constitution amendment — approved on 2026-12-15
 
@@ -22,7 +22,7 @@ Replace clause 2 with "Optimize for one creator using Codex and either RPG Maker
 
 [Coding-Solo](https://github.com/Coding-Solo/godot-mcp/tree/1209744fad78f3998f98c7394fd0f6ef50da5281): repository push observed Apr 16. Node/stdio, scene creation, node changes, save, run/stop and debug output. Smaller advertised surface; client allowlist possible. Equivalent runtime inputs, screenshot, dedicated GDScript checks, native tool grouping and Codex/Apple Silicon operation not established by reviewed README. No second install. Push dates are not reliability metrics. Neither candidate tested here.
 
-Require separately approved setup in a disposable copy, verify source and build provenance, record binary hash and license. Never download or execute an arbitrary binary during bootstrap. Check root, symlinks, executable and project identity. Restrict processes to authorized temporary target and disposable runtime data. Tool filtering is not isolation: scripts execute and project scans and game runs write caches. Fail closed without isolation. QA gets immutable baseline, diff, input trace, logs, state assertions and captures outside project; no live writing MCP. Mark live QA unverified if isolation unavailable.
+Require separately approved setup in a disposable copy, verify source and build provenance, record the binary hash and the result of the license review. Never download or execute an arbitrary binary during bootstrap. Check root, symlinks, executable and project identity. Restrict processes to authorized temporary target and disposable runtime data. Tool filtering is not isolation: scripts execute and project scans and game runs write caches. Fail closed without isolation. QA gets immutable baseline, diff, input trace, logs, state assertions and captures outside project; no live writing MCP. Mark live QA unverified if isolation unavailable.
 
 ## Plan and acceptance (define failures before implementation)
 

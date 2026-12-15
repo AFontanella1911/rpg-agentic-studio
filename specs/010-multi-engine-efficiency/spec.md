@@ -1,7 +1,6 @@
 # 010 — Multi-engine support & token efficiency
 
-DRAFT for owner review, 2026-12-15. Baseline 328596fdc99a321744fcf282dcf2ffdbcae770cc.
-No implementation, installation, delegation, game change, acceptance or merge authorized by this draft. Reserve 010 without renumbering planned 007–009. Record owner decisions here before work.
+APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. No private game changes, global settings, merge or final acceptance.
 
 ## Constitution amendment — approved on 2026-12-15
 
@@ -40,4 +39,4 @@ A. Governance and routing, then bootstrap. B. Godot validation, MCP and temporar
 
 Keep all game names, dialogue, licensed content and project paths outside public Studio. After separate approval, in the private workspace inventory canonical lore, characters, dialogue branches, flags, exits and asset rights against a pinned game revision. Map each requirement to a parity check. Block reuse of engine-restricted assets; use neutral placeholders for unknown rights. Build the inn and a second environment in a separate sandbox, orthographic camera, non-chibi pixel sprites, warm lighting, free movement, collisions, NPC dialogue and round-trip transition. Compare captures, readability, dialogue state, implementation effort, credits and manual interventions against the same MZ slice. Owner chooses retain, iterate or migrate. No private changes or migration here.
 
-References: [Codex agents](https://developers.openai.com/codex/subagents/), [MCP](https://developers.openai.com/codex/mcp/), [Godot macOS](https://godotengine.org/download/macos/). Next: explicit approval of implementation scope and checks. Do not close or merge automatically.
+References: [Codex agents](https://developers.openai.com/codex/subagents/), [MCP](https://developers.openai.com/codex/mcp/), [Godot macOS](https://godotengine.org/download/macos/). Next: engineering evidence and owner review. Do not close or merge automatically.

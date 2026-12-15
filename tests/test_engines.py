@@ -1,0 +1,89 @@
+import hashlib
+import io
+import json
+import subprocess
+import sys
+import unittest
+from PIL import Image
+import test_distribution as base
+
+
+class Engines(unittest.TestCase):
+    setUp = base.Distribution.setUp
+    history = base.Distribution.history
+    git = base.Distribution.git
+
+    def call(self, operation, engine='godot', ok=True):
+        args = [sys.executable, self.repo/'tools/bootstrap.py', operation, self.game]
+        if operation != 'check':
+            args.extend(['--revision', self.rev, '--engine', engine])
+        before = base.snapshot(self.game)
+        r = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(r.returncode == 0, ok, r.stdout + r.stderr)
+        if not ok or operation != 'install':
+            self.assertEqual(before, base.snapshot(self.game))
+        return r.stdout
+
+    def godot(self):
+        self.history()
+        (self.game/'game.rmmzproject').unlink()
+        (self.game/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Test"\n')
+
+    def test_select(self):
+        self.godot()
+        preview = self.call('preview')
+        self.assertEqual(preview, self.call('install'))
+        self.call('check')
+        self.call('install', ok=False)
+        record = json.loads((self.game/base.MANIFEST).read_text())
+        self.assertEqual(record['engine'], 'godot')
+        for path, digest in record['files'].items():
+            self.assertNotRegex(path, 'mz|rpg-maker|package.json')
+            self.assertEqual(hashlib.sha256((self.game/path).read_bytes()).hexdigest(), digest)
+        for path, model in [('config','gpt-6.2-sol'), ('agents/qa-engineer','gpt-6-luna'),
+                            ('agents/godot-engineer','gpt-6.2-sol')]:
+            self.assertIn(model, (self.game/'.codex'/(path+'.toml')).read_text())
+        (self.game/'AGENTS.md').write_text('edited')
+        self.call('check', ok=False)
+
+    def test_pinned(self):
+        self.history()
+        validator = self.repo/'distribution'/base.SCRIPT
+        validator.write_text('raise SystemExit("revision B")')
+        self.git('commit','-qam','reject all')
+        b = self.git('rev-parse','HEAD')
+        self.call('preview','rpg-maker-mz')
+        self.call('install','rpg-maker-mz')
+        self.call('check')
+        self.assertEqual((self.game/base.SCRIPT).read_bytes(), self.sources[base.SCRIPT])
+        self.rev = b
+        validator.write_text('pass')
+        other = self.base/'other'
+        other.mkdir()
+        (other/'game.rmmzproject').touch()
+        self.game = other
+        self.call('preview','rpg-maker-mz',False)
+
+    def test_reject(self):
+        self.godot()
+        marker = self.game/'project.godot'
+        (self.game/'game.rmmzproject').touch()
+        for engine in ('godot','rpg-maker-mz'):
+            self.call('install',engine,False)
+        (self.game/'game.rmmzproject').unlink()
+        for scene in ['res://missing.tscn','res://../escape.tscn','uid://unknown']:
+            marker.write_text(f'config_version=5\n[application]\nrun/main_scene="{scene}"\n')
+            self.call('install',ok=False)
+
+    def test_grid(self):
+        import runpy
+        process = runpy.run_path(str(base.ROOT/'distribution/studio/asset-studio/studio.py'))['process']
+        stream = io.BytesIO()
+        Image.new('RGBA',(12,8),'red').save(stream,'PNG')
+        opts = dict(grid=[3,2],cell=[4,4],pad=1)
+        result,_ = process(stream.getvalue(),opts)
+        self.assertEqual(result.size,(18,12))
+        self.assertEqual(result.getpixel((6,1))[3],0)
+        self.assertEqual(result.getpixel((7,1)),(255,0,0,255))
+        with self.assertRaises(ValueError):
+            process(stream.getvalue(),dict(opts,grid=[4,2]))

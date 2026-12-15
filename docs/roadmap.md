@@ -8,7 +8,7 @@ The owner accepted 001 through [010](../specs/010-multi-engine-efficiency/spec.m
 
 The owner closed 010 on the Godot feature branch. Native Godot and MZ checks passed, including a local Apple Silicon MCP trial with six tools enabled. The token target was missed. See [verification results](../specs/010-multi-engine-efficiency/checks.md).
 
-The next proposed milestone is one playable scene in a separate Godot project. Test an NPC dialogue choice that unlocks a passage, from implementation through MCP playtest and independent QA. The scope and project are open for owner approval before implementation.
+The next proposed milestone is to recreate the existing playable portion of the private MZ game in a separate Godot project. Use a pinned revision of that game to define which scenes, interactions and visual details to reproduce. Document the baseline and parity checks in the private game workspace. Compare the same player route in both engines and verify the Godot version through MCP playtest and independent QA.
 
 ## Milestones
 
@@ -30,7 +30,7 @@ The next proposed milestone is one playable scene in a separate Godot project. T
 
 ## Decisions before each milestone
 
-- Scope the Godot scene and choose its separate project. Use the result to decide whether any Studio tooling needs to change.
+- Choose the MZ baseline revision and the separate Godot project, then agree on the parity checks before implementation. Use the result to decide whether any Studio tooling needs to change.
 
 ## Future proposals
 

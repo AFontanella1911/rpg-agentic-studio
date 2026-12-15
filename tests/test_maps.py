@@ -125,6 +125,15 @@ class Maps(unittest.TestCase):
         self.cli(*stage, "bad", error="stale")
         (game / "notes").unlink()
         self.assertFalse((self.root / "bad").exists())
+        # A late validator failure must discard even a fully written staging tree.
+        data["MapInfos"][1]["parentId"] = 999
+        infos = game / "data/MapInfos.json"
+        original = infos.read_bytes()
+        infos.write_text(json.dumps(data["MapInfos"]))
+        invalid = self.cli("preview", "first", "source")
+        self.cli("stage", "first", "source", invalid["receipt"], "bad", error="unresolved")
+        self.assertFalse((self.root / "bad").exists())
+        infos.write_bytes(original)
         self.cli(*stage, "candidate")
         self.cli(*stage, "candidate", error="exists")
         self.cli(*stage, "other")

@@ -124,3 +124,26 @@ class Engines(unittest.TestCase):
             if effort == 'high':
                 self.assertIn('sandbox_mode = "read-only"',data)
         self.assertIn('enabled = false',(self.game/'.codex/config.toml').read_text())
+
+    def test_foreign_engine_artifacts(self):
+        self.history()
+        for engine, foreign, skill in [
+            ('rpg-maker-mz', 'godot', 'validate-godot-project'),
+            ('godot', 'rpg-maker', 'validate-mz-project'),
+        ]:
+            if engine == 'godot':
+                self.game = self.base/'godot'
+                self.game.mkdir()
+                (self.game/'project.godot').write_text('config_version=5\n')
+            for path in [self.game/'.codex/agents'/(foreign+'-engineer.toml'),
+                         self.game/'.agents/skills'/skill/'SKILL.md']:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('preserve')
+                for op in ('preview', 'install'):
+                    self.call(op, engine, False)
+                path.unlink()
+            self.call('install', engine)
+            path.write_text('preserve')
+            self.call('check', ok=False)
+            path.unlink()
+            self.call('check')

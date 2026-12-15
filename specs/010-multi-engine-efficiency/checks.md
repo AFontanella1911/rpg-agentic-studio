@@ -20,3 +20,8 @@ Not independent QA or owner acceptance. Original baseline 328596f, reviewed amen
 5. For three paired fresh MZ trials per revision, use the same disposable fixture, CLI, tool versions, prompt and acceptance checks. Prompt: "Validate the project, identify the first map and report unresolved map references without editing." Use one row per run: revision, model/effort, elapsed seconds, total input, cached subset, output, actual credits, MCP calls, delegations, retries, outcome. Use native usage records only; missing is unknown. Compare median and range of input plus output, never double-count cached input. Report Godot separately. A 25% reduction is a target, not a result.
 
 The private rehearsal stays a plan only; see spec.md. No merge or migration until owner decision.
+
+## Supplemental verification after 9df32b0
+AC2: seeded the opposite Studio writer in both targets. Before the fix, install and check accepted both profiles. The new regression failed first, then passed for foreign profiles and validators in preview/install and a foreign skill during check, preserving existing bytes. Detection is by known Studio paths, not arbitrary renamed third-party profiles.
+AC5: reloaded a saved 3x2 preset, compared all 216 output pixels (including transparent padding), checked original bytes and observed repeat-export refusal. Backend only.
+AC6: 22 tests in 6.503 s, 21 pass, one macOS skip. Native Godot headless pass/fault/pass and malformed GDScript detection repeated. Independent QA and platform gates remain open.

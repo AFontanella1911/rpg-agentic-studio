@@ -50,6 +50,11 @@ PACKAGES = {MZ: PACKAGE, GODOT: GODOT_PACKAGE}
 
 
 def require_engine(root, engine):
+    # Reject known opposite-engine entry points without touching user files.
+    other = GODOT if engine == MZ else MZ
+    for name in sorted(PACKAGES[other].keys() - PACKAGES[engine].keys()):
+        if name.startswith((".codex/agents/", ".agents/skills/")) and destination(root, name).exists():
+            raise ValueError(f"{name}: conflicting {other} component; use a clean target")
     for name, marker in ((MZ, "game.rmmzproject"), (GODOT, "project.godot")):
         path = destination(root, marker)
         if name != engine and path.exists():

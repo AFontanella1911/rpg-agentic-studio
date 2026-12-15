@@ -32,11 +32,11 @@ Current phase: owner review of [012 — World state and quest dependencies](../s
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
-| [012](../specs/012-world-state/spec.md) | Draft | Persistent choices, conditional dialogue and quest prerequisites | Discover a clue before accepting, reconsider a refusal and verify both maps after reload |
+| [012](../specs/012-world-state/spec.md) | Draft | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 
 ## Next decision
 
-- Review the 012 state model, prior-save policy and proposed verification scope before implementation.
+- Review the 012 registry, MZ scan coverage and prior-save policy. Decide whether one playable quest plus two linked quests in static checks covers the first release.
 
 ## Future proposals
 

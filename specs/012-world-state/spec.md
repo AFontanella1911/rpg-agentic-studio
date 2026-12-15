@@ -1,6 +1,6 @@
 # 012 — World state and quest dependencies
 
-**DRAFT for owner review, 2026-12-15.** The owner authorized Astra to prepare this proposal after accepting 011. Baseline: local main at 957d619. Implementation requires explicit approval of a revision under the [constitution](../../CONSTITUTION.md). Game adoption and acceptance are separate decisions.
+**DRAFT for owner review, 2026-12-15.** The owner authorized Astra to prepare and expand this proposal after accepting 011 at 957d619. The expanded scope covers one skill, a game-owned registry and a read-only Python analyzer. Implementation requires explicit approval of a revision under the [constitution](../../CONSTITUTION.md). Game adoption and acceptance are separate decisions.
 
 ## Outcome
 
@@ -32,13 +32,66 @@ Use the [engineering guidance](../../distribution/.agents/skills/game-engineerin
 
 ## Proposed Studio deliverables
 
-1. Extend the existing game-engineering guidance with a compact example covering state ownership, allowed transitions, prerequisites and observable routes. Keep dialogue, actual IDs and save decisions game-owned.
-2. Reuse the [007 playtest pattern](../007-automated-playtesting/spec.md) and existing validation tools. Provide a small deterministic Python check for recorded state and dialogue observations only where the current checker cannot express the assertions. Bind expectations to the approved fixture independently of the observed run. Report the first failing step and distinguish missing evidence from a mismatch.
-3. Ship the MZ guidance and any required checker through the existing installer. Limit automated mutations to synthetic fixtures and authorized disposable copies. Defer a general quest engine, journal UI, new runtime plugins, reward systems and changes to other engines.
+### One world-state skill
+
+Ship `.agents/skills/world-state/SKILL.md` in the MZ kit. Use it when a choice affects another event, a quest has prerequisites or an existing fact changes meaning. Link it from the installed instructions and reuse game-engineering for ownership, save compatibility and the Engineer handoff.
+
+1. Read the brief and relevant game decisions. Scan the project even if the registry has yet to be created. Trace existing consumers before proposing a new fact.
+2. Show the creator a short consequence table. Separate observed references, declared dependencies, unresolved technical references and narrative judgments. For example, an event reading a gate switch is observable. Whether closing the gate strands a character requires review of available routes.
+3. Propose the smallest registry change, conflicting IDs, affected dialogue, save implications and repeatable player routes. Ask only for missing creative decisions. After game authorization, give the Engineer the agreed delta and checks.
+4. Rescan after integration. Compare the observed readers and writers with the plan. Exercise an affected route and an unrelated interaction. Keep private story content in the game repository.
+
+### Game-owned JSON registry
+
+Propose `docs/world-state.json` in each adopting game. The installer ships a synthetic example under `studio/world-state/` and leaves creation and updates of the game file to approved game work. Store design rules and bindings here. MZ owns current values in each save. The game runs without the registry or Python.
+
+Use stable logical keys for quests, independent facts and consumers. Record the allowed values, initial value, owner, readers, persistence and reset rule for each state. A transition names its source, target and required facts. Conditions within one transition must all hold. Represent alternative paths as separate transitions. Keep MZ numeric bindings and event locations in a dedicated section. For example, this fragment describes the reporting step and its two inputs.
+
+```json
+{
+  "version": 1,
+  "transitions": [
+    {
+      "id": "report_delivery",
+      "quest": "delivery",
+      "from": "active",
+      "to": "complete",
+      "requires": {"clue_known": true}
+    }
+  ],
+  "mz": {
+    "delivery": {"variable": 12, "values": {"unasked": 0, "declined": 1, "active": 2, "complete": 3}},
+    "clue_known": {"switch": 12}
+  }
+}
+```
+
+The switch and variable above use separate namespaces. Scope self switches by map, event and letter. Preserve existing assignments across revisions. Reject unknown schema versions and report missing or ambiguous bindings before proposing edits.
+
+### One read-only Python command
+
+Use `python3 studio/world-state/world_state.py` from the installed game root. Keep graph traversal and registry validation independent of MZ parsing in `mz.py`. Use the standard library. The following subcommands are proposed.
+
+| Command | Question | Required result |
+|---|---|---|
+| `scan` | Which IDs are already in use? | List named, reserved and referenced switch and variable IDs, their read/write sites, unresolved uses and candidate IDs within the configured ranges. Work without a registry. |
+| `validate` | Do the declared rules match the project? | Identify duplicate keys or bindings, dangling references, invalid defaults and transitions, unexpected writers and missing or undeclared consumers. Point to both sides of each conflict. |
+| `dependencies delivery` | What does this quest depend on? | Trace prerequisites upstream. Show the transition and evidence for each edge, including indirect prerequisites. |
+| `impact clue_known` | What needs review if this fact changes? | Trace downstream to affected transitions, quests, events and maps. Show a reason path for each result, deduplicate results and flag incomplete coverage. |
+
+Scan database names, map event page conditions, common event triggers and native commands in map and common events. Cover conditional branches, switch and variable writes including ranges, variable operands, self switches and direct common-event calls. Preserve map, event, page and command locations where applicable. Follow calls with cycle protection. Flag scripts, plugin commands, indirect references and unsupported data as unresolved. Never execute project code. A candidate ID is provisional whenever references remain unresolved. The analyzer never reserves IDs or edits project files.
+
+Return a concise summary by default and stable, sorted evidence via `--json`. Use exit 0 for a complete result, 1 for confirmed conflicts and 2 for invalid input or incomplete coverage. When both conflicts and gaps occur, return 2 and list both. Cycles must terminate traversal. A revisit loop alone does not establish an impossible quest.
+
+### Runtime and distribution
+
+Reuse the [007 playtest pattern](../007-automated-playtesting/spec.md) and existing validation tools. Compare state and dialogue observations against expectations defined independently before the run. Distinguish the first mismatch from missing evidence. Use the existing checker where sufficient.
+
+Ship the skill, example, usage guide and analyzer through the MZ installer. Use synthetic fixtures and authorized disposable copies for changes. Defer full quest simulation, journal and editor UI, new roles, runtime plugins, external dependencies and other engine integrations.
 
 ## Plan and acceptance checks
 
-After approval, define expected dialogue and failing traces first. Then prepare the native two-map fixture and prior saves, run normal player routes, test faults and recovery, and verify distribution. Use normal inputs after starting or loading. Observe state without forcing outcomes.
+After approval, define failing registry, scan and graph fixtures plus expected dialogue and failing traces. Implement the analyzer and skill, then exercise the installed package on a native two-map fixture and prior saves. Test faults and recovery. Use normal inputs after starting or loading. Observe state without forcing outcomes.
 
 | ID | Failure to demonstrate | Passing evidence |
 |---|---|---|
@@ -48,9 +101,13 @@ After approval, define expected dialogue and failing traces first. Then prepare 
 | AC4 | A reload erases a decision or replays migration over completed progress. | Load prior saves for all four old flag combinations, including a first read on the second map. Save and reload after reconsideration, early discovery and completion. Start fresh to check isolation. |
 | AC5 | A plausible but incorrect dialogue or missing observation produces a pass. | Detect a seeded wrong branch and a truncated trace separately. Restore the fixture and repeat the same route successfully. Capture visible dialogue, state, inputs and map IDs. |
 | AC6 | Updating the kit changes game-owned content or breaks previous workflows. | Verify fresh MZ install and upgrade from 011, managed checksums, unchanged game files, 007 and 011 regressions and the existing package suite. |
+| AC7 | A blank name hides a ranged write or a script is treated as fully analyzed. | Scan without a registry. Catch a page condition, variable operand, ranged write and nested common-event read. Exclude referenced IDs from candidates. Report an opaque script and a recursive call safely. Compare file hashes before and after all commands. |
+| AC8 | The registry accepts a broken transition or confuses IDs across namespaces. | Accept switch 12 and variable 12 together. Reject a duplicate switch binding, missing prerequisite, unknown schema version and impossible target value. Check diagnostics, exit codes and repeatable JSON. |
+| AC9 | Impact misses an indirect consumer or includes an unrelated quest. | Add a second synthetic quest requiring delivery completion and an unrelated control. Trace the second quest upstream to the clue and the clue downstream to both quests. Verify reason paths, cycle termination and exclusion of the control. |
+| AC10 | The agent presents a story assumption as a verified consequence. | Walk through a proposed gate closure with the installed skill. Identify the actual switch reader, the declared dependency and the route needing human or runtime review. Verify both fresh install and upgrade preserve an existing game registry byte for byte. |
 
 Report pass, fail or unverified per criterion, with the tested revisions and evidence location. Keep private captures and saves outside Studio. Record independent QA and human acceptance separately.
 
 ## Open decisions
 
-Review the fixture rules, proposed legacy mapping and the scope of the observation check. Decide whether this two-map example is sufficient for 012. Multi-quest dependencies and irreversible branching can follow when a game requires them.
+Review the fixture rules, legacy mapping, registry format and coverage limits. The proposal exercises two linked quests in the analyzer and one playable quest across two maps. Decide whether that split is sufficient before implementation.

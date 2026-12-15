@@ -147,3 +147,16 @@ class Engines(unittest.TestCase):
             self.call('check', ok=False)
             path.unlink()
             self.call('check')
+
+    def test_installed_delivery_contract(self):
+        self.godot()
+        self.call('install')
+        guide = 'studio/docs/starting-a-project.md'
+        for file in ('AGENTS.md', '.codex/agents/godot-engineer.toml'):
+            self.assertIn(guide, (self.game/file).read_text())
+        workflow = (self.game/guide).read_text()
+        for item in ('godot --headless', 'Optional MCP', 'read-only parent',
+                     'two repair rounds', 'UNVERIFIED', 'owner review'):
+            self.assertIn(item, workflow)
+        self.assertIn('enabled = false', (self.game/'.codex/config.toml').read_text())
+        self.call('check')

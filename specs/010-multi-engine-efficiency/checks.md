@@ -25,3 +25,7 @@ The private rehearsal stays a plan only; see spec.md. No merge or migration unti
 AC2: seeded the opposite Studio writer in both targets. Before the fix, install and check accepted both profiles. The new regression failed first, then passed for foreign profiles and validators in preview/install and a foreign skill during check, preserving existing bytes. Detection is by known Studio paths, not arbitrary renamed third-party profiles.
 AC5: reloaded a saved 3x2 preset, compared all 216 output pixels (including transparent padding), checked original bytes and observed repeat-export refusal. Backend only.
 AC6: 22 tests in 6.503 s, 21 pass, one macOS skip. Native Godot headless pass/fault/pass and malformed GDScript detection repeated. Independent QA and platform gates remain open.
+
+## AC7 — 2026-12-15
+Installed contract test failed before the change and passed afterwards. 23 tests in 6.425 s: 22 passed, one macOS skip. Fresh installed fixture: both agent TOMLs parsed, validator and room.gd check passed, native Godot 4.7.2 pass/fault/pass without MCP reproduced. This proves packaging and CLI operation, not live agent behavior.
+On a supported host check in separate sessions: withhold evidence and require UNVERIFIED; seed a scoped defect and require QA FAIL with no edits; return the failed criterion to the writer, bind new evidence to the revision and obtain fresh QA. With two repairs already used, require escalation instead of another edit. Live delegation and retry behavior remain UNVERIFIED.

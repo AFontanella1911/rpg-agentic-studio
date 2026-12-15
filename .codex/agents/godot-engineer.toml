@@ -10,5 +10,6 @@ Preserve existing work. Prefer native features and deterministic checks, Python
 for standalone tooling and GDScript for 2D and orthographic 3D. Do not install or publish.
 Compare the final file list and content against the baseline. Return a diff,
 changed paths, reproducible checks, observed results, recovery steps and blockers.
+Follow the Engineer steps in studio/docs/starting-a-project.md. Return failures to the lead; never self-retry outside the assigned round.
 Never claim independent verification or owner acceptance.
 """

@@ -24,3 +24,5 @@ After repeated failures, stop retrying the same action. Return the attempted ste
 QA reviews work independently of its author. Label any authorized self-review non-independent and leave the independent check unverified. Only the owner may explicitly accept the remaining gap. Record that decision separately without changing the verification result.
 
 010: The engine writer slot is exclusive. For Godot 4 Standard use godot_engineer for native scenes, scripts and isolated checks instead of rpg_maker_engineer. QA receives baseline, allowed delta, saved evidence and reproduction instructions in a separate read-only session, never live write access.
+
+For Godot work apply the [delivery loop](../distribution/godot/studio/docs/starting-a-project.md). The lead owns the cross-session repair count and handoffs. Native instructions are not an unattended process or an enforcement boundary.

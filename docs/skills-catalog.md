@@ -6,6 +6,8 @@
 - [Validate MZ projects](../distribution/.agents/skills/validate-mz-project/SKILL.md) checks project structure and map references.
 - [Discover resources](../distribution/.agents/skills/discover-resources/SKILL.md) compares plugins and assets against available options without installing them.
 
+Godot installations substitute [Godot engineering](../distribution/godot/.agents/skills/game-engineering/SKILL.md), [structural validation](../distribution/godot/.agents/skills/validate-godot-project/SKILL.md) and [resource discovery](../distribution/godot/.agents/skills/discover-resources/SKILL.md). Use [Asset Studio](../distribution/godot/studio/asset-studio/README.md) for PNG grids. Verify movement and scene changes in the engine.
+
 ## Proposed capabilities
 
 Logical capabilities only. Add a reusable procedure when a real task needs it.

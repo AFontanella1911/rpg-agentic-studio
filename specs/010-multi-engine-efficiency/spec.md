@@ -1,6 +1,6 @@
 # 010 — Multi-engine support & token efficiency
 
-APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. No private game changes, global settings, merge or final acceptance.
+APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. The owner subsequently authorized merging main into this branch (c41e180), isolated role checks and three paired trials. Further paid trials were declined. Optional OREBRON execution required verified licensing and was withheld. No private game changes, global settings changes, reverse merge or final acceptance authorized at this stage.
 
 ## Constitution amendment — approved on 2026-12-15
 

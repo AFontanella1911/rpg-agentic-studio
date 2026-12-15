@@ -29,3 +29,30 @@ AC6: 22 tests in 6.503 s, 21 pass, one macOS skip. Native Godot headless pass/fa
 ## AC7 — 2026-12-15
 Installed contract test failed before the change and passed afterwards. 23 tests in 6.425 s: 22 passed, one macOS skip. Fresh installed fixture: both agent TOMLs parsed, validator and room.gd check passed, native Godot 4.7.2 pass/fault/pass without MCP reproduced. This proves packaging and CLI operation, not live agent behavior.
 On a supported host check in separate sessions: withhold evidence and require UNVERIFIED; seed a scoped defect and require QA FAIL with no edits; return the failed criterion to the writer, bind new evidence to the revision and obtain fresh QA. With two repairs already used, require escalation instead of another edit. Live delegation and retry behavior remain UNVERIFIED.
+
+## Apple Silicon verification — 2026-12-15
+
+The following results supersede the earlier pending platform checks. Native and role trials used c41e180. The final automated suite and upgrade checks used 2da3975. Only disposable projects were used.
+
+- AC1 PASS. Codex CLI 0.177.4 project discovery and runtime metadata confirmed the selected writer and QA for each engine. Lead and writer used gpt-6.2-sol medium, independent read-only QA used gpt-6-luna high. MZ QA rejected a false map name and refused an edit.
+- AC2 PASS. Both ec634d1 MZ and 7291d25 Godot passed check, update and check again. Automated coverage includes pinned validators, engine separation, integrity and conflict refusal.
+- AC3 PASS. Godot 4.8 Standard on M1, headless and windowed. The wall stopped movement at x=1.24984, disabled collision failed at 2.95000 and restoration returned to 1.24984. Near/far interaction and 2D exit passed. Malformed GDScript was detected. Inspected the orthographic room capture. Use --fixed-fps 60 for the bounded window run. The first capture-only pilot was excluded.
+- AC4 UNVERIFIED. The launcher rejected a wrong target, incorrect binary digest and linked project path. The [pinned upstream tree](https://github.com/OREBRON/godot-mcp/tree/ff65bf18f128dbf471336b9710b9ddfe468ca7ce) and README supplied no verifiable license grant. No server was installed or run. Handshake, filtering, live control, sandbox containment and cleanup remain unverified. Keep disabled.
+- AC5 PASS for export and import mechanics. Browser and CLI exports matched for MZ (72x96, four directions) and Godot (12x8 source, 3x2 grid, one pixel padding per side). All 216 Godot output pixels matched, source hashes unchanged. Godot loaded the 18x12 PNG as six 6x6 Sprite2D frames with nearest filtering. Final in-game art quality remains unverified.
+- AC6 PASS for regression. Python 3.9.12 with Pillow, python3 -m unittest discover -s tests -v, 40 passed in 53.192 s with no skips including macOS descendant protection. node --check passed for app.js. Disposable licensed MZ copy rendered at 816x624, walked, displayed both lines and transferred to map 1 (12,6). File inventories matched after recovery.
+- AC7 PASS for the observed loop. Independent QA failed the absent main scene and marked missing runtime evidence unverified. The writer restored only the scene reference on attempt one. A windowed rerun recorded x=1.249839 and PASS exit 2D. Fresh read-only QA checked the capture, log and all five baseline hashes against 1752fde. QA described escalation after two repairs in a hypothetical case. No second repair was needed.
+
+### AC6 efficiency target missed
+
+Matched prompt above, one Tavern map, same CLI and Sol medium in fresh read-only sessions. All six responses passed with zero MCP calls, delegations or repairs. Credits unknown. Cached input is included in input. Rows are in execution order.
+
+| Revision | Seconds | Input | Cached | Output | Total |
+|---|---:|---:|---:|---:|---:|
+| ec634d1 | 22.9 | 85319 | 71250 | 560 | 85879 |
+| c41e180 | 21.4 | 86971 | 81724 | 578 | 87549 |
+| c41e180 | 40.2 | 128791 | 113543 | 1357 | 130148 |
+| ec634d1 | 18.4 | 67136 | 53512 | 486 | 67622 |
+| ec634d1 | 21.0 | 66996 | 53437 | 546 | 67542 |
+| c41e180 | 34.4 | 83369 | 70988 | 1151 | 84520 |
+
+Median totals rose 29.5% from 67622 (67542–85879) to 87549 (84520–130148). Median time rose from 21.0 s (18.4–22.9) to 34.4 s (21.4–40.2). The proposed 25% reduction was missed. Godot runs are excluded. The subsequent MZ --summary check failed before implementation and passed after 2da3975. The owner chose automated checks only for this change. Its effect on usage is unknown.

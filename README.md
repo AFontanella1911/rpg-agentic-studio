@@ -63,7 +63,7 @@ python3 tools/bootstrap.py update "$game" --revision "$revision"
 python3 tools/bootstrap.py check "$game"
 ```
 
-The updater accepts complete 005, 006, 006.1, 007, 008 and 009.1 layouts. Both commits must be available locally. Select the same commit or a descendant containing the full current package. The offline check compares files with their recorded checksums. Updates additionally verify the baseline against Git and repeat preflight before writing.
+The updater preserves the installed engine. It accepts complete MZ layouts from 005, 006, 006.1, 007, 008 and 009.1 and the earlier Godot package from 7291d25. Switching engines requires a separate project. Both commits must be available locally. Select the same commit or a descendant containing the full current package. The offline check compares files with their recorded checksums. Updates additionally verify the baseline against Git and repeat preflight before writing.
 
 Resolve any reported conflicts manually, preserving local work, then preview again. No dependencies are installed. The manifest is written last. A disk error can leave a partial update. If interrupted, move the affected folder aside, restore the complete backup into a clean location and run check on the restored project before retrying.
 
@@ -82,6 +82,10 @@ Ask Codex in a fresh installation to compare a plugin, sprite sheet or sound pac
 ## Prepare graphics
 
 [Asset Studio](distribution/studio/asset-studio/README.md) provides local folder import, a searchable library, reversible transforms, walking previews and batch PNG export. Use the same isolated Pillow environment for the editor and asset tests. Select a character visually from a standard eight-character sheet, recolor clothing and correct individual pixels. Export a single walking character. Engine import remains a separate approved operation. See the [merchant workflow](distribution/studio/docs/starting-a-project.md#example-a-town-merchant).
+
+For a read-only MZ map overview, run `python3 .agents/skills/validate-mz-project/scripts/validate.py . --summary` from the installed game root. Static references cannot establish runtime behavior.
+
+See [010 verification](specs/010-multi-engine-efficiency/checks.md) for Godot 4.8 native tests, the optional MCP license blocker and measured MZ usage. Token savings remain unproven.
 
 ## Optional MZ MCP integration on macOS
 

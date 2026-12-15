@@ -6,7 +6,7 @@ The owner accepted 001 through [009.1](../specs/009.1-game-engineering-standards
 
 ## Delivery order
 
-Verify [010](../specs/010-multi-engine-efficiency/spec.md) on the multi-engine branch. See [evidence and open checks](../specs/010-multi-engine-efficiency/checks.md). No game migration or final acceptance. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+Review [010](../specs/010-multi-engine-efficiency/spec.md) for owner acceptance. Native Godot and MZ checks passed. The optional MCP remains unverified and the token target was missed. See [evidence and open checks](../specs/010-multi-engine-efficiency/checks.md). No game migration or final acceptance. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
 
 ## Milestones
 
@@ -24,7 +24,7 @@ Verify [010](../specs/010-multi-engine-efficiency/spec.md) on the multi-engine b
 | [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
-| [010](../specs/010-multi-engine-efficiency/spec.md) | In verification | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
+| [010](../specs/010-multi-engine-efficiency/spec.md) | Awaiting owner review | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 
 ## Decisions before each milestone
 

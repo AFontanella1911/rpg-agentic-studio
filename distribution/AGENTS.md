@@ -17,3 +17,9 @@ For illustrated maps follow the [map authoring workflow](studio/maps/README.md).
 For local graphics preparation use the [Asset Studio guide](studio/asset-studio/README.md). Preserve source files and keep drafts outside engine folders.
 
 When artwork is requested, check suitable existing assets first. Follow the merchant example in the first-session guide for discovery, editing and handoff. Keep game libraries isolated.
+
+## GitHub sync
+
+The owner authorizes routine GitHub pushes for this repository. The Studio Orchestrator owns synchronization. After every commit, including drafts, tests and fixes, push the current branch to the project's configured GitHub repository without asking again. Set upstream on the first push. Merge into `main` only after owner acceptance, then push `main` immediately. Verify each remote branch tip against its local commit before reporting delivery.
+
+If the destination is missing or ambiguous, or a push fails, report the branch, pending commit and blocker. Preserve local work. Never force-push or change repository visibility. Game releases and public distribution require separate owner approval.

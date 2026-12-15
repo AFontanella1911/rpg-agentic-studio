@@ -16,4 +16,12 @@ Use the [installed workflow](../../distribution/studio/maps/README.md) with a di
 | AC6 | PASS | Fresh install and upgrade from 4c6aa67 passed checksum checks. Preserved previous tilesets and map entries, added one source event and incremented only the system version. Loaded a save created via native DataManager before the map change using Continue and used the new door. The first browser run sent confirmation too early on the load screen. Waiting for the transition allowed both round trips. Existing sprite and distribution checks passed. |
 | AC7 | PASS, scripted requests | “Move the guard left of the gate” moved (6,5) to (2,5), retaining the background hash, sign and door. “Widen the path” opened (10,7), increasing the connected count from 64/64 to 65/65. The new route used it in play. Replay reproduced revision one's plan, routes and PNG bytes. |
 
-The browser check used an isolated origin and temporary automation. The repository tests cover deterministic operations. Live ImageGen quality, conversation with a second human reviewer and independent QA remain unverified. Owner acceptance is pending. Active plugins are conservatively rejected during staging, including projects with custom passage hooks. Game-specific compatibility requires a separate decision.
+The browser check used an isolated origin and temporary automation. The repository tests cover deterministic operations. Independent QA remains unverified. Active plugins are conservatively rejected during staging, including projects with custom passage hooks. Game-specific compatibility requires a separate decision.
+
+## Illustrated town follow-up and acceptance
+
+The owner directed a second palette pass on an ImageGen background through conversation. Both plans had 140 connected free cells. In the disposable MZ playtest a visibly paved cell beside the well was incorrectly marked blocked. The connectivity check passed because it only measures cells declared free. A third revision reopened that cell and reproduced the second clean PNG byte for byte.
+
+PASS on the revised layout. All 141 free cells were connected. Keyboard play covered the sign, stone bridge, full circuit of the well, wooden footbridge, stairs, transfer back and restored movement. For future maps, specify expected loops or intermediate waypoints as well as destination reachability. Private artwork and captures remain outside Studio.
+
+The owner accepted 011 on 2026-12-15 after this trial and authorized local merge. The default party used for testing was a placeholder. The trial covered a plugin-free fixture.

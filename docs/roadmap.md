@@ -12,7 +12,7 @@ On 2026-12-15 the owner prioritized RPG Maker MZ for development and verificatio
 
 The owner accepted 011 after an illustrated town playtest and authorized local merge. A missing walkable cell prevented a loop around an obstacle even though all declared free cells were reachable. See [verification results and limits](../specs/011-map-authoring/checks.md).
 
-Next, draft 012 for choices shared across maps and their effects on quest progression. The owner prioritized 012 over the proposed 011.1 playtest improvements.
+Current phase: owner review of [012 — World state and quest dependencies](../specs/012-world-state/spec.md). The owner prioritized 012 over the proposed 011.1 playtest improvements. Only drafting is authorized.
 
 ## Milestones
 
@@ -32,6 +32,7 @@ Next, draft 012 for choices shared across maps and their effects on quest progre
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
+| [012](../specs/012-world-state/spec.md) | Draft | Persistent choices, conditional dialogue and quest prerequisites | Discover a clue before accepting, reconsider a refusal and verify both maps after reload |
 
 ## Next decision
 
@@ -45,7 +46,6 @@ Pick the next problem from actual game work. IDs remain provisional. The earlier
 |---|---|---|
 | TBD | Adapt reference documents into playable plans | Trace an encounter to its source, choices, required assets and missing decisions |
 | 011.1 | Reusable playtests | Synchronize input with game state, replay a route and retain failure evidence |
-| 012 | World state and quest dependencies | Test out-of-order objectives, mutually exclusive outcomes and persistence after reload |
 | TBD | Bulk MZ database changes | Preview a batch, validate references and preserve existing IDs |
 | TBD | Dungeon routes | Walk a connected route, an alternate entrance and the return path |
 | 014 | Saves, performance and distribution | Load a prior save and measure a representative route. Check packaged resources only if deployment becomes a goal. |

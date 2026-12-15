@@ -2,11 +2,13 @@
 
 ## Current state
 
-The owner accepted 001 through [009.1](../specs/009.1-game-engineering-standards/spec.md), including 003.1 and 006.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
+The owner accepted 001 through [010](../specs/010-multi-engine-efficiency/spec.md), including 003.1, 006.1 and 009.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
 
 ## Delivery order
 
-Review [010](../specs/010-multi-engine-efficiency/spec.md) for owner acceptance. Native Godot and MZ checks passed. The optional MCP passed a local Apple Silicon trial with six tools enabled. The token target was missed. See [evidence and open checks](../specs/010-multi-engine-efficiency/checks.md). No game migration or final acceptance. Each milestone needs its own scope, implementation approval, checks and owner acceptance. A roadmap entry grants no permission to change a game.
+The owner closed 010 on the Godot feature branch. Native Godot and MZ checks passed, including a local Apple Silicon MCP trial with six tools enabled. The token target was missed. See [verification results](../specs/010-multi-engine-efficiency/checks.md).
+
+The next proposed milestone is one playable scene in a separate Godot project. Test an NPC dialogue choice that unlocks a passage, from implementation through MCP playtest and independent QA. The scope and project are open for owner approval before implementation.
 
 ## Milestones
 
@@ -24,11 +26,11 @@ Review [010](../specs/010-multi-engine-efficiency/spec.md) for owner acceptance.
 | [008](../specs/008-plugin-integration/spec.md) | Accepted | Plugin integration and gameplay systems | Verify one mechanic with controlled inputs, detect a configuration fault and restore the baseline |
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
-| [010](../specs/010-multi-engine-efficiency/spec.md) | Awaiting owner review | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
+| [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 
 ## Decisions before each milestone
 
-- After 010 the next milestone is open. Check whether a second use case justifies shared behavior before proposing new tooling.
+- Scope the Godot scene and choose its separate project. Use the result to decide whether any Studio tooling needs to change.
 
 ## Future proposals
 

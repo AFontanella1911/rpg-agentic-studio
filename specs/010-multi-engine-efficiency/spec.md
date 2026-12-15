@@ -1,6 +1,10 @@
 # 010 — Multi-engine support & token efficiency
 
-APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. The owner subsequently authorized merging main into this branch (c41e180), isolated role checks and three paired trials. Further paid trials were declined. The owner subsequently authorized a local OREBRON build and trial in a disposable playground with upstream license unverified. No private game changes, global settings changes, reverse merge or final acceptance authorized at this stage.
+## Owner acceptance — 2026-12-15
+
+The owner accepted the milestone after reviewing the MZ regression, the native Godot workflow and the local OREBRON playtest. See [verification results](checks.md). The measured token reduction target was missed. The subsequent MZ summary command passed automated checks, and its effect on usage remains unmeasured. OREBRON was verified in a disposable local project with the upstream license unverified. Acceptance is recorded on the feature branch.
+
+APPROVED for implementation (A–F), 2026-12-15, by owner at c9425f6 under the amended constitution. Work on feature/godot-engine-support only. The owner subsequently authorized merging main into this branch (c41e180), isolated role checks and three paired trials. Further paid trials were declined. The owner subsequently authorized a local OREBRON build and trial in a disposable playground with upstream license unverified. The implementation approval covered the feature branch and disposable verification projects.
 
 ## Constitution amendment — approved on 2026-12-15
 
@@ -39,7 +43,7 @@ A. Governance and routing, then bootstrap. B. Godot validation, MCP and temporar
 
 Keep all game names, dialogue, licensed content and project paths outside public Studio. After separate approval, in the private workspace inventory canonical lore, characters, dialogue branches, flags, exits and asset rights against a pinned game revision. Map each requirement to a parity check. Block reuse of engine-restricted assets; use neutral placeholders for unknown rights. Build the inn and a second environment in a separate sandbox, orthographic camera, non-chibi pixel sprites, warm lighting, free movement, collisions, NPC dialogue and round-trip transition. Compare captures, readability, dialogue state, implementation effort, credits and manual interventions against the same MZ slice. Owner chooses retain, iterate or migrate. No private changes or migration here.
 
-References: [Codex agents](https://developers.openai.com/codex/subagents/), [MCP](https://developers.openai.com/codex/mcp/), [Godot macOS](https://godotengine.org/download/macos/). Next: engineering evidence and owner review. Do not close or merge automatically.
+References: [Codex agents](https://developers.openai.com/codex/subagents/), [MCP](https://developers.openai.com/codex/mcp/), [Godot macOS](https://godotengine.org/download/macos/). See the owner acceptance and verification results above.
 
 ## AC7 — Native Godot delivery loop
 Owner approved the CLI-first, optional MCP, independent QA workflow on 2026-12-15 at baseline 7c414ff. Implement as project guidance and the existing engineer profile, not a scheduler. Set a conservative default of two repair rounds per assignment. Keep installed paths and historical manifests stable. Check the installed contract first, repeat native pass/fault/pass without MCP, then verify independent delegation separately on a supported host. No automatic acceptance.

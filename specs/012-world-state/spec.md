@@ -1,6 +1,6 @@
 # 012 — World state and quest dependencies
 
-**DRAFT for owner review, 2026-12-15.** The owner authorized Astra to prepare and expand this proposal after accepting 011 at 957d619. The expanded scope covers one skill, a game-owned registry and a read-only Python analyzer. Implementation requires explicit approval of a revision under the [constitution](../../CONSTITUTION.md). Game adoption and acceptance are separate decisions.
+**APPROVED for implementation on 2026-12-15.** The owner approved d28dcae, AC1–AC10, and Astra for implementation on `012-world-state` under the [approved constitution](../../CONSTITUTION.md). Scope covers Studio distribution, synthetic fixtures and disposable MZ checks. Game adoption and owner acceptance remain separate decisions.
 
 ## Outcome
 
@@ -8,7 +8,7 @@ The creator describes what a character should remember and what changes elsewher
 
 Start with one synthetic request across two native RPG Maker MZ maps. A keeper asks about a missing delivery. A witness knows where it went. The player can speak to either first, refuse, change their mind and return after saving. Each route must leave the player free to move between maps.
 
-## Proposed rules for review
+## Fixture rules
 
 | Action | Required state | Visible result and state change |
 |---|---|---|
@@ -30,7 +30,7 @@ Use the [engineering guidance](../../distribution/.agents/skills/game-engineerin
 - Inspect the target database, map pages, common events and known plugin usage before reserving IDs. Report dynamic references and unknown consumers. A blank database name alone cannot establish that an ID is free.
 - For a previous save, resolve old event-local choices before either map first reads shared state. Propose a one-time migration only when needed. In the fixture, neither flag means unasked, refusal alone means declined, acceptance alone means active and both mean active after reconsideration. Preserve the old event's effective page priority. Track initialization separately if zero is ambiguous. Reloading must never overwrite later progress. Stop for owner direction when prior meanings conflict or cannot be recovered.
 
-## Proposed Studio deliverables
+## Studio deliverables
 
 ### One world-state skill
 
@@ -43,7 +43,7 @@ Ship `.agents/skills/world-state/SKILL.md` in the MZ kit. Use it when a choice a
 
 ### Game-owned JSON registry
 
-Propose `docs/world-state.json` in each adopting game. The installer ships a synthetic example under `studio/world-state/` and leaves creation and updates of the game file to approved game work. Store design rules and bindings here. MZ owns current values in each save. The game runs without the registry or Python.
+Use `docs/world-state.json` in each adopting game. The installer ships a synthetic example under `studio/world-state/` and leaves creation and updates of the game file to approved game work. Store design rules and bindings here. MZ owns current values in each save. The game runs without the registry or Python.
 
 Use stable logical keys for quests, independent facts and consumers. Record the allowed values, initial value, owner, readers, persistence and reset rule for each state. A transition names its source, target and required facts. Conditions within one transition must all hold. Represent alternative paths as separate transitions. Keep MZ numeric bindings and event locations in a dedicated section. For example, this fragment describes the reporting step and its two inputs.
 
@@ -70,7 +70,7 @@ The switch and variable above use separate namespaces. Scope self switches by ma
 
 ### One read-only Python command
 
-Use `python3 studio/world-state/world_state.py` from the installed game root. Keep graph traversal and registry validation independent of MZ parsing in `mz.py`. Use the standard library. The following subcommands are proposed.
+Use `python3 studio/world-state/world_state.py` from the installed game root. Keep graph traversal and registry validation independent of MZ parsing in `mz.py`. Use the standard library. Support the following subcommands.
 
 | Command | Question | Required result |
 |---|---|---|
@@ -108,6 +108,6 @@ After approval, define failing registry, scan and graph fixtures plus expected d
 
 Report pass, fail or unverified per criterion, with the tested revisions and evidence location. Keep private captures and saves outside Studio. Record independent QA and human acceptance separately.
 
-## Open decisions
+## Verification scope
 
-Review the fixture rules, legacy mapping, registry format and coverage limits. The proposal exercises two linked quests in the analyzer and one playable quest across two maps. Decide whether that split is sufficient before implementation.
+Use two linked quests and a control in static analysis and one playable quest across two maps. First establish negative tests for scans, registry conflicts, graph paths and dialogue traces. Then implement and distribute the skill and CLI. Exercise the installed package, play the normal routes and prior saves, and record gaps separately from acceptance.

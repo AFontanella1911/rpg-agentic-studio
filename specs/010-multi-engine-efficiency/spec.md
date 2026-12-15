@@ -3,7 +3,9 @@
 DRAFT for owner review, 2026-12-15. Baseline 328596fdc99a321744fcf282dcf2ffdbcae770cc.
 No implementation, installation, delegation, game change, acceptance or merge authorized by this draft. Reserve 010 without renumbering planned 007–009. Record owner decisions here before work.
 
-## Proposed constitution amendment (not in effect)
+## Constitution amendment — approved on 2026-12-15
+
+The owner approved the amendment to clauses 2 and 5 proposed at 85a95f1. Applied on this branch. This records the governance decision separately from implementation approval and final acceptance.
 
 Replace clause 2 with "Optimize for one creator using Codex and either RPG Maker MZ or Godot 4 Standard per game. Share tooling, not engine APIs." In clause 5 replace "MZ integration recipes" with "engine integration recipes". Keep all other clauses, including the role budget: one active engine writer replaces the other. Amend role docs and the distribution contract prospectively; preserve historical evidence for 001–006. The pinned validator below supersedes 003's checkout-based preflight for new bootstrap runs.
 
@@ -38,4 +40,4 @@ A. Governance and routing, then bootstrap. B. Godot validation, MCP and temporar
 
 Keep all game names, dialogue, licensed content and project paths outside public Studio. After separate approval, in the private workspace inventory canonical lore, characters, dialogue branches, flags, exits and asset rights against a pinned game revision. Map each requirement to a parity check. Block reuse of engine-restricted assets; use neutral placeholders for unknown rights. Build the inn and a second environment in a separate sandbox, orthographic camera, non-chibi pixel sprites, warm lighting, free movement, collisions, NPC dialogue and round-trip transition. Compare captures, readability, dialogue state, implementation effort, credits and manual interventions against the same MZ slice. Owner chooses retain, iterate or migrate. No private changes or migration here.
 
-References: [Codex agents](https://developers.openai.com/codex/subagents/), [MCP](https://developers.openai.com/codex/mcp/), [Godot macOS](https://godotengine.org/download/macos/). Next: explicit approval of amendment, scope and checks. Do not close or merge automatically.
+References: [Codex agents](https://developers.openai.com/codex/subagents/), [MCP](https://developers.openai.com/codex/mcp/), [Godot macOS](https://godotengine.org/download/macos/). Next: explicit approval of implementation scope and checks. Do not close or merge automatically.

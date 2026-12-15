@@ -1,4 +1,6 @@
 'use strict';
+const sheet=document.documentElement.dataset.grid==='true';
+const dimensions=()=>sheet?[Number($('poses').value),Number($('rows').value)]:[3,4];
 const $ = id => document.getElementById(id);
 let items={}, active, checked=new Set(), image, original=false, grid=false, zoom=1;
 let generation=0, frame=0, playing=true, timer, dirty=false;
@@ -45,8 +47,9 @@ async function refresh(){
 function fill(s){
   $('scale').value=s.scale??1;$('pad').value=s.pad??0;$('crop').value=s.crop||'';
   $('remove').checked=!!s.key;$('key').value=s.key||'#ff00ff';
-  $('walk').checked=!!s.walk;$('mapping').hidden=!s.walk;
+  $('walk').checked=!!(s.walk||s.grid);$('mapping').hidden=!(s.walk||s.grid);
   $('cell').value=s.cell||[48,48];
+  if(sheet){[$('poses').value,$('rows').value]=s.grid||[4,4];return}
   $('poses').value=(s.poses||[0,1,2]).map(i=>i+1);
   $('rows').value=(s.rows||[0,1,2,3]).map(i=>i+1);
 }
@@ -66,7 +69,7 @@ function settings(){
   const s={scale:+$('scale').value,pad:+$('pad').value};
   if($('crop').value)s.crop=nums('crop');
   if($('remove').checked)s.key=$('key').value;
-  if($('walk').checked)Object.assign(s,{walk:true,cell:nums('cell'),poses:nums('poses',1),rows:nums('rows',1)});
+  if($('walk').checked)Object.assign(s,sheet?{cell:nums('cell'),grid:dimensions()}:{walk:true,cell:nums('cell'),poses:nums('poses',1),rows:nums('rows',1)});
   return s;
 }
 function draw(){
@@ -78,7 +81,7 @@ function draw(){
   $('zoom').textContent=zoom+'×';
   $('size').textContent=c.width+' × '+c.height+' px';
   if(grid){
-    const [w,h]=$('walk').checked&&!original?[c.width/3,c.height/4]:nums('cell');
+    const [w,h]=$('walk').checked&&!original?[c.width/dimensions()[0],c.height/dimensions()[1]]:nums('cell');
     ctx.fillStyle='#b5ec8899';
     if(w>=1&&h>=1){
       for(let x=w;x<c.width;x+=w)ctx.fillRect(x,0,1,c.height);
@@ -90,11 +93,11 @@ function draw(){
 function animate(){
   if(!image||$('animation').hidden)return;
   document.querySelectorAll('#directions canvas').forEach((c,i)=>{
-    const ctx=c.getContext('2d'), w=image.width/3,h=image.height/4;
+    const ctx=c.getContext('2d'), w=image.width/dimensions()[0],h=image.height/dimensions()[1];
     c.width=c.clientWidth;c.height=90;
     const z=Math.min(c.width/w,82/h,4), r=z>=1?Math.floor(z):z;
     ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(image,[1,2,1,0][frame%4]*w,i*h,w,h,Math.floor((c.width-w*r)/2),84-h*r,w*r,h*r);
+    ctx.drawImage(image,(sheet?frame%dimensions()[0]:[1,2,1,0][frame%4])*w,(sheet?Math.floor(frame/dimensions()[0])%dimensions()[1]:i)*h,w,h,Math.floor((c.width-w*r)/2),84-h*r,w*r,h*r);
     ctx.fillStyle='#b5ec88aa';ctx.fillRect(0,84,c.width,1);
   });
 }
@@ -123,7 +126,7 @@ async function preview(){
   }
   await load(0);
 }
-for(const label of ['Down','Left','Right','Up']){
+for(const label of sheet?['Sheet']:['Down','Left','Right','Up']){
   const box=document.createElement('div');box.append(document.createElement('canvas'),label);$('directions').append(box);
 }
 let tick;
@@ -156,7 +159,7 @@ click('apply',async()=>{
   if(dirty)return msg('Save the current edits first.',true);
   if(!confirm('Replace settings on checked assets? Rights stay separate.'))return;
   await post('save',{ids:[...checked],values:{settings:settings(),reviewed:false}});
-  await refresh();choose(active);msg('Settings copied. Review each walk cycle before export.');
+  await refresh();choose(active);msg('Settings copied. Review each animation before export.');
 });
 function report(lines){$('details').textContent=lines.join('\n');$('report').showModal()}
 click('close',()=>$('report').close());

@@ -1,4 +1,4 @@
-"""Local asset library and reproducible PNG export for RPG Maker MZ."""
+"""Local asset library and reproducible PNG export."""
 import argparse
 import copy
 import hashlib
@@ -52,10 +52,19 @@ def process(data, settings):
     walk = settings.get("walk")
     cols, rows = (3, 4) if walk else (1, 1)
     w, h = settings["cell"] if walk else im.size
+    grid = settings.get("grid")
+    if grid is not None:
+        if walk or not isinstance(grid, list) or len(grid) != 2 or any(
+                type(n) != int or n < 1 for n in grid) or grid[0]*grid[1] > 4096:
+            raise ValueError("Expected 1–4096 frames")
+        cols, rows = grid
+        w, h = settings["cell"]
+        if type(w) != int or type(h) != int or (w*cols, h*rows) != im.size:
+            raise ValueError("Frame dimensions and grid must match the cropped sheet")
     check_size(w, h)
     if im.width % w or im.height % h:
         raise ValueError("Grid must fit cropped image exactly")
-    xs, ys = (settings["poses"], settings["rows"]) if walk else ([0], [0])
+    xs, ys = (settings["poses"], settings["rows"]) if walk else (range(cols), range(rows))
     for seq, n, bound in [(xs, cols, im.width//w), (ys, rows, im.height//h)]:
         if len(seq) != n or len(set(seq)) != n or any(type(i) != int or not 0 <= i < bound for i in seq):
             raise ValueError("Select distinct poses and directions inside grid")
@@ -179,7 +188,7 @@ class Library:
                     raise ValueError("Empty result")
                 if not (m.get("cleared") is True and m.get("source","").strip() and m.get("terms","").strip()):
                     raise ValueError("Confirm source and rights")
-                if (notes or s.get("walk")) and m.get("reviewed") is not True:
+                if (notes or s.get("walk") or s.get("grid")) and m.get("reviewed") is not True:
                     raise ValueError("Review motion and edges. " + ", ".join(notes))
                 stem = re.sub("[^A-Za-z0-9_-]", "_", Path(m["name"]).stem)[:64]
                 filename = ("$" if s.get("walk") else "") + stem + "-" + key[:10] + ".png"
@@ -207,9 +216,10 @@ if __name__ == "__main__":
     parser.add_argument("--preset", help="Use this ID’s settings for this invocation only")
     args = parser.parse_args()
     root = args.project.resolve(strict=True)
-    if not (root / "game.rmmzproject").is_file():
-        parser.error("Choose an existing MZ project root")
-    library = Library(root / "art")
+    godot = (root / "project.godot").is_file()
+    if godot == (root / "game.rmmzproject").is_file():
+        parser.error("Choose one supported project root")
+    library = Library(root / (".studio-art" if godot else "art"))
     if args.action == "serve":
         from server import serve
         serve(library, args.port)

@@ -1,0 +1,9 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+[mcp_servers.godot]
+enabled = false
+command = "python3"
+args = ["studio/mcp/launch.py"]
+enabled_tools = ["project_info", "script_check", "game_run", "game_input", "game_screenshot", "game_stop"]
+env_vars = ["STUDIO_MCP_BIN", "STUDIO_MCP_SHA256", "STUDIO_PLAYGROUND", "GODOT_PATH"]

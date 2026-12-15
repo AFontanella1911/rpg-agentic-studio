@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-grid="true"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPG Asset Studio</title><link rel="stylesheet" href="/app.css">
+<header><svg width="30" height="30" viewBox="0 0 30 30" fill="#b5ec88"><path d="M3 9h6V3h12v6h6v12h-6v6H9v-6H3z"/><path fill="#161c19" d="M8 11h4v6H8zm10 0h4v6h-4zM12 19h6v3h-6z"/></svg>
+<strong>RPG Asset Studio</strong><small>LOCAL</small><span class="space"></span>
+<button id="scan">↻ Scan inbox</button><button id="folder">Add folder</button><button id="upload" class="accent">＋ Add files</button>
+<input hidden id="files" type="file" multiple accept="image/*"><input hidden id="directory" type="file" multiple webkitdirectory></header>
+<main>
+<aside><h2>Library <span id="count"></span></h2>
+<input id="search" type="search" placeholder="Search files"><select id="filter" aria-label="Filter by category"></select>
+<div class="bar"><button id="all">Select visible</button><button id="none">Clear</button></div>
+<div id="gallery"></div></aside>
+<section>
+<div class="bar tools"><button id="original">Original</button><button id="grid">Grid</button><button id="bg">Contrast</button><span class="space"></span><button id="minus">−</button><output id="zoom">1×</output><button id="plus">+</button></div>
+<div id="stage"><div id="empty"><svg width="100" height="86" viewBox="0 0 100 86" fill="none" stroke="#90bda0" stroke-width="4"><path d="M8 24h34v-8h16v8h34v52H8zM8 34h84M34 4h-18v10M66 4h18v10"/><path stroke="#b5ec88" d="M50 68V44m-9 10 9-10 9 10"/></svg><h1>Drop your artwork here</h1><p>PNG, JPEG, GIF or WebP · up to 32 MiB each</p><button id="browse">Browse files</button></div><canvas hidden id="canvas"></canvas></div>
+<div class="bar caption"><strong id="name">No selection</strong><span id="size"></span></div>
+<div id="animation" hidden><div class="bar"><b>Row preview</b><span class="space"></span><button id="play">Pause</button><button id="step">Step</button><input id="fps" aria-label="Frames per second" type="range" min="1" max="12" value="6"><output id="rate">6 fps</output></div><div id="directions"></div></div>
+<div id="message" role="status">Originals stay untouched. Exports go to art/processed/.</div>
+</section>
+<aside id="inspector"><h2>Inspector</h2>
+<fieldset disabled id="controls">
+<label>Category<select id="category"></select></label>
+<label>Source or creator<input id="source"></label><label>Usage terms<input id="terms"></label>
+<label><input type="checkbox" id="cleared"> I verified usage rights</label>
+<button id="metadata">Save details</button>
+<hr><h2>Transform</h2>
+<label>Crop · x, y, width, height<input id="crop" placeholder="Full image"></label>
+<div class="bar"><label>Scale ×<input id="scale" type="number" value="1" min="1" max="16"></label><label>Padding px<input id="pad" type="number" min="0" value="0"></label></div>
+<label><input type="checkbox" id="remove"> Remove exact color <input id="key" type="color" value="#ff00ff"></label>
+<label><input type="checkbox" id="walk"> Sprite sheet grid</label>
+<div id="mapping" hidden><label>Source frame · width, height<input id="cell" value="48,48"></label>
+<label>Columns<input id="poses" value="4"></label>
+<label>Rows<input id="rows" value="4"></label>
+<label><input type="checkbox" id="reviewed"> Motion and edges checked</label></div>
+<div class="bar"><button id="reset">Reset</button><button id="save">Save edits</button></div>
+<button id="apply">Copy edits to checked files</button>
+</fieldset></aside></main>
+<footer><span id="selection">0 checked</span><span class="space"></span><button id="preview">Preview batch</button><button id="export" class="accent">Export PNG</button></footer>
+<dialog id="report"><button id="close">Close</button><h2>Batch report</h2><pre id="details"></pre></dialog>
+<script src="/app.js"></script></html>

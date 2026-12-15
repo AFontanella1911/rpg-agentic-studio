@@ -1,0 +1,3 @@
+# First minute
+Open the existing game root. Run the validation skill. Agree a 2D or orthographic 3D slice, movement, collision and one observable interaction before editing. Use Godot 4 Standard and GDScript. Keep the editor closed during text edits. Run godot --path . in an authorized disposable copy; check input, wall, dialogue, exit and logs. Inspect captures at game scale. See studio/mcp/README.md for optional automation.
+Before adding dependencies compare signals with Dialogue Manager for branching, native Resources with GLoot for inventory, simple state with QuestSystem for quest chains, and headless checks with GdUnit4 for larger suites. Verify exact release, licensing and removal first.

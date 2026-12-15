@@ -10,7 +10,7 @@ The owner closed 010 on the Godot feature branch. Native Godot and MZ checks pas
 
 On 2026-12-15 the owner prioritized RPG Maker MZ for development and verification. Godot development and the proposed private parity trial are paused. Retain the existing Godot package. Revisit the pause by owner decision.
 
-The current phase is review of [011 — Map authoring](../specs/011-map-authoring/spec.md). The first outdoor map required hand-written collision rows and a one-off connectivity check. The draft proposes a visual workflow for the next illustrated map. The owner authorized drafting only.
+The current phase is review of [011 — Agent-Driven Map Authoring](../specs/011-map-authoring/spec.md). The first outdoor map required hand-written collision rows and a one-off connectivity check. The owner chose to direct map creation through conversation and review illustrated revisions. The draft proposes PNG previews, agent-assisted placement and deterministic checks. Implementation awaits approval.
 
 ## Milestones
 
@@ -29,11 +29,11 @@ The current phase is review of [011 — Map authoring](../specs/011-map-authorin
 | [009](../specs/009-first-game-validation/spec.md) | Accepted | End-to-end Studio validation through the permanent game project | Follow one game-approved playable milestone from brief to playtest and repeat its regression route |
 | [009.1](../specs/009.1-game-engineering-standards/spec.md) | Accepted | Game engineering standards | Compare local and shared designs, detect regressions and verify package upgrades |
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
-| [011](../specs/011-map-authoring/spec.md) | Draft | Illustrated grid maps and native MZ export | Block a route, repair it and walk a round trip in a disposable MZ project |
+| [011](../specs/011-map-authoring/spec.md) | Draft | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
 
 ## Decisions before 011 implementation
 
-- Review the proposed Asset Studio workflow, supported movement rules and export boundary. Approve a specific draft revision before implementation.
+- Review the proposed revision workflow, visual checks, movement rules and export boundary. Approve a specific draft revision before implementation.
 
 ## Future proposals
 
@@ -48,7 +48,7 @@ Pick the next problem from actual game work. IDs remain provisional. The earlier
 | TBD | Dungeon routes | Walk a connected route, an alternate entrance and the return path |
 | 014 | Saves, performance and distribution | Load a prior save and measure a representative route. Check packaged resources only if deployment becomes a goal. |
 
-Asset composition, AI assistance and a full drawing editor remain deferred. Personal play is the immediate goal. Publication is a separate owner decision.
+A manual map editor, general asset composition tools and a full drawing editor remain deferred. Personal play is the immediate goal. Publication is a separate owner decision.
 
 ## Project environments
 

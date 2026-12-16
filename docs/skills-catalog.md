@@ -2,6 +2,7 @@
 
 ## Distributed procedures
 
+- [Playtest MZ](../distribution/.agents/skills/playtest-mz/SKILL.md) replays JSON routes in a disposable browser session and reports the first divergence.
 - [Game engineering](../distribution/.agents/skills/game-engineering/SKILL.md) guides reuse, MZ compatibility and regression checks.
 - [Validate MZ projects](../distribution/.agents/skills/validate-mz-project/SKILL.md) checks project structure and map references.
 - [Discover resources](../distribution/.agents/skills/discover-resources/SKILL.md) compares plugins and assets against available options without installing them.

@@ -46,7 +46,8 @@ def fixture(root):
             cmd(402, 1, 'No'), *say('Stay here.', 1), cmd(0, indent=1),
             cmd(403), *say('Later.', 1), cmd(0, indent=1), cmd(404)]
     first['events'] += [event(1, 8, 4, talk),
-                        event(2, 9, 5, [cmd(230, 30), cmd(201, 0, 2, 8, 6, 8, 0)], True)]
+                        event(2, 9, 5, [cmd(230, 30), cmd(201, 0, 2, 8, 6, 8, 0)], True),
+                        event(3, 7, 6, [cmd(230, 9999)], True)]
     path.write_text(json.dumps(first))
     index = root / 'index.html'
     # Detect leaked browser storage and delay startup without altering runner observations.
@@ -56,8 +57,8 @@ def fixture(root):
     </script></head>'''))
     main = root / 'js/main.js'
     js = main.read_text()
-    assert 'main.run()' in js
-    main.write_text(js.replace('main.run()', 'setTimeout(() => main.run(), 350)'))
+    assert 'SceneManager.run(Scene_Boot)' in js
+    main.write_text(js.replace('SceneManager.run(Scene_Boot)', 'setTimeout(() => SceneManager.run(Scene_Boot), 350)'))
 
 
 def run(name, route, code, reason):
@@ -95,6 +96,6 @@ run('cancel', route[:5] + [{'cancel': True}, {'message': 'Later.'}, {'confirm': 
                             {'tile': [1, 8, 5]}], 0, 'matched')
 wrong = run('wrong', route[:-1] + [{'tile': [2, 9, 6]}, {'move': 'up'}], 1, 'mismatch')
 assert wrong['observed']['tile'] == [2, 8, 6] and wrong['step'] == len(route)
-stalled = run('stalled', [{'message': 'Missing'}], 2, 'timeout')
-assert stalled['observed']['phase'] == 'map'
+stalled = run('stalled', [{'move': 'left'}, {'tile': [1, 7, 6]}], 2, 'timeout')
+assert stalled['observed']['phase'] == 'busy'
 run('restored', route, 0, 'matched')

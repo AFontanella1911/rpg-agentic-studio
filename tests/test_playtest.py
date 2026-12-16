@@ -2,11 +2,8 @@ import json
 import subprocess
 import sys
 
-from test_distribution import ProjectFixture, ROOT, snapshot
-
-FILES = ('.agents/skills/playtest-mz/SKILL.md', 'studio/playtest/run.py',
-         'studio/playtest/driver.cjs', 'studio/playtest/example.json')
-
+from test_distribution import PLAYTEST_FILES as FILES, ProjectFixture, ROOT, snapshot
+from distribution.studio.playtest.run import copy_game
 
 class Playtest(ProjectFixture):
     def setUp(self):
@@ -29,13 +26,25 @@ class Playtest(ProjectFixture):
             self.assertEqual(json.loads((output / 'result.json').read_text()), report)
 
     def test_invalid_before_launch(self):
-        for i, raw in enumerate(['[', '[]', '{}', '[{"eval":"1"}]', '[{"confirm":false}]',
+        for i, raw in enumerate([' ' * 65537, '[{"move":"up","move":"left"}]', '[', '[]', '{}', '[{"eval":"1"}]', '[{"confirm":false}]',
                                  '[{"tile":[true,0,1]}]', '[{"switch":[1,1]}]',
                                  '[{"move":"up","wait":0}]', '[{"wait":999999}]',
                                  json.dumps([{'confirm': True}] * 201)]):
             with self.subTest(raw=raw[:35]):
                 self.route.write_text(raw)
                 self.attempt('scenario', self.base / str(i))
+
+    def test_copy_excludes_private_files(self):
+        for name in ('save', 'saves', '.git', 'studio', 'node_modules'):
+            directory = self.game / name
+            directory.mkdir()
+            (directory / 'private').write_text('private')
+        (self.game / 'alias').symlink_to(self.game / 'save')
+        copy = self.base / 'copy'
+        copy_game(self.game, copy)
+        self.assertTrue((copy / 'data/System.json').is_file())
+        self.assertFalse((copy / 'alias').is_symlink())
+        self.assertFalse(list(copy.rglob('private')))
 
     def test_output(self):
         link = self.base / 'link'

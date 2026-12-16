@@ -95,7 +95,8 @@ def main():
     try:
         root = args.game.resolve(strict=True)
         dest = args.output.resolve()
-        if root == dest or root in dest.parents or dest in root.parents or dest.exists():
+        if (dest.exists() or args.output.is_symlink() or
+                any(parent.exists() and parent.samefile(root) for parent in dest.parents)):
             raise ValueError('output must be a new directory outside the game')
         dest.mkdir(parents=True)
         output = dest

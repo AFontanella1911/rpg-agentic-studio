@@ -31,8 +31,8 @@ function observe(id) {
     if (!(scene instanceof Scene_Map) || !$gamePlayer || !$gameMap) return state;
     state.tile = [$gameMap.mapId(), $gamePlayer.x, $gamePlayer.y];
     if (id) {
-        state.switch = [id, $gameSwitches.value(id)];
-        state.variable = [id, $gameVariables.value(id)];
+        if (id < $dataSystem.switches.length) state.switch = [id, $gameSwitches.value(id)];
+        if (id < $dataSystem.variables.length) state.variable = [id, $gameVariables.value(id)];
     }
     if ($gamePlayer.isTransferring() || $gamePlayer.isMoving()) return state;
     const msg = scene._messageWindow;
@@ -106,6 +106,7 @@ async function step(action) {
     } else {
         const id = ["switch", "variable"].includes(type) ? value[0] : undefined;
         const state = await ready(type === "tile" ? "map" : type === "message" ? "message" : null, id);
+        if (state[type] === undefined) throw Error("unavailable " + type + " ID");
         if (JSON.stringify(value) !== JSON.stringify(state[type])) mismatch(state);
     }
 }

@@ -1,6 +1,6 @@
 # 011.1 — Reusable RPG Maker MZ playtests
 
-**Draft, 2026-12-16.** The owner selected reusable playtests after the Sprint 4 retrospective. Implementation awaits approval of this revision under the [approved constitution](../../CONSTITUTION.md). Game adoption and owner acceptance are separate decisions.
+**Implementation approved, 2026-12-16.** The owner approved d3bcf09, AC1–AC6 under the [approved constitution](../../CONSTITUTION.md), and Astra for this implementation. Scope covers Studio tooling, packaging and disposable MZ verification. Game adoption and owner acceptance are separate decisions.
 
 ## Outcome
 

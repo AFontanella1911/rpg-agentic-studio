@@ -2,6 +2,8 @@
 
 **Implementation approved, 2026-12-16.** The owner approved d3bcf09, AC1–AC6 under the [approved constitution](../../CONSTITUTION.md), and Astra for this implementation. Scope covers Studio tooling, packaging and disposable MZ verification. Game adoption and owner acceptance are separate decisions.
 
+**Ready for owner review.** AC1–AC6 passed engineering checks at eba7712. Independent QA remains unverified. See [verification results](checks.md).
+
 ## Outcome
 
 The creator asks to replay a route. The agent runs a versioned scenario and reports the first divergence with expected and observed evidence. A second route uses the same runner without editing its code. The game owns its scenarios and expected outcomes.

@@ -8,6 +8,8 @@ from studio import HOME, CATEGORIES, LIMIT, read, process
 
 
 def serve(lib, port):
+    mz = (lib.root.parent / "game.rmmzproject").is_file() and (HOME / "modular.py").is_file()
+
     class Handler(BaseHTTPRequestHandler):
         def reply(self, body, mime="application/json", status=200):
             self.send_response(status)
@@ -24,6 +26,9 @@ def serve(lib, port):
                 return self.send_error(403)
             static = {"/":("index.html","text/html"), "/app.js":("app.js","text/javascript"),
                       "/app.css":("app.css","text/css")}
+            if mz:
+                static["/characters"] = ("characters.html", "text/html")
+                static["/characters.js"] = ("characters.js", "text/javascript")
             if self.path in static:
                 name, mime = static[self.path]
                 return self.reply((HOME/name).read_bytes(), mime+"; charset=utf-8")
@@ -52,6 +57,9 @@ def serve(lib, port):
                     req = json.loads(body)
                     if self.path == "/list":
                         result = dict(items=lib.items, categories=CATEGORIES, project=lib.root.parent.name, library=str(lib.root))
+                    elif mz and self.path == "/compose":
+                        from modular import compose
+                        result = compose(lib, req)
                     elif self.path == "/scan":
                         lib.scan()
                         result = True

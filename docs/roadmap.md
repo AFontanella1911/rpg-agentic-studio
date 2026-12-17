@@ -14,7 +14,7 @@ The owner accepted 011 after an illustrated town playtest and authorized local m
 
 The owner accepted 012 at 1df7af8 on 2026-12-15. The suite passed 52 tests and seven MZ playtest routes. Independent QA remains unverified. See [012 verification results](../specs/012-world-state/checks.md).
 
-The current phase is milestone selection. The next proposal is 011.1, reusable playtests. The 012 browser trials exposed timing issues during map startup, message confirmation and scene changes.
+The owner approved [013](../specs/013-modular-characters/spec.md) for implementation on 2026-12-17. Character lab is on its feature branch, pending visual verification and owner acceptance. Reusable playtests (011.1) remain a separate proposal. The 012 browser trials exposed timing issues during map startup, message confirmation and scene changes.
 
 ## Milestones
 
@@ -35,10 +35,11 @@ The current phase is milestone selection. The next proposal is 011.1, reusable p
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
+| [013](../specs/013-modular-characters/spec.md) | Implementation approved | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) and review two outfits in motion |
 
 ## Next decision
 
-- Decide whether to prioritize 011.1 or a need from the next game sprint. Evaluate adoption of the 012 package in each game separately.
+- Review 013 in a disposable MZ project before deciding on adoption. Evaluate adoption of the 012 package in each game separately.
 
 ## Future proposals
 

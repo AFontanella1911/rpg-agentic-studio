@@ -74,6 +74,10 @@ GODOT_PACKAGE = {**SHARED, **{dest: "distribution/godot/" + dest for dest in (
     "studio/templates/project-brief.md",
 )}}
 GODOT_PACKAGE[".codex/agents/godot-engineer.toml"] = ".codex/agents/godot-engineer.toml"
+CHARACTER_FILES = tuple("studio/asset-studio/" + name for name in
+                        ("characters.html", "characters.js", "modular.py"))
+PACKAGE.update({name: "distribution/" + name for name in CHARACTER_FILES})
+LAYOUTS += (frozenset(PACKAGE),)
 PACKAGES = {MZ: PACKAGE, GODOT: GODOT_PACKAGE}
 
 

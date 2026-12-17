@@ -2,7 +2,7 @@
 
 Implementation requested by the owner on 2026-12-17 under the [approved constitution](../../CONSTITUTION.md). Scope follows the owner's nine criteria, including a real isolated Engineer and QA trial, Studio instructions and MZ 013 upgrades. No game migration, release publication or human acceptance implied.
 
-**Ready for owner review.** See [checks, qualification boundaries and evidence](checks.md).
+**Accepted on 2026-12-17.** The owner accepted AC1–AC9 at 155c32d and authorized merging into main. Qualification covers macOS with Codex CLI 0.177.4. Other platforms, browser playtests inside the scratch sandbox and real historical saves remain unverified. See [checks, qualification boundaries and evidence](checks.md).
 
 ## Plan
 

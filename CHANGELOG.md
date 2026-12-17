@@ -1,6 +1,6 @@
 # Studio changelog
 
-## 014 — Independent QA workflow · candidate
+## 014 — Independent QA workflow · accepted 2026-12-17
 
 - A writable lead can run a separate read-only QA CLI session against two pinned Git snapshots. No native permission override is assumed. The owner retains final acceptance.
 - MZ kits add a [review command and operating guide](distribution/studio/qa/README.md) and [plan template](distribution/studio/templates/qa-plan.json). The shared QA profile still requires read-only native delegation. The MZ writer must stop before review.

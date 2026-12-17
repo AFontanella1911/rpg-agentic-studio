@@ -2,7 +2,7 @@
 
 ## Current state
 
-The owner accepted 001 through [013](../specs/013-modular-characters/spec.md), including 003.1, 006.1, 009.1 and 011.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
+The owner accepted 001 through [014](../specs/014-independent-qa/spec.md), including 003.1, 006.1, 009.1 and 011.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
 
 ## Delivery order
 
@@ -39,11 +39,11 @@ The owner accepted 013 at 9e058ba on 2026-12-17. Character lab passed a two-outf
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 | [011.1](../specs/011.1-reusable-playtests/spec.md) | Accepted | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
 | [013](../specs/013-modular-characters/spec.md) | Accepted | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) cover two outfits in motion |
-| [014](../specs/014-independent-qa/spec.md) | Owner review | Independent QA from a writable lead | [75 tests, denial and repair trial](../specs/014-independent-qa/checks.md) |
+| [014](../specs/014-independent-qa/spec.md) | Accepted | Independent QA from a writable lead | [75 tests, denial and repair trial](../specs/014-independent-qa/checks.md) |
 
 ## Next decision
 
-- Review 014 isolation and evidence before acceptance. Game upgrades and additional platform qualification remain separate decisions.
+- The owner accepted 014 on 2026-12-17. The current phase is milestone selection. The proposed next step is a separate MZ kit upgrade and trial on a game regression. Additional platform qualification remains open.
 
 ## Future proposals
 

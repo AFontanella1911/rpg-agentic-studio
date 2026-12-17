@@ -1,6 +1,6 @@
 import json
 
-from test_distribution import WORLD_FILES, MANIFEST, PROFILE, ProjectFixture
+from test_distribution import CHARACTER_FILES, PLAYTEST_FILES, WORLD_FILES, MANIFEST, PROFILE, ProjectFixture
 
 SKILL = '.agents/skills/game-engineering/SKILL.md'
 TEMPLATE = 'studio/templates/architecture.md'
@@ -32,7 +32,7 @@ class EngineeringPackage(ProjectFixture):
         self.cli('install')
         self.assert_package()
         self.git('checkout', '-qf', self.rev)
-        legacy_missing = (*WORLD_FILES, SKILL, TEMPLATE, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md')
+        legacy_missing = (*CHARACTER_FILES, *PLAYTEST_FILES, *WORLD_FILES, SKILL, TEMPLATE, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md')
         self.git('rm', *('distribution/' + name for name in legacy_missing))
         manifest = self.game / MANIFEST
         record = json.loads(manifest.read_text())

@@ -59,6 +59,13 @@ WORLD_FILES = (
 PACKAGE.update({name: "distribution/" + name for name in WORLD_FILES})
 LAYOUTS += (frozenset(PACKAGE),)
 
+PLAYTEST_FILES = (
+    ".agents/skills/playtest-mz/SKILL.md", "studio/playtest/run.py",
+    "studio/playtest/driver.cjs", "studio/playtest/example.json",
+)
+PACKAGE.update({name: "distribution/" + name for name in PLAYTEST_FILES})
+LAYOUTS += (frozenset(PACKAGE),)
+
 MZ = "rpg-maker-mz"
 GODOT = "godot"
 GSKILL = ".agents/skills/validate-godot-project/"

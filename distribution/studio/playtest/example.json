@@ -1,0 +1,14 @@
+[
+  {"tile":[1,8,6]},
+  {"move":"up"},
+  {"confirm":true},
+  {"message":"Take the road?"},
+  {"confirm":true},
+  {"choice":"Yes"},
+  {"message":"Safe travels."},
+  {"variable":[1,1]},
+  {"switch":[1,true]},
+  {"confirm":true},
+  {"move":"right"},
+  {"tile":[2,8,6]}
+]

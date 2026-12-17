@@ -8,6 +8,10 @@ import sys
 import tempfile
 import unittest
 
+CHARACTER_FILES = ('studio/asset-studio/characters.html', 'studio/asset-studio/characters.js',
+                   'studio/asset-studio/modular.py')
+PLAYTEST_FILES = ('.agents/skills/playtest-mz/SKILL.md', 'studio/playtest/run.py',
+                  'studio/playtest/driver.cjs', 'studio/playtest/example.json')
 WORLD_FILES = ('.agents/skills/world-state/SKILL.md', 'studio/world-state/README.md',
                'studio/world-state/world_state.py', 'studio/world-state/mz.py',
                'studio/world-state/example.json')
@@ -48,7 +52,7 @@ class ProjectFixture(unittest.TestCase):
         self.git('init', '-q')
         self.git('commit', '--allow-empty', '-qm', 'empty')
         self.empty = self.git('rev-parse', 'HEAD')
-        for name in (*WORLD_FILES, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
+        for name in (*CHARACTER_FILES, *PLAYTEST_FILES, *WORLD_FILES, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
                      'AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/architecture.md', '.agents/skills/game-engineering/SKILL.md',
                      'studio/templates/project-brief.md', SCRIPT,
@@ -98,6 +102,21 @@ class ProjectFixture(unittest.TestCase):
 
 
 class Distribution(ProjectFixture):
+    def test_character_upgrade_preserves_playtests(self):
+        self.history()
+        self.git('checkout', '-qf', self.rev)
+        self.git('rm', *['distribution/' + f for f in CHARACTER_FILES])
+        self.git('commit', '-qm', '011.1')
+        old = self.git('rev-parse', 'HEAD')
+        self.git('checkout', self.rev, '--', 'distribution')
+        self.git('commit', '-qm', '013')
+        new = self.git('rev-parse', 'HEAD')
+        self.cli('install', rev=old)
+        self.cli('update', rev=new)
+        self.cli('check')
+        for f in (*PLAYTEST_FILES, *CHARACTER_FILES):
+            self.assertEqual((self.game / f).read_bytes(), self.sources[f])
+
     def test_ac1(self):
         script = ROOT / 'distribution' / SCRIPT
         self.invoke(script, '.')

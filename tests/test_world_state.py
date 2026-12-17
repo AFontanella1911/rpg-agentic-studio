@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from test_distribution import ProjectFixture, ROOT, snapshot
+from test_distribution import CHARACTER_FILES, PLAYTEST_FILES, ProjectFixture, ROOT, snapshot
 
 FOLDER = 'studio/world-state'
 SCRIPT = FOLDER + '/world_state.py'
@@ -170,7 +170,8 @@ class WorldState(ProjectFixture):
         self.example()
         original = self.registry.read_bytes()
         self.git('checkout', '-qf', self.rev)
-        self.git('rm', '-r', 'distribution/' + FOLDER, 'distribution/' + SKILL)
+        self.git('rm', '-r', 'distribution/' + FOLDER, 'distribution/' + SKILL,
+                 *['distribution/' + f for f in (*CHARACTER_FILES, *PLAYTEST_FILES)])
         self.git('commit', '-qm', '011')
         old = self.git('rev-parse', 'HEAD')
         self.git('checkout', self.rev, '--', 'distribution')

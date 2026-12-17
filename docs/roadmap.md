@@ -2,7 +2,7 @@
 
 ## Current state
 
-The owner accepted 001 through [012](../specs/012-world-state/spec.md), including 003.1, 006.1, 009.1 and 011.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
+The owner accepted 001 through [013](../specs/013-modular-characters/spec.md), including 003.1, 006.1, 009.1 and 011.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
 
 ## Delivery order
 
@@ -16,7 +16,7 @@ The owner accepted 012 at 1df7af8 on 2026-12-15. The suite passed 52 tests and s
 
 The owner accepted 011.1 at 3d113c0 on 2026-12-17. All 57 tests passed and seven MZ browser cases produced the expected results. Independent QA remains unverified. See [verification results](../specs/011.1-reusable-playtests/checks.md). The 012 browser trials exposed timing issues during map startup, message confirmation and scene changes.
 
-The owner approved [013](../specs/013-modular-characters/spec.md) for implementation on 2026-12-17. Character lab passed the integrated suite and a two-outfit MZ trial. Owner review is pending. Independent QA remains unverified.
+The owner accepted 013 at 9e058ba on 2026-12-17. Character lab passed a two-outfit MZ trial and the full suite passed all 66 tests. Independent QA remains unverified.
 
 ## Milestones
 
@@ -38,11 +38,11 @@ The owner approved [013](../specs/013-modular-characters/spec.md) for implementa
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 | [011.1](../specs/011.1-reusable-playtests/spec.md) | Accepted | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
-| [013](../specs/013-modular-characters/spec.md) | Owner review | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) and review two outfits in motion |
+| [013](../specs/013-modular-characters/spec.md) | Accepted | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) cover two outfits in motion |
 
 ## Next decision
 
-- Review the 013 walking comparison and decide acceptance with the independent QA gap. Decide game kit upgrades and migration of existing regression routes separately.
+- The current phase is milestone selection. The proposed next step is a separate game kit upgrade and migration of existing regression routes. Use game feedback to select the next Studio milestone.
 
 ## Future proposals
 

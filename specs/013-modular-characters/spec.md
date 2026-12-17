@@ -1,6 +1,8 @@
 # 013 · Modular walking characters
 
-Approved for implementation on 2026-12-17 by the owner under the approved constitution. Acceptance pending. Base 807f8b2. The approved scope covers four-direction preview, interchangeable hair and outfits, alignment checks and MZ export for protagonists and NPCs. No purchases, runtime equipment hooks or changes to a game.
+Approved for implementation on 2026-12-17 by the owner under the approved constitution. Base 807f8b2. The approved scope covers four-direction preview, interchangeable hair and outfits, alignment checks and MZ export for protagonists and NPCs. No purchases, runtime equipment hooks or changes to a game.
+
+**Accepted on 2026-12-17.** The owner accepted AC1–AC5 at 9e058ba and authorized merging into main after functional verification. All 66 tests passed again. Independent QA remains unverified. Acceptance covers the tool only. Game adoption and final character art remain separate decisions. See [verification](checks.md).
 
 ## Plan
 

@@ -1,6 +1,6 @@
 # 013 · Verification and resource review
 
-2026-12-17 · Implementation branch `013-modular-characters`. Acceptance pending.
+2026-12-17 · Implementation branch `013-modular-characters`. The owner accepted the functionality after verification. The closing suite passed all 66 tests at 9e058ba with the same code as the MZ trial.
 
 ## Integration on 2026-12-17 · 45a00e1
 

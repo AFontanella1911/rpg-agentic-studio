@@ -2,6 +2,8 @@
 
 Implementation requested by the owner on 2026-12-17 under the [approved constitution](../../CONSTITUTION.md). Scope follows the owner's nine criteria, including a real isolated Engineer and QA trial, Studio instructions and MZ 013 upgrades. No game migration, release publication or human acceptance implied.
 
+**Ready for owner review.** See [checks, qualification boundaries and evidence](checks.md).
+
 ## Plan
 
 Define negative tests, then build a standard-library coordinator for one review per stable revision. Separate the writable lead from a fresh read-only QA CLI session. Collect actual command output in sandboxed snapshots. Keep corrections with the authorized writer. Package the workflow, run a deliberately failing transfer trial and verify again after correction.

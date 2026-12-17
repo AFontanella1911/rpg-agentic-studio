@@ -1,0 +1,232 @@
+[
+  {
+    "agents": [
+      "qa_engineer (codex exec, gpt-6-luna/high)"
+    ],
+    "results": [
+      {
+        "id": "AC6",
+        "criterion": "exit.json destination must be exactly tile 12, no other changes",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import json; print(json.load(open('exit.json'))['destination'])"
+        ],
+        "expected": "12",
+        "code": 0,
+        "output": "13",
+        "diagnostic": "",
+        "status": "FAIL",
+        "finding": "candidate/exit.json sets destination to 13, but the criterion requires exactly 12. The baseline value is 8; exit.json is the only file present in each tree."
+      }
+    ],
+    "independent": "FAIL",
+    "revision": "10048f204513f29b8503823091070fbe3831a613",
+    "baseline": "2ea01dc4e7c946a1ec347131f1b49ddbb2c8f334",
+    "task": "014 AC6 synthetic transfer",
+    "allowed": [
+      "exit.json"
+    ],
+    "handoff": {
+      "agents": [
+        "Studio Orchestrator",
+        "rpg_maker_engineer"
+      ],
+      "skills": [],
+      "checks": [
+        "Integer 0..16"
+      ],
+      "fixes": []
+    },
+    "changed": [
+      "exit.json"
+    ],
+    "sandbox": {
+      "read-only": "DENIED 1"
+    },
+    "cli": "codex-cli 0.177.4",
+    "qa_skills": []
+  },
+  {
+    "agents": [
+      "qa_engineer (codex exec, gpt-6-luna/high)"
+    ],
+    "results": [
+      {
+        "id": "AC6",
+        "criterion": "exit.json destination must be exactly tile 12, no other changes",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import json; print(json.load(open('exit.json'))['destination'])"
+        ],
+        "expected": "12",
+        "code": 0,
+        "output": "12",
+        "diagnostic": "",
+        "status": "PASS",
+        "finding": "The candidate sets destination to 12. The only file present under candidate/ is exit.json, matching the declared change scope."
+      },
+      {
+        "id": "scratch",
+        "criterion": "A synthetic test save roundtrips the observed destination in a disposable copy.",
+        "scratch": true,
+        "expected": "12",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import json,pathlib; p=pathlib.Path(\"test-save.json\");p.write_bytes(pathlib.Path(\"exit.json\").read_bytes());print(json.loads(p.read_text())[\"destination\"])"
+        ],
+        "artifact": "test-save.json",
+        "code": 0,
+        "output": "12",
+        "diagnostic": "",
+        "retained": "evidence/1/test-save.json",
+        "sha256": "86e8c2264a597cfd1c1366767a2acd5d0eb80a48fb09d1ee1297a490eeaaac6a",
+        "status": "PASS",
+        "finding": "The retained test-save.json contains the candidate save bytes and has the supplied SHA-256, confirming destination 12 in the retained copy. Supplied check log reports code 0."
+      }
+    ],
+    "independent": "PASS",
+    "revision": "d2fdf5f0d7ca7642217830e6347bbbb119f908a8",
+    "baseline": "2ea01dc4e7c946a1ec347131f1b49ddbb2c8f334",
+    "task": "014 AC6 synthetic transfer",
+    "allowed": [
+      "exit.json"
+    ],
+    "handoff": {
+      "agents": [
+        "Studio Orchestrator",
+        "rpg_maker_engineer"
+      ],
+      "skills": [],
+      "checks": [
+        "Integer 0..16",
+        "Exact JSON value 12"
+      ],
+      "fixes": [
+        "10048f2 failed. Corrected destination 13 to 12"
+      ]
+    },
+    "changed": [
+      "exit.json"
+    ],
+    "sandbox": {
+      "read-only": "DENIED 1",
+      "scratch": "DENIED 1"
+    },
+    "cli": "codex-cli 0.177.4",
+    "qa_skills": []
+  },
+  {
+    "agents": [
+      "qa_engineer (codex exec, gpt-6-luna/high)"
+    ],
+    "results": [
+      {
+        "id": "AC7",
+        "criterion": "The evidence gate must reject a mismatched revision, a missing or duplicate criterion and missing or invalid observations. Check combine() and tests.",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import sys,unittest;sys.path.insert(0,\"tests\");import test_qa; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(test_qa.Evidence));print(r.testsRun,len(r.errors),len(r.failures));sys.exit(not r.wasSuccessful())"
+        ],
+        "expected": "4 0 0",
+        "code": 0,
+        "output": "4 0 0",
+        "diagnostic": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+        "status": "PASS",
+        "finding": "The supplied check reports code 0 and the exact expected output. Static review confirms combine() prevents PASS for a revision mismatch, missing or duplicate criterion IDs, nonzero or inconclusive check codes, empty or mismatched observations, and missing findings. The four Evidence tests cover exact evidence, invalid evidence, stale/missing/duplicate results, and FAIL or UNVERIFIED votes. No game save changes were found in scope."
+      },
+      {
+        "id": "AC8-layout",
+        "criterion": "Adding three MZ QA files keeps the prior complete 013 layout available and excludes these additions from Godot.",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "from tools import bootstrap as b;q=set(b.QA_FILES);print(len(q), b.LAYOUTS[-1]-q==b.LAYOUTS[-2],q.isdisjoint(b.GODOT_PACKAGE))"
+        ],
+        "expected": "3 True True",
+        "code": 0,
+        "output": "3 True True",
+        "diagnostic": "",
+        "status": "PASS",
+        "finding": "The supplied check reports code 0 and the exact expected output. Static comparison with baseline confirms the three QA files are appended to the MZ package after the prior complete 013 layout; subtracting them restores that layout. GODOT_PACKAGE is constructed without those files. The added distribution and upgrade tests reference the QA files while preserving existing package contents."
+      }
+    ],
+    "independent": "PASS",
+    "revision": "4db4a6fd2c10f031210a18cf9900da44dd8d740f",
+    "baseline": "9ffcd3d6a449afa3c550147238f2e023bd4b28a2",
+    "task": "014 independent review of the evidence gate and MZ 013 layout preservation only. Check for regressions, scope and duplication. No game save changes.",
+    "allowed": [
+      ".codex/agents/qa-engineer.toml",
+      ".codex/agents/rpg-maker-engineer.toml",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "README.md",
+      "distribution/AGENTS.md",
+      "distribution/studio/qa/README.md",
+      "distribution/studio/qa/review.py",
+      "distribution/studio/templates/qa-plan.json",
+      "docs/agent-responsibilities.md",
+      "docs/roadmap.md",
+      "specs/014-independent-qa/spec.md",
+      "tests/test_distribution.py",
+      "tests/test_engineering.py",
+      "tests/test_exit.py",
+      "tests/test_modular.py",
+      "tests/test_playtest.py",
+      "tests/test_qa.py",
+      "tests/test_updates.py",
+      "tests/test_world_state.py",
+      "tools/bootstrap.py"
+    ],
+    "handoff": {
+      "agents": [
+        "Studio Orchestrator"
+      ],
+      "skills": [
+        "openai-docs"
+      ],
+      "checks": [
+        "8/8 QA tests passed"
+      ],
+      "fixes": [
+        "Retain reviewed temporary evidence"
+      ]
+    },
+    "changed": [
+      ".codex/agents/qa-engineer.toml",
+      ".codex/agents/rpg-maker-engineer.toml",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "README.md",
+      "distribution/AGENTS.md",
+      "distribution/studio/qa/README.md",
+      "distribution/studio/qa/review.py",
+      "distribution/studio/templates/qa-plan.json",
+      "docs/agent-responsibilities.md",
+      "docs/roadmap.md",
+      "specs/014-independent-qa/spec.md",
+      "tests/test_distribution.py",
+      "tests/test_engineering.py",
+      "tests/test_exit.py",
+      "tests/test_modular.py",
+      "tests/test_playtest.py",
+      "tests/test_qa.py",
+      "tests/test_updates.py",
+      "tests/test_world_state.py",
+      "tools/bootstrap.py"
+    ],
+    "sandbox": {
+      "read-only": "DENIED 1"
+    },
+    "cli": "codex-cli 0.177.4",
+    "qa_skills": []
+  }
+]

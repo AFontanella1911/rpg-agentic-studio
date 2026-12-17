@@ -39,7 +39,7 @@ The owner accepted 013 at 9e058ba on 2026-12-17. Character lab passed a two-outf
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 | [011.1](../specs/011.1-reusable-playtests/spec.md) | Accepted | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
 | [013](../specs/013-modular-characters/spec.md) | Accepted | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) cover two outfits in motion |
-| [014](../specs/014-independent-qa/spec.md) | In progress | Independent QA from a writable lead | [Workflow](../distribution/studio/qa/README.md), denial and repair trial |
+| [014](../specs/014-independent-qa/spec.md) | Owner review | Independent QA from a writable lead | [75 tests, denial and repair trial](../specs/014-independent-qa/checks.md) |
 
 ## Next decision
 

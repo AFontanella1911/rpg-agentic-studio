@@ -16,7 +16,7 @@ The owner accepted 012 at 1df7af8 on 2026-12-15. The suite passed 52 tests and s
 
 The owner accepted 011.1 at 3d113c0 on 2026-12-17. All 57 tests passed and seven MZ browser cases produced the expected results. Independent QA remains unverified. See [verification results](../specs/011.1-reusable-playtests/checks.md). The 012 browser trials exposed timing issues during map startup, message confirmation and scene changes.
 
-The owner approved [013](../specs/013-modular-characters/spec.md) for implementation on 2026-12-17. Character lab is on its feature branch, pending visual verification and owner acceptance.
+The owner approved [013](../specs/013-modular-characters/spec.md) for implementation on 2026-12-17. Character lab passed the integrated suite and a two-outfit MZ trial. Owner review is pending. Independent QA remains unverified.
 
 ## Milestones
 
@@ -38,11 +38,11 @@ The owner approved [013](../specs/013-modular-characters/spec.md) for implementa
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 | [011.1](../specs/011.1-reusable-playtests/spec.md) | Accepted | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
-| [013](../specs/013-modular-characters/spec.md) | Implementation approved | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) and review two outfits in motion |
+| [013](../specs/013-modular-characters/spec.md) | Owner review | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) and review two outfits in motion |
 
 ## Next decision
 
-- Review 013 in a disposable MZ project before acceptance. Decide game kit upgrades and migration of existing regression routes separately.
+- Review the 013 walking comparison and decide acceptance with the independent QA gap. Decide game kit upgrades and migration of existing regression routes separately.
 
 ## Future proposals
 

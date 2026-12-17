@@ -2,7 +2,15 @@
 
 2026-12-17 · Implementation branch `013-modular-characters`. Acceptance pending.
 
-## Evidence
+## Integration on 2026-12-17 · 45a00e1
+
+- AC1–AC2. Tested one original synthetic body, common hair and two outfits (Pine and Ember). Both 144 × 384 sheets passed grid checks. Inspected all three poses in all four directions for both outfits. The foot guides stayed level. The long tunic partially covers the hands in profile. These are technical samples. Final art direction remains a human decision.
+- AC3. Chrome exercised the local Character lab at 1160 and 390 CSS pixels. Verified advancing playback, pause, pose scrubbing, desktop 1× and 3× sizing, and review invalidation on outfit change. The narrow viewport fits all four directions with scaled canvases.
+- AC4. Staged both reviewed PNGs through the browser. All eight center poses matched the corresponding guide-free browser canvases byte for byte in RGBA.
+- AC5. After merging main, two tests exposed an incomplete expected file list and a historical package fixture containing later files. Updated the fixtures and added a playtest preservation check. All 66 tests passed with Pillow 11.3.0 using the full unittest discovery command. Node syntax check passed. A disposable stock MZ copy upgraded from dd854fd to 45a00e1 and passed bootstrap check.
+- MZ trial. Provided the two staged sheets to leader and follower via in-memory browser request overrides on the disposable project. Keyboard input moved three tiles each east, south, west and north from (8,6). Both sprites moved in all directions with visible 48 × 96 frames. The leader returned to (8,6). No game repository edits. Independent QA remains unverified.
+
+## Initial evidence before integration
 
 Run from the Studio root in an isolated Asset Studio environment.
 

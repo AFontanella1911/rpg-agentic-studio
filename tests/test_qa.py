@@ -90,3 +90,22 @@ class Boundaries(unittest.TestCase):
             review.snapshot(root, rev, copy)
             self.assertEqual((copy / 'map').read_text(), '12')
             self.assertFalse((copy / '.git').exists())
+
+    def test_artifact_boundary(self):
+        with review.tempfile.TemporaryDirectory() as name:
+            root = review.Path(name).resolve()
+            work = root / 'review'
+            scratch = root / 'scratch'
+            for folder in (work, scratch):
+                (folder / 'candidate').mkdir(parents=True)
+            out = scratch / 'candidate'
+            (out / 'save').write_text('12')
+            (out / 'link').symlink_to(out / 'save')
+            (work / 'candidate/base').write_text('12')
+            for invalid in ['../save', '/save', 'link', 'base']:
+                with self.assertRaises(ValueError):
+                    review.retain(scratch, work, 0, dict(artifact=invalid))
+            row = dict(artifact='save')
+            review.retain(scratch, work, 1, row)
+            (out / 'save').write_text('13')
+            self.assertEqual((work / row['retained']).read_text(), '12')

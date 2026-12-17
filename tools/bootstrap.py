@@ -85,6 +85,9 @@ CHARACTER_FILES = tuple("studio/asset-studio/" + name for name in
                         ("characters.html", "characters.js", "modular.py"))
 PACKAGE.update({name: "distribution/" + name for name in CHARACTER_FILES})
 LAYOUTS += (frozenset(PACKAGE),)
+QA_FILES = ("studio/qa/review.py", "studio/qa/README.md", "studio/templates/qa-plan.json")
+PACKAGE.update({name: "distribution/" + name for name in QA_FILES})
+LAYOUTS += (frozenset(PACKAGE),)
 PACKAGES = {MZ: PACKAGE, GODOT: GODOT_PACKAGE}
 
 

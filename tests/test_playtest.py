@@ -2,7 +2,7 @@ import json
 import subprocess
 import sys
 
-from test_distribution import CHARACTER_FILES, PLAYTEST_FILES as FILES, ProjectFixture, ROOT, snapshot
+from test_distribution import QA_FILES, CHARACTER_FILES, PLAYTEST_FILES as FILES, ProjectFixture, ROOT, snapshot
 from distribution.studio.playtest.run import copy_game
 
 class Playtest(ProjectFixture):
@@ -59,7 +59,7 @@ class Playtest(ProjectFixture):
     def test_upgrade(self):
         self.history()
         self.git('checkout', '-qf', self.rev)
-        self.git('rm', '-r', *['distribution/' + f for f in (*CHARACTER_FILES, *FILES)])
+        self.git('rm', '-r', *['distribution/' + f for f in (*QA_FILES, *CHARACTER_FILES, *FILES)])
         self.git('commit', '-qm', '012')
         old = self.git('rev-parse', 'HEAD')
         self.git('checkout', self.rev, '--', 'distribution')

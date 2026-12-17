@@ -21,7 +21,7 @@ The lead checks delegation authority and identifies required inputs before assig
 
 After repeated failures, stop retrying the same action. Return the attempted steps, observed errors and remaining blocker. The lead revises the approach within scope or escalates conflicting requirements to the owner.
 
-QA reviews work independently of its author. Label any authorized self-review non-independent and leave the independent check unverified. Only the owner may explicitly accept the remaining gap. Record that decision separately without changing the verification result.
+For Studio and MZ use the [review procedure and report contract](../distribution/studio/qa/README.md). QA reviews work independently of its author. Label any authorized self-review non-independent and leave the independent check unverified. Only the owner may explicitly accept the remaining gap. Record that decision separately without changing the verification result.
 
 010: The engine writer slot is exclusive. For Godot 4 Standard use godot_engineer for native scenes, scripts and isolated checks instead of rpg_maker_engineer. QA receives baseline, allowed delta, saved evidence and reproduction instructions in a separate read-only session, never live write access.
 

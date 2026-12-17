@@ -9,6 +9,8 @@ Act as Studio Orchestrator in the primary session. Start each session by reading
 - Report changed paths and pass/fail/unverified evidence by criterion. Human acceptance is separate from verification.
 - Do not install dependencies, buy assets, publish releases or modify a game as a side effect. Keep files in English; reply in the user's language.
 
+For authorized development and QA follow the [independent QA workflow](distribution/studio/qa/README.md). A writable lead launches the separate read-only reviewer. Never use a writable child for QA. Reuse approval for in-scope verification and fixes.
+
 ## Git workflow
 
 - Never work directly on `main`. Start one branch per spec from up-to-date `main`, for example `002-agent-profiles`.

@@ -35,3 +35,58 @@ class Evidence(unittest.TestCase):
         self.assertNotEqual(self.verdict(), 'PASS')
         self.vote['results'] = []
         self.assertNotEqual(self.verdict(), 'PASS')
+
+    def test_denial_and_inconclusive(self):
+        for state in ['FAIL', 'UNVERIFIED']:
+            self.vote['results'][0]['status'] = state
+            self.assertEqual(self.verdict(), state)
+
+
+class Boundaries(unittest.TestCase):
+    def test_unprotected_write_cannot_pass_probe(self):
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        with patch.object(review, 'sandbox', return_value=CompletedProcess([], 0, '')):
+            with self.assertRaises(ValueError):
+                review.probe('.', 'outside', False)
+
+    @unittest.skipUnless(review.sys.platform == 'darwin' and review.shutil.which('codex'),
+                         'live macOS Codex sandbox required')
+    def test_read_only_and_temporary_writes(self):
+        with review.tempfile.TemporaryDirectory() as name:
+            root = review.Path(name).resolve()
+            original = root / 'original'
+            original.mkdir()
+            control = original / 'canary'
+            control.write_text('control')
+            work = root / 'scratch'
+            work.mkdir()
+            for writable in [False, True]:
+                self.assertIn('DENIED', review.probe(work, control, writable))
+                p = review.sandbox(work, writable, [review.sys.executable, '-I', '-B', '-c',
+                                                    'open("test-save","w").write("save")'])
+                self.assertEqual(p.returncode == 0, writable, p.stderr)
+                self.assertEqual((work / 'test-save').exists(), writable)
+                self.assertEqual(control.read_text(), 'control')
+
+    def test_isolated_blobs_and_drift(self):
+        import subprocess
+        with review.tempfile.TemporaryDirectory() as name:
+            root = review.Path(name) / 'repo'
+            root.mkdir()
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                                '-c', 'commit.gpgsign=false', *args], cwd=root, check=True)
+            git('init', '-q')
+            (root / 'map').write_text('12')
+            git('add', 'map')
+            git('commit', '-qm', 'candidate')
+            rev = review.git(root, 'rev-parse', 'HEAD').decode().strip()
+            review.stable(root, rev)
+            (root / 'map').write_text('13')
+            with self.assertRaises(ValueError):
+                review.stable(root, rev)
+            copy = root.parent / 'copy'
+            review.snapshot(root, rev, copy)
+            self.assertEqual((copy / 'map').read_text(), '12')
+            self.assertFalse((copy / '.git').exists())

@@ -117,7 +117,7 @@ class Modular(unittest.TestCase):
         package = runpy.run_path(str(root / "tools/bootstrap.py"))
         additions = set(package["CHARACTER_FILES"])
         self.assertTrue(additions.isdisjoint(package["GODOT_PACKAGE"]))
-        self.assertEqual(package["LAYOUTS"][-1] - additions, package["LAYOUTS"][-2])
+        self.assertEqual(package["LAYOUTS"][-2] - additions, package["LAYOUTS"][-3])
         for name in additions:
             self.assertTrue((root/package["PACKAGE"][name]).is_file())
 

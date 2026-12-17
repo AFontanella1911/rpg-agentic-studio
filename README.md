@@ -108,3 +108,7 @@ Run `python3 -m unittest discover -s tests -v` from the studio root. The tests u
 [Operating model](specs/001-studio-foundation/spec.md) · [Agent profiles](specs/002-agent-profiles/spec.md) · [Distribution and evidence](specs/003-studio-distribution/spec.md) · [Roadmap](docs/roadmap.md)
 
 [Vision](docs/vision.md) · [Architecture](docs/architecture.md) · [Roles](docs/agent-responsibilities.md) · [Skills](docs/skills-catalog.md) · [Integrations](docs/integration-strategy.md)
+
+## Independent QA
+
+For a writable lead use the [separate review workflow](distribution/studio/qa/README.md) and [014 upgrade notes](CHANGELOG.md). The installed MZ command is also available from Studio at `distribution/studio/qa/review.py`.

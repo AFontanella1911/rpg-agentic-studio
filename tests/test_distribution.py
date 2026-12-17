@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+QA_FILES = ('studio/qa/review.py', 'studio/qa/README.md', 'studio/templates/qa-plan.json')
 CHARACTER_FILES = ('studio/asset-studio/characters.html', 'studio/asset-studio/characters.js',
                    'studio/asset-studio/modular.py')
 PLAYTEST_FILES = ('.agents/skills/playtest-mz/SKILL.md', 'studio/playtest/run.py',
@@ -52,7 +53,7 @@ class ProjectFixture(unittest.TestCase):
         self.git('init', '-q')
         self.git('commit', '--allow-empty', '-qm', 'empty')
         self.empty = self.git('rev-parse', 'HEAD')
-        for name in (*CHARACTER_FILES, *PLAYTEST_FILES, *WORLD_FILES, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
+        for name in (*QA_FILES, *CHARACTER_FILES, *PLAYTEST_FILES, *WORLD_FILES, 'studio/maps/maps.py', 'studio/maps/mz.py', 'studio/maps/README.md',
                      'AGENTS.md', 'studio/docs/starting-a-project.md',
                      'studio/templates/architecture.md', '.agents/skills/game-engineering/SKILL.md',
                      'studio/templates/project-brief.md', SCRIPT,
@@ -102,10 +103,28 @@ class ProjectFixture(unittest.TestCase):
 
 
 class Distribution(ProjectFixture):
+    def test_qa_upgrade_from_013(self):
+        self.history()
+        self.git('checkout', '-qf', self.rev)
+        self.git('rm', *['distribution/' + f for f in QA_FILES])
+        self.git('commit', '-qm', '013')
+        old = self.git('rev-parse', 'HEAD')
+        self.git('checkout', self.rev, '--', 'distribution')
+        self.git('commit', '-qm', '014')
+        new = self.git('rev-parse', 'HEAD')
+        self.cli('install', rev=old)
+        self.cli('preview-update', rev=new)
+        self.cli('update', rev=new)
+        self.cli('check')
+        for f in (*QA_FILES, *PLAYTEST_FILES, *CHARACTER_FILES):
+            self.assertEqual((self.game / f).read_bytes(), self.sources[f])
+        (self.game / PROFILE).write_text('local edit')
+        self.cli('check', PROFILE)
+
     def test_character_upgrade_preserves_playtests(self):
         self.history()
         self.git('checkout', '-qf', self.rev)
-        self.git('rm', *['distribution/' + f for f in CHARACTER_FILES])
+        self.git('rm', *['distribution/' + f for f in (*QA_FILES, *CHARACTER_FILES)])
         self.git('commit', '-qm', '011.1')
         old = self.git('rev-parse', 'HEAD')
         self.git('checkout', self.rev, '--', 'distribution')

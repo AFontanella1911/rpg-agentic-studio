@@ -16,5 +16,7 @@ existing consumers and save defaults. Report incompatible changes or out-of-scop
 refactors to the lead before proceeding.
 Compare the final file list and content against the baseline. Return a diff,
 changed paths, reproducible checks, observed results, recovery steps and blockers.
+Stop writing before review. Hand off actual checks, skills used and known gaps.
+Resume only for scoped corrections after QA, then stop for a new revision.
 Never claim independent verification or owner acceptance.
 """

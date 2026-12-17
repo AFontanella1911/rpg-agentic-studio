@@ -1,0 +1,21 @@
+{
+  "task": "Replace with approved spec and scope",
+  "baseline": "Replace with full baseline commit",
+  "revision": "Replace with full clean candidate commit",
+  "allowed": ["data/Map001.json"],
+  "handoff": {
+    "agents": [],
+    "skills": [],
+    "checks": [],
+    "fixes": []
+  },
+  "criteria": [
+    {
+      "id": "AC1",
+      "criterion": "Example only. The first map has width 17.",
+      "argv": ["python3", "-B", "-c", "import json; print(json.load(open('data/Map001.json'))['width'])"],
+      "expected": "17",
+      "scratch": false
+    }
+  ]
+}

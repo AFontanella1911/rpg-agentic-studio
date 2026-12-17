@@ -39,10 +39,11 @@ The owner accepted 013 at 9e058ba on 2026-12-17. Character lab passed a two-outf
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
 | [011.1](../specs/011.1-reusable-playtests/spec.md) | Accepted | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
 | [013](../specs/013-modular-characters/spec.md) | Accepted | Modular MZ walking characters | [Check results](../specs/013-modular-characters/checks.md) cover two outfits in motion |
+| [014](../specs/014-independent-qa/spec.md) | In progress | Independent QA from a writable lead | [Workflow](../distribution/studio/qa/README.md), denial and repair trial |
 
 ## Next decision
 
-- The current phase is milestone selection. The proposed next step is a separate game kit upgrade and migration of existing regression routes. Use game feedback to select the next Studio milestone.
+- Review 014 isolation and evidence before acceptance. Game upgrades and additional platform qualification remain separate decisions.
 
 ## Future proposals
 
@@ -53,7 +54,7 @@ Pick the next problem from actual game work. IDs remain provisional. The earlier
 | TBD | Adapt reference documents into playable plans | Trace an encounter to its source, choices, required assets and missing decisions |
 | TBD | Bulk MZ database changes | Preview a batch, validate references and preserve existing IDs |
 | TBD | Dungeon routes | Walk a connected route, an alternate entrance and the return path |
-| 014 | Saves, performance and distribution | Load a prior save and measure a representative route. Check packaged resources only if deployment becomes a goal. |
+| TBD | Saves, performance and distribution | Load a prior save and measure a representative route. Check packaged resources only if deployment becomes a goal. |
 
 A manual map editor, general asset composition tools and a full drawing editor remain deferred. Personal play is the immediate goal. Publication is a separate owner decision.
 

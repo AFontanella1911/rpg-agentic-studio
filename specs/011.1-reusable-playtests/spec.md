@@ -2,7 +2,7 @@
 
 **Implementation approved, 2026-12-16.** The owner approved d3bcf09, AC1–AC6 under the [approved constitution](../../CONSTITUTION.md), and Astra for this implementation. Scope covers Studio tooling, packaging and disposable MZ verification. Game adoption and owner acceptance are separate decisions.
 
-**Ready for owner review.** AC1–AC6 passed engineering checks at eba7712. Independent QA remains unverified. See [verification results](checks.md).
+**Accepted on 2026-12-17.** The owner accepted AC1–AC6 at 3d113c0 with the independent QA gap acknowledged and authorized merging into main. AC1–AC6 passed engineering checks at eba7712. Independent QA remains unverified. See [verification results](checks.md).
 
 ## Outcome
 

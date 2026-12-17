@@ -2,7 +2,7 @@
 
 ## Current state
 
-The owner accepted 001 through [012](../specs/012-world-state/spec.md), including 003.1, 006.1 and 009.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
+The owner accepted 001 through [012](../specs/012-world-state/spec.md), including 003.1, 006.1, 009.1 and 011.1. The first game milestone exposed a risk of duplicating scene-specific code. See 009 for the remaining evidence gaps, including independent regression review.
 
 ## Delivery order
 
@@ -14,7 +14,7 @@ The owner accepted 011 after an illustrated town playtest and authorized local m
 
 The owner accepted 012 at 1df7af8 on 2026-12-15. The suite passed 52 tests and seven MZ playtest routes. Independent QA remains unverified. See [012 verification results](../specs/012-world-state/checks.md).
 
-The current phase is owner review of 011.1, reusable RPG Maker MZ playtests. See [verification results](../specs/011.1-reusable-playtests/checks.md). The 012 browser trials exposed timing issues during map startup, message confirmation and scene changes.
+The owner accepted 011.1 at 3d113c0 on 2026-12-17. All 57 tests passed and seven MZ browser cases produced the expected results. Independent QA remains unverified. See [verification results](../specs/011.1-reusable-playtests/checks.md). The 012 browser trials exposed timing issues during map startup, message confirmation and scene changes.
 
 ## Milestones
 
@@ -35,11 +35,11 @@ The current phase is owner review of 011.1, reusable RPG Maker MZ playtests. See
 | [010](../specs/010-multi-engine-efficiency/spec.md) | Accepted | One engine per game, CLI-first Godot workflow, routing and efficiency | Validate both packages, native tests, isolated QA and measured usage |
 | [011](../specs/011-map-authoring/spec.md) | Accepted | Conversational map creation and MZ export | Revise a scene in plain language, compare previews and walk a round trip in a disposable MZ project |
 | [012](../specs/012-world-state/spec.md) | Accepted | World-state skill, game-owned JSON registry and read-only Python analyzer | Trace a clue across two quests, test dialogue on two maps and reload prior saves |
-| [011.1](../specs/011.1-reusable-playtests/spec.md) | Owner review | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
+| [011.1](../specs/011.1-reusable-playtests/spec.md) | Accepted | Reusable MZ browser runner and game-owned JSON routes | Replay two routes, diagnose a wrong tile and distinguish a stalled scene |
 
 ## Next decision
 
-- Decide acceptance of 011.1 and the remaining independent QA gap. Decide game adoption and migration of existing regression routes separately.
+- The current phase is milestone selection. The proposed next step is a separate game kit upgrade and migration of existing regression routes. Use that experience to prioritize the next Studio milestone.
 
 ## Future proposals
 
